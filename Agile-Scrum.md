@@ -35,9 +35,9 @@ Note that this *should be* the only moment when tasks are added to the taskboard
 
 ###Daily meeting.
 This is a very short meeting. It should be held early in the morning, precisely on time. During the meeting, each team member answers three questions:
-* What have you done since yesterday?
-* What are you planning to do today?
-* Any impediments/stumbling blocks?
+* **What have you done** since yesterday?
+* **What are you planning** to do today?
+* Any **impediments**/stumbling blocks?
 
 This way, problems are detected at a very early stage and can be dealt with. Also, every member of the team is aware of what the rest is doing and can help each other / collaborate if needed.
 
@@ -45,13 +45,11 @@ This way, problems are detected at a very early stage and can be dealt with. Als
 At the end of a sprint cycle, two meetings are held: the "Sprint Review Meeting" and the "Sprint Retrospective".
 
 At the Sprint Review Meeting:
-* Review the work that was completed and the planned work that was not completed
-* Present the completed work to the stakeholders (a.k.a. "the demo")
+* **Review the work** that was completed and the planned work that was not completed
+* **Present the completed work** to the stakeholders (a.k.a. "the demo")
 * Incomplete work cannot be demonstrated
 
 At the Sprint Retrospective:
 * All team members reflect on the past sprint
 * Make continuous process improvements
-* Two main questions are asked in the sprint retrospective: What went well during the sprint? What could be improved in the next sprint?
-
-
+* Two main questions are asked in the sprint retrospective: **What went well** during the sprint? **What could be improved** in the next sprint?
