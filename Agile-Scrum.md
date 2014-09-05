@@ -1,1 +1,0 @@
-An introduction of this methodology and how it is applied in CODEC
