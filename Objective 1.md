@@ -4,12 +4,23 @@ The goal of this objective is to build the testbed for the development of the pr
 
 
 ##Tools employed
+
+[KVM](http://www.linux-kvm.org/) Virtualization
+[OpenNebula](http://opennebula.org/) Virtual Machine orchestrator
 [Slurm](http://slurm.schedmd.com/) workload manager
 
 
+###Installation and configuration of the default environment
+
+####KVM
+
+Check this
+https://fedoraproject.org/wiki/Getting_started_with_virtualization/es
+
+####OpenNebula
 
 
-###Slurm
+####Slurm
 
 Links: 
 * Official web: http://slurm.schedmd.com/
