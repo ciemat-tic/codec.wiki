@@ -33,7 +33,7 @@ The last step is to **choose the tasks for the next sprint**. Here, the team -de
 
 Note that this *should be* the only moment when tasks are added to the taskboard. If new functionalities are desired or any other issue arises, it should be placed on the backlog and discussed after the sprint is finished,
 
-###Daily meeting.
+###Daily meeting
 This is a very short meeting. It should be held early in the morning, precisely on time. During the meeting, each team member answers three questions:
 * **What have you done** since yesterday?
 * **What are you planning** to do today?
