@@ -41,7 +41,7 @@ This is a very short meeting. It should be held early in the morning, precisely 
 
 This way, problems are detected at a very early stage and can be dealt with. Also, every member of the team is aware of what the rest is doing and can help each other / collaborate if needed.
 
-###End meetings (Sprint Review and Sprint Retrospective)[edit]
+###End meetings (Sprint Review and Sprint Retrospective)
 At the end of a sprint cycle, two meetings are held: the "Sprint Review Meeting" and the "Sprint Retrospective".
 
 At the Sprint Review Meeting:
@@ -53,3 +53,5 @@ At the Sprint Retrospective:
 * All team members reflect on the past sprint
 * Make continuous process improvements
 * Two main questions are asked in the sprint retrospective: **What went well** during the sprint? **What could be improved** in the next sprint?
+
+Last but not least, beers must be drank.
