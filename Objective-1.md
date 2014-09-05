@@ -6,7 +6,9 @@ The goal of this objective is to build the testbed for the development of the pr
 ##Tools employed
 
 [KVM](http://www.linux-kvm.org/) Virtualization
+
 [OpenNebula](http://opennebula.org/) Virtual Machine orchestrator
+
 [Slurm](http://slurm.schedmd.com/) workload manager
 
 
