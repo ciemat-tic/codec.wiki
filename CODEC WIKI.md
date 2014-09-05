@@ -12,3 +12,7 @@
 ###Developing CODEC
 
 [Tools for developers](../Required-Tools-for-CODEC-developers): Introduction to the tools employed on this project
+
+[Small GIT tutorial](../Small-GIT-Tutorial): A fast and incomplete introduction to GIT and how to employ it with CODEC. 
+
+[Agile-Scrum](../Agile-Scrum): An introduction of this methodology and how it is applied in CODEC.
