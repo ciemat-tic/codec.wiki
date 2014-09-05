@@ -1,1 +1,1 @@
-Documentation written by @supermanue . This is not intended to be official, precise or any other serious thing, just a series of notes to help working in this project. 
+This is not intended to be official, precise or any other serious thing, just a series of notes to help working in this project. @supermanue
