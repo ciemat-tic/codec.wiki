@@ -37,8 +37,11 @@ Links:
 
 Links:
 * Official web: http://crd.lbl.gov/groups-depts/ftg/projects/current-projects/BLCR
+* Integration between Xen and BLCR looks to work OK  http://i.cs.hku.hk/~clwang/papers/2013-SC13-DiSheng-Opt-task-processing-with-CR-FNL.pdf
+
 
 C&P from the [Admin Guide](https://upc-bugs.lbl.gov/blcr/doc/html/BLCR_Admin_Guide.html):
+
 BLCR has been engineered to work with a wide range of Linux kernels:
 * Many major vendor distributions of Linux. Those tested historically have included SuSE, RHEL (and clones such as CentOS and Scientific Linux), Fedora, Debian and Ubuntu (and this list is NOT exhaustive).
 Many "vanilla" Linux 2.6.x and 3.x.y kernels (from kernel.org) have also been tested with many glibc versions (2.2 and up).
@@ -53,3 +56,16 @@ Linx: http://dmtcp.sourceforge.net/
 
 INtegration with OpenMPI?
 
+
+### Fault tolerance
+
+[Google data](http://googleresearch.blogspot.com.es/2011/11/more-google-cluster-data.html)
+* Recently, we released a larger dataset. It covers a longer period of time (29 days) for a larger cell (about 11k machines) and includes significantly more information, including:
+
+* The original resource requests, to permit scheduling experiments
+    * request constraints and machine attriibutes
+    * machine availability and failure events
+    * some of the reasons for task exits
+    * (obfuscated) job and job-submitter names, to help identify repeated or related jobs
+    * more types of usage information
+    * CPI (cycles per instruction) and memory traffic for some of the machines
