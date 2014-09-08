@@ -27,7 +27,11 @@ Installation:
 yum install xen
 ```
 
-Official [Begginers Guide](http://wiki.xenproject.org/wiki/Xen_Project_Beginners_Guide)
+* A couple of guides I didn't follow
+    * Official [Begginers Guide](http://wiki.xenproject.org/wiki/Xen_Project_Beginners_Guide)
+    * Official Xen on Fedora http://wiki.xen.org/wiki/Fedora_Host_Installation
+
+VOY POR AQUI, DESPUES DE INSTALAR ''Using libvirt and the Typical Fedora Virt-Tools''
 
 Basic Guide:
 * start Xend (the mother of the lamb):  
@@ -35,6 +39,15 @@ Basic Guide:
 ```bash
 sudo service xend start
 ```
+* Using libvirt and the Typical Fedora Virt-Tools
+    * Installing the Packages
+
+```bash
+yum install libvirt-daemon-xen python-virtinst libvirt-daemon-config-network libvirt-daemon-driver-network virt-manager virt-viewer
+```
+
+
+
 
 
 ####OpenNebula
