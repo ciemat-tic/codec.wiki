@@ -1,0 +1,44 @@
+Here the first objective is described
+
+The goal of this objective is to build the testbed for the development of the project.
+
+
+##Tools employed
+
+[KVM](http://www.linux-kvm.org/) Virtualization
+
+[OpenNebula](http://opennebula.org/) Virtual Machine orchestrator
+
+[Slurm](http://slurm.schedmd.com/) workload manager
+
+
+###Installation and configuration of the default environment
+
+####KVM
+
+Check this
+https://fedoraproject.org/wiki/Getting_started_with_virtualization/es
+
+####OpenNebula
+
+
+####Slurm
+
+Links: 
+* Official web: http://slurm.schedmd.com/
+* Documentation: https://computing.llnl.gov/linux/slurm/documentation.html
+* Pretty useless presentation, *Overview of a virtual cluster using OpenNebula and SLURM* . May be of interest though: https://portal.futuregrid.org/sites/default/files/one-slurm.pdf
+
+
+
+#### Berkley Lab Checpoint Restar (BLCR) for Linux
+Links:
+* Official web: http://crd.lbl.gov/groups-depts/ftg/projects/current-projects/BLCR
+
+C&P from the [Admin Guide](https://upc-bugs.lbl.gov/blcr/doc/html/BLCR_Admin_Guide.html):
+BLCR has been engineered to work with a wide range of Linux kernels:
+* Many major vendor distributions of Linux. Those tested historically have included SuSE, RHEL (and clones such as CentOS and Scientific Linux), Fedora, Debian and Ubuntu (and this list is NOT exhaustive).
+Many "vanilla" Linux 2.6.x and 3.x.y kernels (from kernel.org) have also been tested with many glibc versions (2.2 and up).
+* We believe vanilla versions 2.6.0 through 3.7.1 all work.
+* BLCR uses a set of autoconf-based feature tests to probe the kernels it builds against. It is thus likely that a custom kernel based on one of the above kernel sources will work with BLCR, provided that patches applied to the kernel don't invalidate assumptions BLCR has made.
+* BLCR uses assembly code to save some program state (most notably the CPU registers). This means that the BLCR kernel modules are not portable across CPU architectures "out of the box". (...)  Currently x86 and x86_64 systems are the most fully tested with BLCR.
