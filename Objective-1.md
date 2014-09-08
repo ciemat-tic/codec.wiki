@@ -31,7 +31,10 @@ Links:
 
 
 
-#### Berkley Lab Checpoint Restar (BLCR) for Linux
+####Checkpoint libraries to test and explore
+
+##### Berkley Lab Checpoint Restar (BLCR) for Linux
+
 Links:
 * Official web: http://crd.lbl.gov/groups-depts/ftg/projects/current-projects/BLCR
 
@@ -42,3 +45,11 @@ Many "vanilla" Linux 2.6.x and 3.x.y kernels (from kernel.org) have also been te
 * We believe vanilla versions 2.6.0 through 3.7.1 all work.
 * BLCR uses a set of autoconf-based feature tests to probe the kernels it builds against. It is thus likely that a custom kernel based on one of the above kernel sources will work with BLCR, provided that patches applied to the kernel don't invalidate assumptions BLCR has made.
 * BLCR uses assembly code to save some program state (most notably the CPU registers). This means that the BLCR kernel modules are not portable across CPU architectures "out of the box". (...)  Currently x86 and x86_64 systems are the most fully tested with BLCR.
+
+
+##### DMTCP: Distributed MultiThreaded CheckPointing
+
+Linx: http://dmtcp.sourceforge.net/
+
+INtegration with OpenMPI?
+
