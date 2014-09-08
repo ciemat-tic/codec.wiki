@@ -19,6 +19,24 @@ The goal of this objective is to build the testbed for the development of the pr
 Check this
 https://fedoraproject.org/wiki/Getting_started_with_virtualization/es
 
+
+#### Xen
+Installation:
+
+```bash
+yum install xen
+```
+
+Official [Begginers Guide](http://wiki.xenproject.org/wiki/Xen_Project_Beginners_Guide)
+
+Basic Guide:
+* start Xend (the mother of the lamb):  
+
+```bash
+sudo service xend start
+```
+
+
 ####OpenNebula
 
 
