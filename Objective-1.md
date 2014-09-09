@@ -66,6 +66,18 @@ virt-manager
 
 http://docs.opennebula.org/4.8/design_and_installation/quick_starts/qs_centos_xen.html
 
+* descarga de paquetes desde http://opennebula.org/index.php/software/software
+* eliminacion del paquete de kvm opennebula-node-kvm-4.8.0-1.x86_64.rpm
+* desinstalar mySQLserver para evitar conflicto de paquetes
+* instalación con 
+```bash
+yum localinstall *rpm
+/usr/share/one/install_gems
+```
+* Arrancar con:
+```bash
+service opennebula start
+service opennebula-sunstone start
 
 
 ####Slurm
