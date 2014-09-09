@@ -31,8 +31,6 @@ yum install xen
     * Official [Begginers Guide](http://wiki.xenproject.org/wiki/Xen_Project_Beginners_Guide)
     * Official Xen on Fedora http://wiki.xen.org/wiki/Fedora_Host_Installation
 
-VOY POR AQUI, DESPUES DE INSTALAR ''Using libvirt and the Typical Fedora Virt-Tools''
-
 Basic Guide:
 * start Xend (the mother of the lamb):  
 
@@ -46,8 +44,22 @@ sudo service xend start
 yum install libvirt-daemon-xen python-virtinst libvirt-daemon-config-network libvirt-daemon-driver-network virt-manager virt-viewer
 ```
 
+    * Virt-install is part of the Virtual Machine Manager, a RedHat sponsored project to create, install and manage virtual machines such as, for instance Xen DomUs or KVM guests. http://wiki.xen.org/wiki/DomU_Install_with_Virt-Install
 
+```bash
+yum install libvirt python-virtinst virt-install
+```
+    * start libvirtd
+```bash
+service libvirtd restart
+```
 
+    * Start virt-manager, the graphical interface that  manages everything
+```bash
+virt-manager
+```
+
+   * Create a new image. I have found a reliable mirror in http://ftp.cica.es/fedora/linux/releases/19/Fedora/x86_64/os/ , although more tasks have to be done 
 
 
 ####OpenNebula
