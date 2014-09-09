@@ -64,6 +64,9 @@ virt-manager
 
 ####OpenNebula
 
+http://docs.opennebula.org/4.8/design_and_installation/quick_starts/qs_centos_xen.html
+
+
 
 ####Slurm
 
