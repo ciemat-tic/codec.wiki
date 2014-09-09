@@ -100,9 +100,13 @@ EDITOR=vi onetemplate update CentOS-6.5   : edita la template, diciendo que el e
 EDITOR=vi oneuser update oneadmin
    add SSH_PUBLIC_KEY="(content of cat ~/.ssh/id_dsa.pub)"
 
- onetemplate instantiate "CentOS-6.5" --name "My Scratch VM"   : starts VM
-
 ```
+
+*    start VM with
+```bash
+ onetemplate instantiate "CentOS-6.5" --name "My Scratch VM"  
+```
+
 
 
 
