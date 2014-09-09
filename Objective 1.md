@@ -78,6 +78,33 @@ yum localinstall *rpm
 ```bash
 service opennebula start
 service opennebula-sunstone start
+```
+
+* configuracion
+```bash
+onehost create localhost -i xen -v xen -n dummy  : hace que localhost sea un host con Xen
+onevnet create mynetwork.one : crea red para opennebula (fichero presente en /opennebula/ de este repo )
+
+oneimage create --name "CentOS-6.5_x86_64" \
+    --path "http://appliances.c12g.com/CentOS-6.5/centos6.5.qcow2.gz" \
+    --driver qcow2 \
+    --datastore default  : crea una imagen
+
+onetemplate create --name "CentOS-6.5" --cpu 1 --vcpu 1 --memory 512 \
+    --arch x86_64 --disk "CentOS-6.5_x86_64" --nic "private" --vnc \
+    --ssh  : crea una template para esa imagen, con su memoria, CPUs y tal
+
+EDITOR=vi onetemplate update CentOS-6.5   : edita la template, diciendo que el editor sea vi
+    add  BOOTLOADER = "pygrub", to the "CPU" section
+
+EDITOR=vi oneuser update oneadmin
+   add SSH_PUBLIC_KEY="(content of cat ~/.ssh/id_dsa.pub)"
+
+ onetemplate instantiate "CentOS-6.5" --name "My Scratch VM"   : starts VM
+
+```
+
+
 
 
 ####Slurm
