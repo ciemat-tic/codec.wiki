@@ -80,31 +80,33 @@ service opennebula start
 service opennebula-sunstone start
 ```
 
+* change passwords. Sunstone password is stored in /var/lib/one/.one/one_auth . 
+    * Log in with that 
+    * Change password in sunstone
+    * put the same one in the file
+    * (there probably is a better way to do this. This one works though) 
+
+
 * configuracion
 ```bash
-onehost create localhost -i xen -v xen -n dummy  : hace que localhost sea un host con Xen
-onevnet create mynetwork.one : crea red para opennebula (fichero presente en /opennebula/ de este repo )
+onehost create localhost -i xen -v xen -n dummy  # hace que localhost sea un host con Xen
+onevnet create mynetwork.one # crea red para opennebula (fichero presente en /opennebula/ de este repo )
 
 oneimage create --name "CentOS-6.5_x86_64" \
     --path "http://appliances.c12g.com/CentOS-6.5/centos6.5.qcow2.gz" \
     --driver qcow2 \
-    --datastore default  : crea una imagen
+    --datastore default #crea una imagen
 
 onetemplate create --name "CentOS-6.5" --cpu 1 --vcpu 1 --memory 512 \
     --arch x86_64 --disk "CentOS-6.5_x86_64" --nic "private" --vnc \
-    --ssh  : crea una template para esa imagen, con su memoria, CPUs y tal
+    --ssh  #crea una template para esa imagen, con su memoria, CPUs y tal
 
-EDITOR=vi onetemplate update CentOS-6.5   : edita la template, diciendo que el editor sea vi
+EDITOR=vi onetemplate update CentOS-6.5   #edita la template, diciendo que el editor sea vi
     add  BOOTLOADER = "pygrub", to the "CPU" section
 
 EDITOR=vi oneuser update oneadmin
    add SSH_PUBLIC_KEY="(content of cat ~/.ssh/id_dsa.pub)"
 
-```
-
-* start VM with
-```bash
- onetemplate instantiate "CentOS-6.5" --name "My Scratch VM"  
 ```
 * Configure ssh server, so passwordless connections can be stablished between "oneadmin" and "root" at localhost.
 ```bash
@@ -118,7 +120,12 @@ Host *
 EOT    
 chmod 600 ~/.ssh/config
 
+```
 
+* start VM with
+```bash
+ onetemplate instantiate "CentOS-6.5" --name "My Scratch VM"  
+```
 
 ####Slurm
 
