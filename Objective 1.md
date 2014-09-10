@@ -102,12 +102,21 @@ EDITOR=vi oneuser update oneadmin
 
 ```
 
-*    start VM with
+* start VM with
 ```bash
  onetemplate instantiate "CentOS-6.5" --name "My Scratch VM"  
 ```
+* Configure ssh server, so passwordless connections can be stablished between "oneadmin" and "root" at localhost.
+```bash
+sudo service sshd start : start ssh
 
-
+#(as oneadmin) configuración passwordless ssh
+cat << EOT > ~/.ssh/config
+Host *
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+EOT    
+chmod 600 ~/.ssh/config
 
 
 
