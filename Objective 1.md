@@ -5,7 +5,7 @@ The goal of this objective is to build the testbed for the development of the pr
 
 ##Tools employed
 
-[KVM](http://www.linux-kvm.org/) Virtualization
+[Xen]() Virtualization
 
 [OpenNebula](http://opennebula.org/) Virtual Machine orchestrator
 
@@ -14,22 +14,11 @@ The goal of this objective is to build the testbed for the development of the pr
 
 ###Installation and configuration of the default environment
 
-####KVM
-
-Check this
-https://fedoraproject.org/wiki/Getting_started_with_virtualization/es
-
-
 #### Xen
-Installation:
 
-```bash
-yum install xen
-```
+Installation guide:
+* Official Xen on Fedora http://wiki.xen.org/wiki/Fedora_Host_Installation
 
-* A couple of guides I didn't follow
-    * Official [Begginers Guide](http://wiki.xenproject.org/wiki/Xen_Project_Beginners_Guide)
-    * Official Xen on Fedora http://wiki.xen.org/wiki/Fedora_Host_Installation
 
 Basic Guide:
 * start Xend (the mother of the lamb):  
@@ -37,29 +26,6 @@ Basic Guide:
 ```bash
 sudo service xend start
 ```
-* Using libvirt and the Typical Fedora Virt-Tools
-    * Installing the Packages
-
-```bash
-yum install libvirt-daemon-xen python-virtinst libvirt-daemon-config-network libvirt-daemon-driver-network virt-manager virt-viewer
-```
-
-    * Virt-install is part of the Virtual Machine Manager, a RedHat sponsored project to create, install and manage virtual machines such as, for instance Xen DomUs or KVM guests. http://wiki.xen.org/wiki/DomU_Install_with_Virt-Install
-
-```bash
-yum install libvirt python-virtinst virt-install
-```
-    * start libvirtd
-```bash
-service libvirtd restart
-```
-
-    * Start virt-manager, the graphical interface that  manages everything
-```bash
-virt-manager
-```
-
-   * Create a new image. I have found a reliable mirror in http://ftp.cica.es/fedora/linux/releases/19/Fedora/x86_64/os/ , although more tasks have to be done 
 
 
 ####OpenNebula
@@ -110,7 +76,7 @@ EDITOR=vi oneuser update oneadmin
 ```
 * Configure ssh server, so passwordless connections can be stablished between "oneadmin" and "root" at localhost.
 ```bash
-sudo service sshd start : start ssh
+sudo service sshd start # start ssh
 
 #(as oneadmin) configuración passwordless ssh
 cat << EOT > ~/.ssh/config
@@ -174,3 +140,18 @@ INtegration with OpenMPI?
     * (obfuscated) job and job-submitter names, to help identify repeated or related jobs
     * more types of usage information
     * CPI (cycles per instruction) and memory traffic for some of the machines
+
+
+### Daily work:
+Things to have running to develop
+```bash
+
+#SSH server
+sudo service sshd start
+
+#Xen
+sudo service xend start
+ 
+#Open Nebula
+service opennebula start
+service opennebula-sunstone start
