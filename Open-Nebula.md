@@ -59,8 +59,7 @@ chmod 600 ~/.ssh/config
 ```
 
 * Move datastore to user space (if desired). In my case, it was on a 50 GB drive and I wanted it to be at my home (250 GB)
-
-    *Move it
+    * Move it .
 ```bash
 mkdir /home/one_files/datastores #or any other
 chown oneadmin:oneadmin /home/one_files -R #permissions
