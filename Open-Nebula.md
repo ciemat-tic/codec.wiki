@@ -44,6 +44,9 @@ EDITOR=vi oneuser update oneadmin
    add SSH_PUBLIC_KEY="(content of cat ~/.ssh/id_dsa.pub)"
 
 ```
+
+* (EYE!) (OJO) If you configure SSH_PUBLIC_KEY with Sunstone graphic interface, be aware of the copy/paste: DO NOT INTRODUCE line breaks when copy/pasting from shell. If not, passwordless ssh will fail
+
 * Configure ssh server, so passwordless connections can be stablished between "oneadmin" and "root" at localhost.
 ```bash
 sudo service sshd start # start ssh
