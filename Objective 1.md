@@ -30,7 +30,7 @@ sudo service xend start
 
 ####OpenNebula
 
-This is on a sepparate page, [OpenNebula](../Open-Nebula)
+This is on a sepparate page, [OpenNebula](Open-Nebula)
 ####Slurm
 
 Links: 
