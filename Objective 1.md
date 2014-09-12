@@ -90,12 +90,21 @@ chmod 600 ~/.ssh/config
 
 * Move datastore to user space (if desired). In my case, it was on a 50 GB drive and I wanted it to be at my home (250 GB)
 
+    *Move it
 ```bash
 mkdir /home/one_files/datastores #or any other
 chown oneadmin:oneadmin /home/one_files -R #permissions
 mv /var/lib/one/datastores/* /home/one_files/datastores #move content
 rmdir /var/lib/one/datastores
 ln -s /home/one_files/datastores /var/lib/one/datastores #and create symlink
+```
+    * Change info in open nebula config file
+```bash
+vi /etc/one/oned.conf
+
+#look for this variable, uncomment and set value
+DATASTORE_LOCATION  = /home/one_files/datastores
+DATASTORE_BASE_PATH = /home/one_files/datastores
 ```
 
 
