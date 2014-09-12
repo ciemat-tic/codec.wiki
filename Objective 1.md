@@ -88,6 +88,17 @@ chmod 600 ~/.ssh/config
 
 ```
 
+* Move datastore to user space (if desired). In my case, it was on a 50 GB drive and I wanted it to be at my home (250 GB)
+
+```bash
+mkdir /home/one_files/datastores #or any other
+chown oneadmin:oneadmin /home/one_files -R #permissions
+mv /var/lib/one/datastores/* /home/one_files/datastores #move content
+rmdir /var/lib/one/datastores
+ln -s /home/one_files/datastores /var/lib/one/datastores #and create symlink
+```
+
+
 * start VM with
 ```bash
  onetemplate instantiate "CentOS-6.5" --name "My Scratch VM"  
