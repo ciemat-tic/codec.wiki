@@ -84,3 +84,13 @@ DATASTORE_BASE_PATH = /home/one_files/datastores
 ```bash
  onetemplate instantiate "CentOS-6.5" --name "My Scratch VM"  
 ```
+
+## Usage
+
+Mostly everything can be done through Sunstone interface. This are some notes on particular stuff
+
+####Creating persistent / non persistent images
+
+When you create an image, there is a "persistent" option (just right to "clone").
+
+Note that when you declare an image to be persistente, you can only instantiate it once. The basic idea is then to have a set of "persistent" images with the correct configuration and clone them to try stuff
