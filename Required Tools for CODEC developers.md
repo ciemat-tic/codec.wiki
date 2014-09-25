@@ -6,7 +6,7 @@ Right now, the recommended tools are
 
 1. [GitHub](https://github.com/ciemat-tic/CODEC) for source repository
 
-2. [Waffle](https://waffle.io/ciemat-tic/codec) for a high level vision of the ticket status in a AGILE-Scrum approach. See [Agile-Scrum](../Agile-Scrum) for a description of the methodology and its implementation in CODEC. 
+2. [Waffle](https://waffle.io/ciemat-tic/codec) for a high level vision of the ticket status in a AGILE-Scrum approach. See [Agile-Scrum](Agile-Scrum) for a description of the methodology and its implementation in CODEC. 
 
 3. [SmartGIT] (http://www.syntevo.com/smartgit) as local GIT GUI
 
