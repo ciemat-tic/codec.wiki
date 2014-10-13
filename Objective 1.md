@@ -25,6 +25,8 @@ Basic Guide:
 
 ```bash
 sudo service xend start
+sudo service xendomains start
+
 ```
 * Commands:
 ```bash
