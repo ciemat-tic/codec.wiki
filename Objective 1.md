@@ -30,6 +30,7 @@ sudo service xend start
 ```bash
 xl list #lista maquinas virtuales
 xl destroy NAME #borra una vm
+```
 
 ####OpenNebula
 
