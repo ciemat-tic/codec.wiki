@@ -26,7 +26,10 @@ Basic Guide:
 ```bash
 sudo service xend start
 ```
-
+* Commands:
+```bash
+xl list #lista maquinas virtuales
+xl destroy NAME #borra una vm
 
 ####OpenNebula
 
