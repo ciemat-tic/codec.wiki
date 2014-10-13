@@ -47,9 +47,14 @@ EDITOR=vi oneuser update oneadmin
 
 * (EYE!) (OJO) If you configure SSH_PUBLIC_KEY with Sunstone graphic interface, be aware of the copy/paste: DO NOT INTRODUCE line breaks when copy/pasting from shell. If not, passwordless ssh will fail
 
-* Configure ssh server, so passwordless connections can be stablished between "oneadmin" and "root" at localhost.
+* Configure ssh server in host machine (in my case, localhost), so passwordless connections can be stablished between "oneadmin" and "root" at localhost.
 ```bash
+
+#start ssh server
 sudo service sshd start # start ssh
+
+# (optional). Make ssh server to start on boot
+ sudo systemctl enable sshd
 
 #(as oneadmin) configuración passwordless ssh
 cat << EOT > ~/.ssh/config
