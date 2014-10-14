@@ -14,6 +14,15 @@ The goal of this objective is to build the testbed for the development of the pr
 
 ###Installation and configuration of the default environment
 
+#### CentOS
+
+*Install it (no big deal)
+
+*Install [EPEL](https://fedoraproject.org/wiki/EPEL/es) repository, a set of useful resources out of the official repo
+``bash
+#this should work
+ yum install epel-release
+```
 #### Xen
 
 Installation guide:
