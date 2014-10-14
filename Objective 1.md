@@ -19,7 +19,7 @@ The goal of this objective is to build the testbed for the development of the pr
 *Install it (no big deal)
 
 *Install [EPEL](https://fedoraproject.org/wiki/EPEL/es) repository, a set of useful resources out of the official repo
-``bash
+```bash
 #this should work
  yum install epel-release
 ```
