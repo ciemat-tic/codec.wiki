@@ -16,9 +16,9 @@ The goal of this objective is to build the testbed for the development of the pr
 
 #### CentOS
 
-*Install it (no big deal)
+* Install it (no big deal)
 
-*Install [EPEL](https://fedoraproject.org/wiki/EPEL/es) repository, a set of useful resources out of the official repo
+* Install [EPEL](https://fedoraproject.org/wiki/EPEL/es) repository, a set of useful resources out of the official repo
 ```bash
 #this should work
  yum install epel-release
@@ -48,12 +48,12 @@ xl destroy NAME #borra una vm
 Apparently easier to install and employ that Xen. Great integration with CentOS
 
 
-*Install KVM
+* Install KVM
 ```bash
 yum install kvm kmod-kvm
 ```
 
-*Install QEMU, a set of commands for an easy management
+* Install QEMU, a set of commands for an easy management
 ```bash
 yum install  qemu
 ```
@@ -67,7 +67,7 @@ qemu-img create -f qcow2 vdisk.img 10G
 qemu-system-x86_64 -hda vdisk.img -cdrom Descargas/CentOS-7.0-1406-x86_64-Minimal.iso -m 512 -boot d
 ```
 
-*Start VM
+* Start VM
 ```bash
 qemu-system-x86_64 vdisk.img 
 ```
