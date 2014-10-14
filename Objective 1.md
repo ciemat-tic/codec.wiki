@@ -5,7 +5,7 @@ The goal of this objective is to build the testbed for the development of the pr
 
 ##Tools employed
 
-[Xen]() Virtualization
+[Xen]() or [KVM]() Virtualization
 
 [OpenNebula](http://opennebula.org/) Virtual Machine orchestrator
 
@@ -32,6 +32,35 @@ sudo service xendomains start
 ```bash
 xl list #lista maquinas virtuales
 xl destroy NAME #borra una vm
+```
+
+
+#### KVM
+Apparently easier to install and employ that Xen. Great integration with CentOS
+
+
+*Install KVM
+```bash
+yum install kvm kmod-kvm
+```
+
+*Install QEMU, a set of commands for an easy management
+```bash
+yum install  qemu
+```
+
+* Create VM
+```bash
+#Create virtual hard disk disk. Up to 10 GB
+qemu-img create -f qcow2 vdisk.img 10G 
+
+#Install "Descargas/CentOS-7.0-1406-x86_64-Minimal.iso" in that hard disk, assigning 512 MB RAM. 
+qemu-system-x86_64 -hda vdisk.img -cdrom Descargas/CentOS-7.0-1406-x86_64-Minimal.iso -m 512 -boot d
+```
+
+*Start VM
+```bash
+qemu-system-x86_64 vdisk.img 
 ```
 
 ####OpenNebula
