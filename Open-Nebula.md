@@ -32,12 +32,13 @@ The [official guide]  (http://docs.opennebula.org/4.8/design_and_installation/qu
     * put the same one in the file
     * (there probably is a better way to do this. This one works though) 
 
-
+* Add host
 ```bash
 
 onehost create localhost -i xen -v xen -n dummy #Some xen-specific confign
 onehost create localhost -i kvm -v kvm -n dummy #and KVM
-
+```
+* Create image, network and configure it. This can all be done with sunstone, but just in case...
 onevnet create mynetwork.one # crea red para opennebula (fichero presente en /opennebula/ de este repo )
 
 oneimage create --name "CentOS-6.5_x86_64" \
@@ -75,7 +76,6 @@ Host *
     UserKnownHostsFile /dev/null
 EOT    
 chmod 600 ~/.ssh/config
-
 ```
 
 * Move datastore to user space (if desired). In my case, it was on a 50 GB drive and I wanted it to be at my home (250 GB)
