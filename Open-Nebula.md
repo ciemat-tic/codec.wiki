@@ -1,5 +1,5 @@
-##Configuration of Open Nebula
- 
+##Installation on Xen
+
 http://docs.opennebula.org/4.8/design_and_installation/quick_starts/qs_centos_xen.html
 
 * descarga de paquetes desde http://opennebula.org/index.php/software/software
@@ -9,12 +9,50 @@ http://docs.opennebula.org/4.8/design_and_installation/quick_starts/qs_centos_xe
 ```bash
 yum localinstall *rpm
 /usr/share/one/install_gems
+
+
 ```
-* Arrancar con:
+* start with:
 ```bash
 service opennebula start
 service opennebula-sunstone start
 ```
+
+
+
+##Installation with CentOS/ KVM
+
+This is an extract of the [official guide]  (http://docs.opennebula.org/4.8/design_and_installation/quick_starts/qs_centos_xen.html). You probably want to check it.
+
+
+* Create repo
+```bash
+$ more /etc/yum.repos.d/opennebula.repo 
+[opennebula]
+name=opennebula
+baseurl=http://downloads.opennebula.org/repo/4.8/CentOS/7/x86_64/
+enabled=1
+gpgcheck=0
+```
+
+* Install 
+```bash 
+#packages
+yum install opennebula-server opennebula-sunstone
+
+#required gems (ruby stuff)
+sudo /usr/share/one/install_gems
+```
+
+*config sunstone port. Edit /etc/one/sunstone-server.conf and change **:host: 127.0.0.1** to **:host: 0.0.0.0**
+
+* start with:
+```bash
+service opennebula start
+service opennebula-sunstone start
+```
+
+## Configuration
 
 * change passwords. Sunstone password is stored in /var/lib/one/.one/one_auth . 
     * Log in with that 
@@ -23,9 +61,11 @@ service opennebula-sunstone start
     * (there probably is a better way to do this. This one works though) 
 
 
-* configuracion
 ```bash
-onehost create localhost -i xen -v xen -n dummy  # hace que localhost sea un host con Xen
+
+onehost create localhost -i xen -v xen -n dummy #Some xen-specific confign
+onehost create localhost -i kvm -v kvm -n dummy #and KVM
+
 onevnet create mynetwork.one # crea red para opennebula (fichero presente en /opennebula/ de este repo )
 
 oneimage create --name "CentOS-6.5_x86_64" \
