@@ -125,15 +125,31 @@ INtegration with OpenMPI?
 
 
 ### Daily work:
-Things to have running to develop
+Things to have running to develop. 
 ```bash
 
-#SSH server
+#SSH server (only if not set forever, or with CentOS)
 sudo service sshd start
 
-#Xen
+#Xen (only with Xen, obviously)
 sudo service xend start
  
 #Open Nebula
 service opennebula start
 service opennebula-sunstone start
+
+###Network stuff
+
+* IPs que tiene asociada un bridge. Se usa para ver las IPs que ha dado el virtualizador y si estan asociadas con el bridge virtual de KVM
+``` bash
+brctl showmacs virbr0 
+```
+
+* Hay que actualizar el resolv.conf de las maquinas virtuales.
+*    mirar cual es la IP del host con ifconfig -> la de virbr0
+*    hacer algo como
+```bash 
+# more /etc/resolv.conf 
+search ciemat.es
+nameserver 192.168.122.1 
+```
