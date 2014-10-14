@@ -22,35 +22,7 @@ service opennebula-sunstone start
 
 ##Installation with CentOS/ KVM
 
-This is an extract of the [official guide]  (http://docs.opennebula.org/4.8/design_and_installation/quick_starts/qs_centos_xen.html). You probably want to check it.
-
-
-* Create repo
-```bash
-$ more /etc/yum.repos.d/opennebula.repo 
-[opennebula]
-name=opennebula
-baseurl=http://downloads.opennebula.org/repo/4.8/CentOS/7/x86_64/
-enabled=1
-gpgcheck=0
-```
-
-* Install 
-```bash 
-#packages
-yum install opennebula-server opennebula-sunstone
-
-#required gems (ruby stuff)
-sudo /usr/share/one/install_gems
-```
-
-*config sunstone port. Edit /etc/one/sunstone-server.conf and change **:host: 127.0.0.1** to **:host: 0.0.0.0**
-
-* start with:
-```bash
-service opennebula start
-service opennebula-sunstone start
-```
+The [official guide]  (http://docs.opennebula.org/4.8/design_and_installation/quick_starts/qs_centos_xen.html) is great, just follow it
 
 ## Configuration
 
