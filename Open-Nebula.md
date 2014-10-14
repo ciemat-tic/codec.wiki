@@ -40,7 +40,7 @@ onehost create localhost -i kvm -v kvm -n dummy #and KVM
 ```
 * Create image, network and configure it. This can all be done with sunstone, but just in case...
 onevnet create mynetwork.one # crea red para opennebula (fichero presente en /opennebula/ de este repo )
-
+```bash
 oneimage create --name "CentOS-6.5_x86_64" \
     --path "http://appliances.c12g.com/CentOS-6.5/centos6.5.qcow2.gz" \
     --driver qcow2 \
