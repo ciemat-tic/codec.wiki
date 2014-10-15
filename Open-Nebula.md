@@ -111,3 +111,13 @@ Mostly everything can be done through Sunstone interface. This are some notes on
 When you create an image, there is a "persistent" option (just right to "clone").
 
 Note that when you declare an image to be persistente, you can only instantiate it once. The basic idea is then to have a set of "persistent" images with the correct configuration and clone them to try stuff
+
+
+####Noteworthy stuff
+
+* If the following error appears when starting the VM, the problem is with the "Template" config. Add "qcow2" (or whatever type the image is) to "storage - driver"
+
+```bash
+Carácter de escape es ^] 
+Error:error interno: No se puede encontrar dispositivo de caracteres (null)
+``` 
