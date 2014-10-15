@@ -140,9 +140,6 @@ service opennebula-sunstone start
 
 ###Network stuff
 
-* IPs que tiene asociada un bridge. Se usa para ver las IPs que ha dado el virtualizador y si estan asociadas con el bridge virtual de KVM
-``` bash
-brctl showmacs virbr0 
 ```
 
 * Hay que actualizar el resolv.conf de las maquinas virtuales.
