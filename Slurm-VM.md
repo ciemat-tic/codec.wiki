@@ -23,7 +23,13 @@ This is my experience on following https://computing.llnl.gov/linux/slurm/quicks
 (...)
 192.168.122.129 slurm-compute9
 ```
-    * make sure that users and groups have consistent PIDs. In my case, 
+* Configure IPtables. 
+    * On Master: TODO
+    * On Computing: TODO
+    * While not set, just iptables -F to allow everything
+
+
+* make sure that users and groups have consistent PIDs. In my case, 
 ```bash
 
 #/etc/group
@@ -39,6 +45,9 @@ slurm:x:500:500::/home/slurm:/bin/bash
 ```bash 
 #Install epel, gcc and some basic stuff
 yum install epel gcc wget perl
+
+#mysql 
+sudo yum install mysql mysql-dev
 
 ```
 
@@ -59,6 +68,10 @@ chown munge /var/run/munge/
 chmod 400 /etc/munge/munge.key
 chmod 711 /var/lib/munge/
 chmod 755 /var/run/munge/
+
+#make it start on system boot
+
+
 ```
  
 * Install slurm
