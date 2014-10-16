@@ -93,6 +93,13 @@ make install
 useradd -p slurm -m slurm
 
 ```
+
+* Create folder for Slurm sequrity copies
+```bash
+mkdir /var/spool/slurmState
+chown slurm slurmState/
+```
+
 * Configure: 
     * Execute doc/html/configurator.html. My options are:
 ```bash
@@ -100,8 +107,10 @@ master: slurm-master
 computing nodes: slurm-compute[1-9]
 partition: debug
 CPUs y tal: 1
-Memory: 512
+Memory: 1 # this is a minnimum, so no problem
 slurm user: slurm
+StateSaveLocation=/var/spool/slurmState
+
 
 and the rest, by default
 ```
