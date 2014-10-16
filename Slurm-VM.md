@@ -23,7 +23,17 @@ This is my experience on following https://computing.llnl.gov/linux/slurm/quicks
 (...)
 192.168.122.129 slurm-compute9
 ```
+    * make sure that users and groups have consistent PIDs. In my case, 
+```bash
 
+#/etc/group
+munge:x:499:
+slurm:x:500:
+
+#/etc/passwd
+slurm:x:500:500::/home/slurm:/bin/bash
+
+```
 
 * Install:
 ```bash 
@@ -35,7 +45,7 @@ yum install epel gcc wget perl
 * Install [MUNGE](https://code.google.com/p/munge/), employed for security. I followed guide here https://code.google.com/p/munge/wiki/InstallationGuide
 ```bash
 #install
-yum install munge
+yum install munge munge-devel
 
 #create random key
 dd if=/dev/urandom bs=1 count=1024 >/etc/munge/munge.key
