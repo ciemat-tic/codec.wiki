@@ -7,6 +7,24 @@ This is my experience on following https://computing.llnl.gov/linux/slurm/quicks
 
 * Start with a clean machine. in this case, image called "CentOS-minimal"
 
+* Network configuration:
+*    we want that the machine obtains its name via DNS. To do so, 
+*    remove any /etc/hostname
+*    remove name (if any) from /etc/sysconfig/network
+*    add the following /etc/hosts. The idea is that to obtain its name, the machine first look at the previous file (that don't provide any information) and then employ its /etc/hosts to determine its own name based on its IP. 
+```bash
+127.0.0.1   localhost.localdomain
+::1         localhost localhost.localdomain
+
+192.168.122.2 slurm-master
+192.168.122.11 slurm-master
+
+192.168.122.121 slurm-compute1
+(...)
+192.168.122.129 slurm-compute9
+```
+
+
 * Install:
 ```bash 
 #Install epel, gcc and some basic stuff
@@ -65,4 +83,3 @@ slurm user: slurm
 and the rest, by default
 ```
 *    copy resulting file to "/usr/local/etc/slurm.conf"
-
