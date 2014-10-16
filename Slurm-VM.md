@@ -115,3 +115,9 @@ StateSaveLocation=/var/spool/slurmState
 and the rest, by default
 ```
     * copy resulting file to "/usr/local/etc/slurm.conf"
+
+
+* Start it!
+    * Master: ``` slurmctl```
+    * worker nodes: ```slurmd```
+    * (add -Dvvv for debug)
