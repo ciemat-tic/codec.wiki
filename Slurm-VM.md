@@ -121,3 +121,20 @@ and the rest, by default
     * Master: ``` slurmctl```
     * worker nodes: ```slurmd```
     * (add -Dvvv for debug)
+
+
+
+####Testing
+There is an automatic regression testing suite. It is located in the downloaded folder with the source code and so, "/testsuite/expect".
+
+* it requires a packages. 
+```bash
+yum install expect 
+```
+* Configuration file: say where are the slurm executables.
+```bash
+ whereis scontrol # now you know  where they are
+vi globals.local
+   set slurm_dir     "/usr/local"  #where this is the location obtained with the whereis command
+```
+
