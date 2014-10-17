@@ -37,6 +37,39 @@ yum install ntp
 vi /etc/rc.local
 ```
 
+* Configure NFS server, so they share "/home"
+```
+#SERVER
+#install packages
+yum install nfs-utils nfs-utils-lib
+
+#start services
+chkconfig nfs on 
+service rpcbind start
+service nfs start
+
+#export home directory
+vi /etc/exports
+/home 192.168.122.*(rw,sync,no_root_squash,no_subtree_check)
+
+#start exporting
+ exportfs -a
+
+#CLIENTS
+#install
+yum install nfs-utils nfs-utils-lib
+
+#create folders
+mkdir /home
+
+#and mount!
+mount slurm-master:/home /home
+
+#add it to /etc/fstab, so it starts at init time
+slurm-master:/home  /home   nfs      auto,noatime,nolock,bg,nfsvers=3,intr,tcp,actimeo=1800 0 0
+
+
+```
 
 * make sure that users and groups have consistent PIDs. In my case, 
 ```bash
