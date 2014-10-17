@@ -28,6 +28,15 @@ This is my experience on following https://computing.llnl.gov/linux/slurm/quicks
     * On Computing: TODO
     * While not set, just iptables -F to allow everything
 
+* Configure NTP server so all the machines have the same time
+```bash
+yum install ntp
+/etc/init.d/ntpd restart
+
+#make it start on boot by adding same line on 
+vi /etc/rc.local
+```
+
 
 * make sure that users and groups have consistent PIDs. In my case, 
 ```bash
