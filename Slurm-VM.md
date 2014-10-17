@@ -4,6 +4,9 @@
 
 This is my experience on following https://computing.llnl.gov/linux/slurm/quickstart_admin.html
 
+Note that there are two users. In the master machine everythign is executed as root. In the computing elements, slurm daemons and stuff is executed as "slurm". This is different that in the configuration manuals, and explains the manual creation of several folders.
+
+
 
 * Start with a clean machine. in this case, image called "CentOS-minimal"
 
@@ -142,6 +145,13 @@ mkdir /var/spool/slurmState
 chown slurm slurmState/
 ```
 
+*folder for some slurm info
+```bash
+ mkdir /var/run/slurm
+ chown slurm /var/run/slurm/
+```
+
+
 * Configure: 
     * Execute doc/html/configurator.html. My options are:
 ```bash
@@ -151,7 +161,13 @@ partition: debug
 CPUs y tal: 1
 Memory: 1 # this is a minnimum, so no problem
 slurm user: slurm
+SlurmdUser: slurm (who will run slurm daemon and thus execute stuff on the clusters)
 StateSaveLocation=/var/spool/slurmState
+
+SlurmctldPidFile=/var/run/slurm/slurmctld.pid 
+SlurmdPidFile=/var/run/slurm/slurmd.pid
+
+
 
 
 and the rest, by default
@@ -179,4 +195,3 @@ yum install expect
 vi globals.local
    set slurm_dir     "/usr/local"  #where this is the location obtained with the whereis command
 ```
-
