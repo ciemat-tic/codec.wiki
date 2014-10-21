@@ -23,7 +23,9 @@ The goal of this objective is to build the testbed for the development of the pr
 #this should work
  yum install epel-release
 ```
-#### Xen
+
+####Virtual Machines
+##### Xen
 
 Installation guide:
 * Official Xen on Fedora http://wiki.xen.org/wiki/Fedora_Host_Installation
@@ -44,7 +46,7 @@ xl destroy NAME #borra una vm
 ```
 
 
-#### KVM
+##### KVM
 Apparently easier to install and employ that Xen. Great integration with CentOS
 
 
@@ -72,6 +74,18 @@ qemu-system-x86_64 -hda vdisk.img -cdrom Descargas/CentOS-7.0-1406-x86_64-Minima
 qemu-system-x86_64 vdisk.img 
 ```
 
+##### Networking
+Configure network to grant internet access to VMs.
+(this is how it is done with CentOS + KVM, probably simmilar with different plattforms)
+
+* obtain host IP with ipconfig -> virbr0
+* Set this ip in the VMs
+```bash 
+# more /etc/resolv.conf 
+search ciemat.es
+nameserver 192.168.122.1 
+```
+
 ####OpenNebula
 
 This is on a sepparate page, [OpenNebula](Open-Nebula)
@@ -82,7 +96,8 @@ Links:
 * Documentation: https://computing.llnl.gov/linux/slurm/documentation.html
 * Pretty useless presentation, *Overview of a virtual cluster using OpenNebula and SLURM* . May be of interest though: https://portal.futuregrid.org/sites/default/files/one-slurm.pdf
 
-
+Installation & Configuration:
+* There is a sepparate page on how to install & configure a Vm-based slurm cluster, [Slurm-VM](Slurm-VM)
 
 ####Checkpoint libraries to test and explore
 
@@ -138,15 +153,3 @@ sudo service xend start
 service opennebula start
 service opennebula-sunstone start
 
-###Network stuff
-
-```
-
-* Hay que actualizar el resolv.conf de las maquinas virtuales.
-*    mirar cual es la IP del host con ifconfig -> la de virbr0
-*    hacer algo como
-```bash 
-# more /etc/resolv.conf 
-search ciemat.es
-nameserver 192.168.122.1 
-```
