@@ -172,6 +172,11 @@ IMPORTANT: there is a testsuite for this library, but it fails and hangs my virt
 
 Download from official repo. At this moment it is located [here](http://crd.lbl.gov/groups-depts/ftg/projects/current-projects/BLCR/berkeley-lab-checkpoint-restart-for-linux-blcr-downloads/)
 
+Required libraries
+```
+yum install kernel-devel
+```
+
 Install
 ```bash
 tar zxf blcr-<VERSION>.tar.gz
@@ -184,10 +189,18 @@ make install
 
 Configure
 ```
-#Load libraries at boot time for every user
-vi  /etc/sysconfig/modules/blcr.modules 
+#Load modules at boot time for every user
+vi  /etc/sysconfig/modules/blcr.modules
+#!/bin/sh
 /sbin/insmod /usr/local/lib/blcr/2.6.32-431.29.2.el6.x86_64/blcr_imports.ko 
 /sbin/insmod /usr/local/lib/blcr/2.6.32-431.29.2.el6.x86_64/blcr.ko 
+
+chmod 755  /etc/sysconfig/modules/blcr.modules
+
+
+#and indicate library path on boot
+vi /etc/profile
+export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64
 ```
 
 Command-line based test (there are some more in [the official user guide](https://upc-bugs.lbl.gov/blcr/doc/html/BLCR_Users_Guide.html):
