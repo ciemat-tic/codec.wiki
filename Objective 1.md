@@ -74,7 +74,7 @@ qemu-system-x86_64 -hda vdisk.img -cdrom Descargas/CentOS-7.0-1406-x86_64-Minima
 qemu-system-x86_64 vdisk.img 
 ```
 
-##### Networking
+##### Configuration
 Configure network to grant internet access to VMs.
 (this is how it is done with CentOS + KVM, probably simmilar with different plattforms)
 
@@ -84,6 +84,12 @@ Configure network to grant internet access to VMs.
 # more /etc/resolv.conf 
 search ciemat.es
 nameserver 192.168.122.1 
+```
+
+Disable SElinux
+```bash
+vi /etc/sysconfig/selinux
+SELINUX=disabled
 ```
 
 ####OpenNebula
