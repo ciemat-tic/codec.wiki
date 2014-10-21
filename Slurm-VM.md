@@ -6,7 +6,7 @@ This is my experience on following https://computing.llnl.gov/linux/slurm/quicks
 
 Note that there are two users. In the master machine everythign is executed as root. In the computing elements, slurm daemons and stuff is executed as "slurm". This is different that in the configuration manuals, and explains the manual creation of several folders.
 
-This starts with a clean machine. in this case, image called "CentOS-minimal". Unless explicitely stated, these steps must be perfomred both in Slurm Master and Compute
+This starts with a clean machine. in this case, image called "CentOS-minimal" (user= root, password = admin). Unless explicitely stated, these steps must be perfomred both in Slurm Master and Compute
 
 ##### Users
 
