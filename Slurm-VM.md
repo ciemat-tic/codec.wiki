@@ -248,13 +248,18 @@ su slurm -c  '/usr/local/sbin/slurmdbd start'
 ####Testing
 There is an automatic regression testing suite. It is located in the downloaded folder with the source code and so, "/testsuite/expect".
 
-* it requires a packages. 
+Install: it requires a package. 
 ```bash
 yum install expect 
 ```
-* Configuration file: say where are the slurm executables.
+Configuration file: say where are the slurm executables.
 ```bash
  whereis scontrol # now you know  where they are
 vi globals.local
    set slurm_dir     "/usr/local"  #where this is the location obtained with the whereis command
+```
+
+Execute:
+```bash
+./regression
 ```
