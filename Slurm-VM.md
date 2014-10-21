@@ -64,8 +64,9 @@ vi /etc/rc.local
 /etc/init.d/ntpd start
 ```
 
-#####Required Software
+####Required Software
 
+####NFS
 NFS server to share disk. In this case, they share "/home"
 
 ```
@@ -110,12 +111,15 @@ slurm:x:500:500::/home/slurm:/bin/bash
 
 ```
 
+#####Random stuff
+
 Install additional software:
 ```bash 
 #Install epel, gcc and some basic stuff
 yum install epel gcc wget perl
 ```
 
+#####MySQL
 Mysql configuration
 * Installation
 ```bash
@@ -136,6 +140,7 @@ grant all on slurm_acct_db.* TO 'slurm'@'localhost';
 grant all on slurm_acct_db.* TO 'slurm'@'slurm-master';
 ```
 
+#####Munge
 [MUNGE](https://code.google.com/p/munge/), employed for security. I followed guide here https://code.google.com/p/munge/wiki/InstallationGuide
 ```bash
 #install
@@ -158,6 +163,49 @@ chmod 755 /var/run/munge/
 service munge start
 
 ```
+
+#####BLCR
+
+This is the checkpointing library.
+
+IMPORTANT: there is a testsuite for this library, but it fails and hangs my virtual machine when running it. I have not tested it with this mechanism (just with the following instructions) and works fine, but who knows...
+
+Download from official repo. At this moment it is located [here](http://crd.lbl.gov/groups-depts/ftg/projects/current-projects/BLCR/berkeley-lab-checkpoint-restart-for-linux-blcr-downloads/)
+
+Install
+```bash
+tar zxf blcr-<VERSION>.tar.gz
+cd blcr-<VERSION>
+../configure [ options ]
+make
+make install
+```
+
+
+Configure
+```
+#Load libraries at boot time for every user
+vi  /etc/sysconfig/modules/blcr.modules 
+/sbin/insmod /usr/local/lib/blcr/2.6.32-431.29.2.el6.x86_64/blcr_imports.ko 
+/sbin/insmod /usr/local/lib/blcr/2.6.32-431.29.2.el6.x86_64/blcr.ko 
+```
+
+Command-line based test (there are some more in [the official user guide](https://upc-bugs.lbl.gov/blcr/doc/html/BLCR_Users_Guide.html):
+```bash
+#path and so
+cr_checkpoint --help
+
+#run with checkpointing 
+cr_run /bin/sleep 100
+
+#save status
+cr_checkpoint <pid of the app run in the previous line>
+
+#restore
+ cr_restart <file created in the previous path> 
+
+```
+
 
 ####SLURM 
 
