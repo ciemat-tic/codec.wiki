@@ -6,15 +6,35 @@ This is my experience on following https://computing.llnl.gov/linux/slurm/quicks
 
 Note that there are two users. In the master machine everythign is executed as root. In the computing elements, slurm daemons and stuff is executed as "slurm". This is different that in the configuration manuals, and explains the manual creation of several folders.
 
+This starts with a clean machine. in this case, image called "CentOS-minimal". Unless explicitely stated, these steps must be perfomred both in Slurm Master and Compute
 
+##### Users
 
-* Start with a clean machine. in this case, image called "CentOS-minimal"
+Create user slurm, which will manage everything. it is important that it has the same ID in all machines
 
-* Network configuration:
-    * we want that the machine obtains its name via DNS. To do so, 
-    * remove any /etc/hostname
-    * remove name (if any) from /etc/sysconfig/network
-    * add the following /etc/hosts. The idea is that to obtain its name, the machine first look at the previous file (that don't provide any information) and then employ its /etc/hosts to determine its own name based on its IP. 
+```
+#Create slurm user
+useradd -p slurm  -u 500 -m slurm
+```
+
+Create slurm folder, where everythign related to slurm (logs, config...) wil be stored
+```bash
+mkdir /var/spool/slurm/
+chown slurm /var/spool/slurm/
+
+mkdir /var/spool/slurm/slurmState
+chown slurm /var/spool/slurm/slurmState
+
+mkdir /var/spool/slurm/slurmd
+chown slurm /var/spool/slurm/slurmd
+```
+
+#####Network
+Network configuration:
+* we want that the machine obtains its name via DNS. To do so, 
+* remove any /etc/hostname
+* remove name (if any) from /etc/sysconfig/network
+* add the following /etc/hosts. The idea is that to obtain its name, the machine first look at the previous file (that don't provide any information) and then employ its /etc/hosts to determine its own name based on its IP. 
 ```bash
 127.0.0.1   localhost.localdomain
 ::1         localhost localhost.localdomain
@@ -26,28 +46,35 @@ Note that there are two users. In the master machine everythign is executed as r
 (...)
 192.168.122.129 slurm-compute9
 ```
-* Configure IPtables. 
-    * On Master: TODO
-    * On Computing: TODO
-    * While not set, just iptables -F to allow everything
+Configure IPtables. 
+* On Master: TODO
+* On Computing: TODO
+* in the meanwhile, disable
+```bash
+chkconfig iptables off
+```
 
-* Configure NTP server so all the machines have the same time
+Configure NTP server so all the machines have the same time
 ```bash
 yum install ntp
 /etc/init.d/ntpd restart
 
 #make it start on boot by adding same line on 
 vi /etc/rc.local
+/etc/init.d/ntpd start
 ```
 
-* Configure NFS server, so they share "/home"
+#####Required Software
+
+NFS server to share disk. In this case, they share "/home"
+
 ```
 #SERVER
 #install packages
 yum install nfs-utils nfs-utils-lib
 
 #start services
-chkconfig nfs on 
+chkconfig nfs on #with this one, it will start on boot
 service rpcbind start
 service nfs start
 
@@ -70,13 +97,10 @@ mount slurm-master:/home /home
 
 #add it to /etc/fstab, so it starts at init time
 slurm-master:/home  /home   nfs      auto,noatime,nolock,bg,nfsvers=3,intr,tcp,actimeo=1800 0 0
-
-
 ```
 
-* make sure that users and groups have consistent PIDs. In my case, 
+Make sure that users and groups have consistent PIDs. In my case, 
 ```bash
-
 #/etc/group
 munge:x:499:
 slurm:x:500:
@@ -86,17 +110,33 @@ slurm:x:500:500::/home/slurm:/bin/bash
 
 ```
 
-* Install:
+Install additional software:
 ```bash 
 #Install epel, gcc and some basic stuff
 yum install epel gcc wget perl
-
-#mysql 
-sudo yum install mysql mysql-dev
-
 ```
 
-* Install [MUNGE](https://code.google.com/p/munge/), employed for security. I followed guide here https://code.google.com/p/munge/wiki/InstallationGuide
+Mysql configuration
+* Installation
+```bash
+sudo yum install mysql mysql-dev mysql-server mysql-devel
+/usr/bin/mysql_install_db  # create tables and so
+```
+
+* Start on boot
+```bash
+vi /etc/rc.local
+add mysqld_safe&
+```
+
+* Configuration
+```bash
+#Grant access to user slurm (or whoever executes slurmdbd)
+grant all on slurm_acct_db.* TO 'slurm'@'localhost';
+grant all on slurm_acct_db.* TO 'slurm'@'slurm-master';
+```
+
+[MUNGE](https://code.google.com/p/munge/), employed for security. I followed guide here https://code.google.com/p/munge/wiki/InstallationGuide
 ```bash
 #install
 yum install munge munge-devel
@@ -115,11 +155,11 @@ chmod 711 /var/lib/munge/
 chmod 755 /var/run/munge/
 
 #make it start on system boot
-
-
 ```
- 
-* Install slurm
+
+####SLURM 
+
+Install slurm
 ```bash
 # Download SLURM from http://www.schedmd.com/#repos . I used
 wget http://www.schedmd.com/download/latest/slurm-14.03.8.tar.bz2
@@ -133,27 +173,14 @@ cd xxxxx
 ./configure
 make
 make install
-
-#Create slurm user
-useradd -p slurm -m slurm
-
 ```
 
-* Create folder for Slurm sequrity copies
+Create folder for Slurm sequrity copies
 ```bash
-mkdir /var/spool/slurmState
-chown slurm slurmState/
+mkdir /var/spool/slurm/slurmState
+chown slurm /var/spool/slurm/slurmState/
 ```
-
-*folder for some slurm info
-```bash
- mkdir /var/run/slurm
- chown slurm /var/run/slurm/
-```
-
-
-* Configure: 
-    * Execute doc/html/configurator.html. My options are:
+Slurm configuration can be done in two ways. The easiest one is to execute doc/html/configurator.html. My options are:
 ```bash
 master: slurm-master
 computing nodes: slurm-compute[1-9]
@@ -162,24 +189,44 @@ CPUs y tal: 1
 Memory: 1 # this is a minnimum, so no problem
 slurm user: slurm
 SlurmdUser: slurm (who will run slurm daemon and thus execute stuff on the clusters)
-StateSaveLocation=/var/spool/slurmState
-
-SlurmctldPidFile=/var/run/slurm/slurmctld.pid 
-SlurmdPidFile=/var/run/slurm/slurmd.pid
-
-
-
+StateSaveLocation=/var/spool/slurm/slurmState
+CheckpointDir = /var/spool/slurm/checkpoint
+SlurmctldPidFile=/var/spool/slurm/slurmctld.pid 
+SlurmdPidFile=/var/spool/slurm/slurmd.pid
+SlurmdSpoolDir=/var/spool/slurm/slurmd
 
 and the rest, by default
 ```
-    * copy resulting file to "/usr/local/etc/slurm.conf"
+Copy resulting file to "/usr/local/etc/slurm.conf"
 
 
-* Start it!
-    * Master: ``` slurmctl```
-    * worker nodes: ```slurmd```
-    * (add -Dvvv for debug)
-
+Configure accounting. To do so, create config file in "/usr/local/etc/slurmdbd.conf" . IN my case, contents are:
+```bash
+ArchiveEvents=yes
+ArchiveJobs=yes
+ArchiveSteps=no
+ArchiveSuspend=no
+#ArchiveScript=/usr/sbin/slurm.dbd.archive
+AuthInfo=/var/run/munge/munge.socket.2
+AuthType=auth/munge
+DbdHost=slurm-master
+DebugLevel=4
+PurgeEventAfter=1month
+PurgeJobAfter=12month
+PurgeStepAfter=1month
+PurgeSuspendAfter=1month
+LogFile=/var/spool/slurm/slurmdbd.log
+PidFile=/var/spool/slurm/slurmdbd.pid
+SlurmUser=slurm
+StoragePass=""
+StorageType=accounting_storage/mysql
+StorageUser=slurm
+```
+Start it!
+* Master: ``` slurmctl```
+* Master-accounting: ``` slurmcdbd```
+* worker nodes: ```slurmd```
+* (add -Dvvv for debug)
 
 
 ####Testing
