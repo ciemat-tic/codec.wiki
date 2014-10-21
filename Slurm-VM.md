@@ -155,6 +155,8 @@ chmod 711 /var/lib/munge/
 chmod 755 /var/run/munge/
 
 #make it start on system boot
+service munge start
+
 ```
 
 ####SLURM 
@@ -223,10 +225,24 @@ StorageType=accounting_storage/mysql
 StorageUser=slurm
 ```
 Start it!
-* Master: ``` slurmctl```
-* Master-accounting: ``` slurmcdbd```
-* worker nodes: ```slurmd```
+* Master (as slurm): ``` slurmctl```
+* Master-accounting (as slurm) : ``` slurmcdbd```
+* worker nodes (as root): ```slurmd```
 * (add -Dvvv for debug)
+
+
+Make it start on init. Add these lines in /etc/rc.local
+
+```bash
+#Master
+su slurm -c  '/usr/local/sbin/slurmctld start'
+
+mysqld_safe&
+sleep 10
+su slurm -c  '/usr/local/sbin/slurmdbd start'
+
+#computing elements
+/usr/local/sbin/slurmd start
 
 
 ####Testing
