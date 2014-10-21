@@ -291,7 +291,7 @@ su slurm -c  '/usr/local/sbin/slurmdbd start'
 
 #computing elements
 /usr/local/sbin/slurmd start
-
+```
 
 ####Testing
 There is an automatic regression testing suite. It is located in the downloaded folder with the source code and so, "/testsuite/expect". It must be accessible both from master and computing nodes. 
