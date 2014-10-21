@@ -253,7 +253,10 @@ Memory: 1 # this is a minnimum, so no problem
 slurm user: slurm
 SlurmdUser: slurm (who will run slurm daemon and thus execute stuff on the clusters)
 StateSaveLocation=/var/spool/slurm/slurmState
+
 CheckpointDir = /var/spool/slurm/checkpoint
+CheckpointType=checkpoint/blcr    
+
 SlurmctldPidFile=/var/spool/slurm/slurmctld.pid 
 SlurmdPidFile=/var/spool/slurm/slurmd.pid
 SlurmdSpoolDir=/var/spool/slurm/slurmd
@@ -307,6 +310,17 @@ su slurm -c  '/usr/local/sbin/slurmdbd start'
 ```
 
 ####Testing
+
+#####Manual tests
+This is not intensive, just some stuff to check configuration
+* sbatch <scriopt> -> sends script
+* sinfo  -> obtains info
+* srun -n bash -i -> interactive job
+* squeue -> queue status
+
+
+
+#####Automatic
 There is an automatic regression testing suite. It is located in the downloaded folder with the source code and so, "/testsuite/expect". It must be accessible both from master and computing nodes. 
 
 Install: it requires a package. 
