@@ -256,17 +256,18 @@ Install. As said, this is only required in the master, as will be exported via N
 ```bash
  tar -xzvf mpich-*
 
-#create folder where everything will be installed
-mkdir /home/mpich2
-cd /home/mpich2
+#create folder where everything will be installed, plus a tmp folder
+mkdir /home/mpich3
+mkdir /tmp/mpich3
+cd /tmp/mpich3
 
 #install
-(source code)/mpich-3.1.3/configure --prefix=/home/mpich2/
+(source code)/mpich-3.1.3/configure --prefix=/home/mpich3/
 make
 make install
 
 #update PATH so it can be used
-export PATH=/home/mpich2/bin:$PATH
+export PATH=/home/mpich3/bin:$PATH
 vi /etc/profile
 (copy the same export here)
 
