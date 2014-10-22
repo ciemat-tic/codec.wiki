@@ -27,6 +27,10 @@ chown slurm /var/spool/slurm/slurmState
 
 mkdir /var/spool/slurm/slurmd
 chown slurm /var/spool/slurm/slurmd
+
+mkdir /var/spool/slurm/checkpoint
+chown slurm /var/spool/slurm/checkpoint
+
 ```
 
 #####Network
@@ -254,7 +258,8 @@ slurm user: slurm
 SlurmdUser: slurm (who will run slurm daemon and thus execute stuff on the clusters)
 StateSaveLocation=/var/spool/slurm/slurmState
 
-CheckpointDir = /var/spool/slurm/checkpoint
+JobCheckpointDir=/var/spool/slurm/checkpoint
+
 CheckpointType=checkpoint/blcr    
 
 SlurmctldPidFile=/var/spool/slurm/slurmctld.pid 
@@ -290,6 +295,7 @@ StorageUser=slurm
 ```
 Start it!
 * Master (as slurm): ``` slurmctl```
+    * IMPORTANT: in the case of problem, restart forgetting past state (submitted jobs, node status and that) with "-c"
 * Master-accounting (as slurm) : ``` slurmcdbd```
 * worker nodes (as root): ```slurmd```
 * (add -Dvvv for debug)
@@ -318,7 +324,8 @@ This is not intensive, just some stuff to check configuration
 * srun -n bash -i -> interactive job
 * squeue -> queue status
 
-
+BLCR test
+* 
 
 #####Automatic
 There is an automatic regression testing suite. It is located in the downloaded folder with the source code and so, "/testsuite/expect". It must be accessible both from master and computing nodes. 
