@@ -33,6 +33,20 @@ chown slurm /var/spool/slurm/checkpoint
 
 ```
 
+Allow passwordless ssh from master to computing elements. NOTE: Here it is configured for user root, but possible must be done with someone else too.
+```bash
+#on master, as the user you want to configure
+#create key
+ssh-keygen -t rsa 
+
+#copy key to relevant folder on computing element. Change "root" for the user you want
+ssh root@slurm-compute1 mkdir -p .ssh
+cat .ssh/id_rsa.pub | ssh root@slurm-compute1 'cat >> .ssh/authorized_keys'
+
+#and test
+ssh slurm-compute1
+```
+
 #####Network
 Network configuration:
 * we want that the machine obtains its name via DNS. To do so, 
