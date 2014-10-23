@@ -319,6 +319,9 @@ SlurmctldPidFile=/var/spool/slurm/slurmctld.pid
 SlurmdPidFile=/var/spool/slurm/slurmd.pid
 SlurmdSpoolDir=/var/spool/slurm/slurmd
 
+MpiDefault=pmi2 #no idea why this one, but works with mpich2
+
+
 and the rest, by default
 ```
 Copy resulting file to "/usr/local/etc/slurm.conf"
