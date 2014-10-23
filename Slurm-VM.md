@@ -436,7 +436,7 @@ BLCR test
 #!/bin/sh 
 hostname
 sleep (100)
-echo "now exiting
+echo "now exiting"
 
 #first, local tests
 cr_run <scrip> #execute script with checkpoint support
