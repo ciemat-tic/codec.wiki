@@ -375,13 +375,40 @@ su slurm -c  '/usr/local/sbin/slurmdbd start'
 
 #####Manual tests
 This is not intensive, just some stuff to check configuration
-* sbatch <scriopt> -> sends script
-* sinfo  -> obtains info
-* srun -n bash -i -> interactive job
-* squeue -> queue status
+
+Basic Functions
+```bash
+#script
+#!/bin/sh 
+hostname
+
+sbatch <script> #sends to queue
+sinfo  #infrastructure status
+squeue #queue status
+scancel <id> #cancel job 
+srun <script> #like sbatch but does not send to queue and returns promt. Instead, it waits until ready, executes and returns answer
+```
 
 BLCR test
-* 
+
+```bash
+#script
+#!/bin/sh 
+hostname
+sleep (100)
+echo "now exiting
+
+#first, local tests
+cr_run <scrip> #execute script with checkpoint support
+cr_checkpoint <script_pid> #checkpoints task
+cr_restart context.<pid> #restart execution, where context.<pid> is the name of the context file
+
+#Then, slurm tests
+srun_cr <script> #identical to srun, but allows to stop / checkpoint (like cr_run)
+
+
+
+
 
 #####Automatic
 There is an automatic regression testing suite. It is located in the downloaded folder with the source code and so, "/testsuite/expect". It must be accessible both from master and computing nodes. 
