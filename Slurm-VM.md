@@ -376,7 +376,7 @@ su slurm -c  '/usr/local/sbin/slurmdbd start'
 #####Manual tests
 This is not intensive, just some stuff to check configuration
 
-Basic Functions
+Basic slurm  Functions
 ```bash
 #script
 #!/bin/sh 
@@ -388,6 +388,46 @@ squeue #queue status
 scancel <id> #cancel job 
 srun <script> #like sbatch but does not send to queue and returns promt. Instead, it waits until ready, executes and returns answer
 ```
+
+
+MPI
+```c
+/* C Example */
+#include <stdio.h>
+#include <mpi.h>
+
+int main (argc, argv)
+     int argc;
+     char *argv[];
+{
+  int rank, size;
+
+  MPI_Init (&argc, &argv);	/* starts MPI */
+  MPI_Comm_rank (MPI_COMM_WORLD, &rank);	/* get current process id */
+  MPI_Comm_size (MPI_COMM_WORLD, &size);	/* get number of processes */
+  printf( "Hello world from process %d of %d\n", rank, size );
+  sleep(30 * (rank + 1) );
+  printf( "Goodbye world from process %d of %d\n", rank, size );
+
+  MPI_Finalize();
+  return 0;
+}
+```
+
+Test:
+```
+#SCRIPT
+#!/bin/sh
+mpirun ./helloWorldMPI
+
+
+mpicc helloWorldMPI.c -o helloWorldMPI #Compile
+srun -n 3 helloWorldMPI #submission with srun, as before. Note that we employ application name here
+sbatch -N 3 mpi_script.sh  #here we employ the previous script. This is because sbatch does not support direct commands, just scripts
+```
+
+
+
 
 BLCR test
 
@@ -403,8 +443,16 @@ cr_run <scrip> #execute script with checkpoint support
 cr_checkpoint <script_pid> #checkpoints task
 cr_restart context.<pid> #restart execution, where context.<pid> is the name of the context file
 
-#Then, slurm tests
+#Then, slurm tests for serial tasks
 srun_cr <script> #identical to srun, but allows to stop / checkpoint (like cr_run)
+sbatch <script> this can be used only if checkpointing library has been specified in configuration (I think, not toatlly sure of this)
+scancel <id> #cancel job (so you can test the restart)
+scontrol checkpoint create <id> #creates a checkpoint of task Id of slurm
+scontrol checkpoint restart <id> #restarts a checkpoint of task Id of slurm
+
+#Last, slurm tests for parallel tasks
+sbatch <script> 
+
 
 
 
