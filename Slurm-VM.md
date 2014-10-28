@@ -64,9 +64,16 @@ Network configuration:
 192.168.122.11 slurm-master
 
 192.168.122.121 slurm-compute1
-(...)
+192.168.122.122 slurm-compute2
+192.168.122.123 slurm-compute3
+192.168.122.124 slurm-compute4
+192.168.122.125 slurm-compute5
+192.168.122.126 slurm-compute6
+192.168.122.127 slurm-compute7
+192.168.122.128 slurm-compute8
 192.168.122.129 slurm-compute9
 ```
+
 Configure IPtables. 
 * On Master: TODO
 * On Computing: TODO
