@@ -163,6 +163,9 @@ add mysqld_safe&
 
 * Configuration
 ```bash
+#login
+mysql
+
 #Grant access to user slurm (or whoever executes slurmdbd)
 grant all on slurm_acct_db.* TO 'slurm'@'localhost';
 grant all on slurm_acct_db.* TO 'slurm'@'slurm-master';
