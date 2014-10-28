@@ -143,8 +143,12 @@ slurm:x:500:500::/home/slurm:/bin/bash
 
 Install additional software:
 ```bash 
-#Install epel, gcc and some basic stuff
-yum install epel gcc wget perl
+#Install gcc and some basic stuff
+yum install gcc wget perl
+
+#This can be "epel" or "epel-release" depending on something (not totally sure of this, anyway)
+ yum install epel-release
+
 ```
 
 #####MySQL
