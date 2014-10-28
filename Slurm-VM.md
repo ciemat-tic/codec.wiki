@@ -212,6 +212,22 @@ Required libraries
 yum install kernel-devel
 ```
 
+REQUIRED PATCH
+This is necessary at the moment of writing this, but probably won't be in the future. Lord knows...
+```bash
+--- cr_module/cr_rstrt_req.c    25 Dec 2012 03:27:28 -0000      1.393.4.16
++++ cr_module/cr_rstrt_req.c    8 Sep 2014 23:40:48 -0000
+@@ -399,6 +399,7 @@
+            spin_lock_irq(&pidmap_lock);
+            upid = &pid->numbers[0];
+            hlist_add_head_rcu(&upid->pid_chain,
+&pid_hash[pid_hashfn(upid->nr, upid->ns)]);
++           upid->ns->nr_hashed++;
+            spin_unlock_irq(&pidmap_lock);
+        #endif
+        }
+```
+
 Install
 ```bash
 tar zxf blcr-<VERSION>.tar.gz
@@ -252,6 +268,12 @@ cr_checkpoint <pid of the app run in the previous line>
 #restore
  cr_restart <file created in the previous path> 
 
+```
+
+Full test
+```bash
+#From blcr folder
+make insmod check
 ```
 
 #####MPICH
