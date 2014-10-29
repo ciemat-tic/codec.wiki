@@ -71,3 +71,90 @@ Configure project:
 ```bash
 
 
+AUX
+
+
+1.- 
+#esdto es para que no descargue, luego hay que meter lo del git
+cd /tmp/slurm_aux
+
+
+
+2.- 
+
+#cleaning
+#rm -rf /tmp/slurm
+#mkdir /tmp/slurm
+#chmod 777 /tmp/slurm
+mkdir /var/spool/slurm/slurmState
+chown slurm /var/spool/slurm/slurmState/
+
+
+#compilation
+#./configure  --prefix=/tmp/slurm/ --exec-prefix=/tmp/slurm
+#make
+#make install
+
+#configuration
+export PATH=/tmp/slurm/bin/:/tmp/slurm/sbin:$PATH
+export LD_LIBRARY_PATH=/tmp/slurm/lib:$LD_LIBRARY_PATH 
+
+
+3.- FILE COPIED TO /tmp/slurm/etc/slurm.conf
+
+
+4.- #slurm execution
+#su slurm -c  '/tmp/slurm/sbin/slurmctld start'
+
+#testing
+sleep 10
+#ajustar path cuando lo integre con GIT
+cd /tmp/slurm_aux/workspace/testsuite/expect
+echo "set slurm_dir /tmp/slurm" > globals.local
+./regression
+
+5.- FILE
+
+ControlMachine=jenkins-master
+AuthType=auth/munge
+CacheGroups=0
+CheckpointType=checkpoint/blcr
+CryptoType=crypto/munge
+JobCheckpointDir=/tmp/slurm/checkpoint 
+MpiDefault=pmi2
+ProctrackType=proctrack/pgid
+ReturnToService=1
+SlurmctldPidFile=/tmp/slurm/slurmctld.pid
+SlurmctldPort=6817
+SlurmdPidFile=/tmp/slurm/slurmd.pid
+SlurmdPort=6818
+SlurmdSpoolDir=/tmp/slurm/slurmd
+SlurmUser=slurm
+SlurmdUser=root 
+StateSaveLocation=/tmp/slurm/slurmState
+SwitchType=switch/none
+TaskPlugin=task/none
+InactiveLimit=0
+KillWait=30
+MinJobAge=300
+SlurmctldTimeout=120
+SlurmdTimeout=300
+Waittime=0
+FastSchedule=1
+SchedulerType=sched/backfill
+SchedulerPort=7321
+SelectType=select/linear
+AccountingStorageType=accounting_storage/mysql
+AccountingStoreJobComment=YES
+ClusterName=cluster
+JobCompType=jobcomp/none
+JobAcctGatherFrequency=30
+JobAcctGatherType=jobacct_gather/none
+SlurmctldDebug=3
+SlurmdDebug=3
+NodeName=jenkins-compute[1-9] CPUs=1 RealMemory=1 Sockets=1 CoresPerSocket=1 ThreadsPerCore=1 State=UNKNOWN 
+PartitionName=debug Nodes=jenkins-compute[1-9] Default=YES MaxTime=INFINITE State=UP
+
+
+
+
