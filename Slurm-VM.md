@@ -488,11 +488,7 @@ scontrol checkpoint restart <id> #restarts a checkpoint of task Id of slurm
 
 #Last, slurm tests for parallel tasks
 sbatch <script> 
-
-
-
-
-
+```
 
 #####Automatic
 There is an automatic regression testing suite. It is located in the downloaded folder with the source code and so, "/testsuite/expect". It must be accessible both from master and computing nodes. 
