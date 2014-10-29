@@ -38,11 +38,36 @@ sudo service jenkins start/stop/restart
 
 And you can access Jenkins at <IP>:8080
 
+Now, as Slurm will require to have the same users in all machines, 
+```bash
+more /etc/passwd
+# see jenkins user ID
+ssh jenkins-compute1
+useradd  -u 498 -m jenkins
+```
+
+Create a test directory where Jenkins has file permissions
+```bash
+mkdir /home/tests
+chmod 777 /home/tests/
+```
+
+Plugins:
+* GIThub plugin for Jenkins, so it can download the code automatically
+* "Test in progress" plugin, so it displays unity tests
+
+
+####Projects
+
 Now, this are tests:
 
 I want to automatize existing SLURM tests with Jenkins. To do so,
 
-* Check for source code in SLURM web. I see that source is in a GIT repository, http://www.schedmd.com/#repos --> git clone git://github.com/SchedMD/slurm.git
+Configure project:
 
-* Install GIT plugin for Jenkins, so it can download the code automatically
+-Source: https://github.com/ciemat-tic/slurm.git
+
+- Accion despues de ejecutar: ejecutar linea de comandos (shell)
+```bash
+
 
