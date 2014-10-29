@@ -491,6 +491,17 @@ sbatch <script>
 ```
 
 #####Automatic
+
+BLCR
+
+There is a regression test suite. To execute it, 
+```bash
+make clean
+make insmod check
+```
+
+
+SLURM
 There is an automatic regression testing suite. It is located in the downloaded folder with the source code and so, "/testsuite/expect". It must be accessible both from master and computing nodes. 
 
 Install: it requires a package. 
