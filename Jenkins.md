@@ -1,8 +1,13 @@
 ##Jenkins 
 
-Add some introduction here
+This is the installation process to the Jenkins machine.
+
 
 #####installation and Configuration
+
+As a first step, the guide to SLURM must be followed, installing everything BUT Slurm. This way, Jenkins can install Slurm from our repository and test the development process.
+
+It requires a cluster, just as described in slurm. in this case, they are called jenkins-master and jenkins-compute. IPs are 12/13 for the master and 131/141 for the computing nodes. 
 
 Required library
 ```bash
