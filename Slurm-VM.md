@@ -109,7 +109,7 @@ service nfs start
 
 #export home directory
 vi /etc/exports
-/home 192.168.122.*(rw,sync,no_root_squash,no_subtree_check)
+/home 192.168.122.0/24(rw,sync,no_root_squash,no_subtree_check)
 
 #start exporting
  exportfs -a
