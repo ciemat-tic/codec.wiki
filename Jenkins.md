@@ -60,6 +60,18 @@ Plugins:
 * "Test in progress" , so it displays unity tests
 * "Config file management", which allows to store configuration files and copy them to new installations of the software
 
+Allow Jenkins to execute commands as any user. Required for daemons start/stop
+```
+visudo
+#Comment these ones
+
+#
+#Defaults    requiretty
+#Defaults   !visiblepw
+
+#add this
+jenkins ALL=(ALL) NOPASSWD: ALL
+```
 
 ####Projects
 
@@ -73,51 +85,51 @@ Configure project:
 
 - Accion despues de ejecutar: ejecutar linea de comandos (shell)
 ```bash
-
-
-AUX
-
-
-1.- 
-#esdto es para que no descargue, luego hay que meter lo del git
-cd /tmp/slurm_aux
-
-
-
-2.- 
-
 #cleaning
-#rm -rf /tmp/slurm
-#mkdir /tmp/slurm
-#chmod 777 /tmp/slurm
-mkdir /var/spool/slurm/slurmState
-chown slurm /var/spool/slurm/slurmState/
+rm -rf /tmp/slurm
+mkdir /tmp/slurm
+chmod 777 /tmp/slurm
+mkdir /tmp/slurm/slurmState
+chmod 777 /tmp/slurm/slurmState/
+```
 
+- Otra accion
+```
 
-#compilation
-#./configure  --prefix=/tmp/slurm/ --exec-prefix=/tmp/slurm
-#make
-#make install
+#Compilation
+./configure  --prefix=/tmp/slurm/ --exec-prefix=/tmp/slurm
+make
+make install
 
 #configuration
 export PATH=/tmp/slurm/bin/:/tmp/slurm/sbin:$PATH
 export LD_LIBRARY_PATH=/tmp/slurm/lib:$LD_LIBRARY_PATH 
+```
 
+- conifiguration file path: /tmp/slurm/etc/slurm.conf
 
-3.- FILE COPIED TO /tmp/slurm/etc/slurm.conf
-
-
-4.- #slurm execution
-#su slurm -c  '/tmp/slurm/sbin/slurmctld start'
+- accion
+```bash
+#slurm execution
+sudo -u slurm whoami
+sudo -u slurm /tmp/slurm/sbin/slurmctld start
 
 #testing
 sleep 10
 #ajustar path cuando lo integre con GIT
-cd /tmp/slurm_aux/workspace/testsuite/expect
+cd $WORKSPACE/testsuite/expect
 echo "set slurm_dir /tmp/slurm" > globals.local
 ./regression
+ sudo -u slurm /tmp/slurm/sbin/slurmctld stop
+```
 
-5.- FILE
+- Acciones para ejecutar despues- publicar resultado de jUnit. Fichero xml: "testsuite/expect/*.xml"
+
+#####Fichero de configuración necesario en el paso anterior. 
+
+Jenkins- Administrar Jenkins- Config files
+
+```bash
 
 ControlMachine=jenkins-master
 AuthType=auth/munge
@@ -159,6 +171,6 @@ SlurmdDebug=3
 NodeName=jenkins-compute[1-9] CPUs=1 RealMemory=1 Sockets=1 CoresPerSocket=1 ThreadsPerCore=1 State=UNKNOWN 
 PartitionName=debug Nodes=jenkins-compute[1-9] Default=YES MaxTime=INFINITE State=UP
 
-
+```
 
 
