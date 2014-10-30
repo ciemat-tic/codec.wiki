@@ -34,6 +34,9 @@ more /etc/sysconfig/jenkins
 Start with
 ```bash
 sudo service jenkins start/stop/restart
+
+#start at boot
+ chkconfig jenkins on
 ```
 
 And you can access Jenkins at <IP>:8080
@@ -53,8 +56,9 @@ chmod 777 /home/tests/
 ```
 
 Plugins:
-* GIThub plugin for Jenkins, so it can download the code automatically
-* "Test in progress" plugin, so it displays unity tests
+* GIThub, so it can download the code automatically
+* "Test in progress" , so it displays unity tests
+* "Config file management", which allows to store configuration files and copy them to new installations of the software
 
 
 ####Projects
