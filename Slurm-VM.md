@@ -519,3 +519,27 @@ Execute:
 ```bash
 ./regression
 ```
+
+####Development tools
+
+If you are going to use one of this machines (master makes sense) for development, you have to follow the next steps.
+
+First, download Sublime Text
+
+It requires some configuration.
+
+```bash
+#enable x11 forwarding
+sudo vi /etc/ssh/sshd_config
+X11Forwarding yes
+X11UseLocalhost no
+
+#restart server
+sudo /etc/init.d/sshd reload
+
+#install stuff
+yum install xauth
+```
+
+you can then login with
+ssh -X mymachine
