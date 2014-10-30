@@ -43,6 +43,9 @@ git push -u origin documentation
 
 5. Please regard that this can all controlled with *SmartGIT*. However, it is best to do it by hand to understand it before employing a GUI.
 
+###Merging
+Instructions to merge branches are here 
+https://help.github.com/articles/merging-a-pull-request/
 
 ###Undoing
 (C&P from https://stackoverflow.com/questions/927358/undo-the-last-git-commit)
