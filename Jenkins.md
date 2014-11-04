@@ -2,6 +2,8 @@
 
 This is the installation process to the Jenkins machine.
 
+Note that this instructions aim to configure both Slurm master and computing elements in the same phisical node, where Jenkins is running. For independent machines some stuff will possibly be somehow different
+
 
 #####installation and Configuration
 
@@ -49,12 +51,6 @@ ssh jenkins-compute1
 useradd  -u 498 -m jenkins
 ```
 
-Create a test directory where Jenkins has file permissions
-```bash
-mkdir /home/tests
-chmod 777 /home/tests/
-```
-
 Plugins:
 * GIThub, so it can download the code automatically
 * "Test in progress" , so it displays unity tests
@@ -85,69 +81,73 @@ Configure project:
 
 - Accion despues de ejecutar: ejecutar linea de comandos (shell)
 ```bash
-#cleaning
-rm -rf /tmp/slurm
-mkdir /tmp/slurm
-chmod 777 /tmp/slurm
-mkdir /tmp/slurm/slurmState
-chmod 777 /tmp/slurm/slurmState/
+mkdir -p /var/spool/slurm/
+mkdir -p /var/spool/slurm/slurmState
+mkdir -p /var/spool/slurm/slurmd
+mkdir -p /var/spool/slurm/checkpoint
+
 ```
 
 - Otra accion
 ```
-
 #Compilation
-./configure  --prefix=/tmp/slurm/ --exec-prefix=/tmp/slurm
-make
-make install
-
-#configuration
-export PATH=/tmp/slurm/bin/:/tmp/slurm/sbin:$PATH
-export LD_LIBRARY_PATH=/tmp/slurm/lib:$LD_LIBRARY_PATH 
+sudo -u root ./configure --enable-multiple-slurmd
+sudo -u root make
+sudo -u root make install
 ```
 
-- conifiguration file path: /tmp/slurm/etc/slurm.conf
+- conifiguration file path: 
+    - /usr/local/etc/slurmdbd.conf (database, as with standard Slurm)
+    - /usr/local/etc/slurm.conf (slurm config file) 
 
 - accion
 ```bash
 #slurm execution
-sudo -u slurm whoami
-sudo -u slurm /tmp/slurm/sbin/slurmctld start
-
-#testing
+#slurmctl execution
+sudo -u slurm /usr/local/sbin/slurmctld start
 sleep 10
-#ajustar path cuando lo integre con GIT
-cd $WORKSPACE/testsuite/expect
-echo "set slurm_dir /tmp/slurm" > globals.local
+sudo -u slurm /usr/local/sbin/slurmdbd start
+
+sleep 5
+#daemon execution
+sudo -u root /usr/local/sbin/slurmd -N jenkins-master1
+sudo -u root /usr/local/sbin/slurmd -N jenkins-master2
+
+
+cd $WORKSPACE/testsuite/expect/
+sudo -s 
+echo "set slurm_dir     \"/usr/local\"" > globals.local
+
+export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64
 ./regression
- sudo -u slurm /tmp/slurm/sbin/slurmctld stop
+
 ```
 
 - Acciones para ejecutar despues- publicar resultado de jUnit. Fichero xml: "testsuite/expect/*.xml"
 
 #####Fichero de configuración necesario en el paso anterior. 
 
-Jenkins- Administrar Jenkins- Config files
+Jenkins- Administrar Jenkins- Config files.
+
 
 ```bash
-
 ControlMachine=jenkins-master
 AuthType=auth/munge
 CacheGroups=0
 CheckpointType=checkpoint/blcr
 CryptoType=crypto/munge
-JobCheckpointDir=/tmp/slurm/checkpoint 
+JobCheckpointDir=/var/spool/slurm/checkpoint 
 MpiDefault=pmi2
 ProctrackType=proctrack/pgid
 ReturnToService=1
-SlurmctldPidFile=/tmp/slurm/slurmctld.pid
+SlurmctldPidFile=/var/spool/slurm/slurmctld.pid
 SlurmctldPort=6817
-SlurmdPidFile=/tmp/slurm/slurmd.pid
+SlurmdPidFile=/var/spool/slurm/slurmd.%n.pid
 SlurmdPort=6818
-SlurmdSpoolDir=/tmp/slurm/slurmd
+SlurmdSpoolDir=/var/spool/slurm/slurmd
 SlurmUser=slurm
 SlurmdUser=root 
-StateSaveLocation=/tmp/slurm/slurmState
+StateSaveLocation=/var/spool/slurm/slurmState
 SwitchType=switch/none
 TaskPlugin=task/none
 InactiveLimit=0
@@ -168,9 +168,12 @@ JobAcctGatherFrequency=30
 JobAcctGatherType=jobacct_gather/none
 SlurmctldDebug=3
 SlurmdDebug=3
-NodeName=jenkins-compute[1-9] CPUs=1 RealMemory=1 Sockets=1 CoresPerSocket=1 ThreadsPerCore=1 State=UNKNOWN 
-PartitionName=debug Nodes=jenkins-compute[1-9] Default=YES MaxTime=INFINITE State=UP
+SlurmdLogFile=/var/spool/slurm/slurmd.%n.log
+NodeName=jenkins-master1 NodeHostname=jenkins-master Port=17001 CPUs=1 RealMemory=1 Sockets=1 CoresPerSocket=1 ThreadsPerCore=1 State=UNKNOWN 
+NodeName=jenkins-master2 NodeHostname=jenkins-master Port=17002 CPUs=1 RealMemory=1 Sockets=1 CoresPerSocket=1 ThreadsPerCore=1 State=UNKNOWN
 
+NodeName=jenkins-compute[1-9] CPUs=1 RealMemory=1 Sockets=1 CoresPerSocket=1 ThreadsPerCore=1 State=UNKNOWN 
+PartitionName=debug Nodes=jenkins-master[1-2],jenkins-compute[1-9] Default=YES MaxTime=INFINITE State=UP
 ```
 
 
