@@ -119,3 +119,14 @@ git checkout -b someNewBranchName shaYouDestroyed
 ```
 
 You've now resurrected that commit. Commits don't actually get destroyed in Git for some 90 days, so you can usually go back and rescue one you didn't mean to get rid of.
+
+###Troubleshooting
+Error:error: The requested URL returned error: 403 Forbidden while accessing https://github.com/ciemat-tic/slurm.git/info/refs
+
+Solution:
+```
+vi .git/config 
+[remote "origin"]
+#change github.com by username@github.com . Result is something like
+        url = https://supermanue@github.com/ciemat-tic/slurm.git
+```
