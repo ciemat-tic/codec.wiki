@@ -196,6 +196,7 @@ chmod 755 /var/run/munge/
 
 #make it start on system boot
 service munge start
+chkconfig --add munge
 
 ```
 
