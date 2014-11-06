@@ -97,30 +97,35 @@ sudo -u root make install
 ```
 
 - conifiguration file path: 
-    - /usr/local/etc/slurmdbd.conf (database, as with standard Slurm)
+    - /usr/local/etc/slurmdbd.conf (database)
     - /usr/local/etc/slurm.conf (slurm config file) 
 
 - accion
 ```bash
-#slurm execution
-#slurmctl execution
+#manager 
 sudo -u slurm /usr/local/sbin/slurmctld start
 sleep 10
-sudo -u slurm /usr/local/sbin/slurmdbd start
 
+#database 
+sudo -u slurm /usr/local/sbin/slurmdbd start
 sleep 5
-#daemon execution
+
+#working nodes
 sudo -u root /usr/local/sbin/slurmd -N jenkins-master1
 sudo -u root /usr/local/sbin/slurmd -N jenkins-master2
 
 
+#Execution of regression tests
 cd $WORKSPACE/testsuite/expect/
 sudo -s 
 echo "set slurm_dir     \"/usr/local\"" > globals.local
-
 export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64
 ./regression
 
+#cleaning
+sudo -u root killall slurmctld
+sudo -u root killall slurmd
+sudo -u root killall slurmdbd
 ```
 
 - Acciones para ejecutar despues- publicar resultado de jUnit. Fichero xml: "testsuite/expect/*.xml"
@@ -176,4 +181,28 @@ NodeName=jenkins-compute[1-9] CPUs=1 RealMemory=1 Sockets=1 CoresPerSocket=1 Thr
 PartitionName=debug Nodes=jenkins-master[1-2],jenkins-compute[1-9] Default=YES MaxTime=INFINITE State=UP
 ```
 
+
+DATABASE
+/usr/local/etc/slurmdbd.conf
+```
+ArchiveEvents=yes
+ArchiveJobs=yes
+ArchiveSteps=no
+ArchiveSuspend=no
+#ArchiveScript=/usr/sbin/slurm.dbd.archive
+AuthInfo=/var/run/munge/munge.socket.2
+AuthType=auth/munge
+DbdHost=jenkins-master
+DebugLevel=4
+PurgeEventAfter=1month
+PurgeJobAfter=12month
+PurgeStepAfter=1month
+PurgeSuspendAfter=1month
+LogFile=/var/spool/slurm/slurmdbd.log
+PidFile=/var/spool/slurm/slurmdbd.pid
+SlurmUser=slurm
+StoragePass=""
+StorageType=accounting_storage/mysql
+StorageUser=slurm
+```
 
