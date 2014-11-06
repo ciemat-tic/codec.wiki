@@ -88,8 +88,8 @@ yum install ntp
 /etc/init.d/ntpd restart
 
 #make it start on boot by adding same line on 
-vi /etc/rc.local
-/etc/init.d/ntpd start
+chkconfig ntpd on
+
 ```
 
 ####Required Software
@@ -196,7 +196,7 @@ chmod 755 /var/run/munge/
 
 #make it start on system boot
 service munge start
-chkconfig --add munge
+chkconfig  munge on
 
 ```
 
