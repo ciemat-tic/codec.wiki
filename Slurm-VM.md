@@ -674,6 +674,14 @@ Test on a single machine.
 - run coordinator in a shell with  "dmtcp_coordinator "
 - Execute an app to checkpoint in another shell with "dmtcp_launch  my_application" 
 - checkpoint from coordinator entering "c"
-    - this creates a .dmtcp file where "dmtcp_lauch" was executed an a dmtcp_restart_script.sh where "dmtcp_coordinator" was executed. This is a pointer to dmtcp_restart_script_XXXX.sh, also in the same folder.
+    - this creates a .dmtcp file where "dmtcp_launch" was executed an a dmtcp_restart_script.sh where "dmtcp_coordinator" was executed. This is a pointer to dmtcp_restart_script_XXXX.sh, also in the same folder.
     - execute this "dmtcp_restart_script.sh" to continue with the execution.
 - Note that the file permissions belong to the user runnning dmtcp_launch . It does not work when executed with root, security issues or something 
+
+It requires to compile batch plugin (to checkpoint Slurm apps) after installation. To do so, 
+```bash
+cd plugin/batch-queue
+make install
+```
+
+And then execute applications with "dmtcp_launch **--rm** my_application"
