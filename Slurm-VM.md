@@ -652,7 +652,7 @@ Another checkpointing library
 
 Required libraries
 ```
-yumm install svn
+yumm install svn patch
 
 ```
 
