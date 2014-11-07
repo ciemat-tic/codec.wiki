@@ -644,3 +644,33 @@ solution: munge key must be identical both in master and computing nodes. For so
 ######Error:
 MPICH does not work when employing a single physical node with several slurmd running. it requires a "standard" cluster (vitualized or whatever)
 
+
+
+####DMTCP
+
+Another checkpointing library
+
+Required libraries
+```
+yumm install svn
+
+```
+
+Obtain code from official repository with
+```
+ svn co svn://svn.code.sf.net/p/dmtcp/code/trunk dmtcp-trunk 
+```
+
+
+Straightforward installation
+```
+./configure
+make
+make install
+```
+
+Test on a single machine.
+
+- run coordinator in a shell with  "dmtcp_coordinator "
+- Execute an app to checkpoint in another shell with "dmtcp_launch  my_application" 
+- checkpoint from coordinator entering "c"
