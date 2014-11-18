@@ -92,7 +92,35 @@ chkconfig ntpd on
 
 ```
 
+Enable X11 forwarding, so graphic applications can be executed
+```bash
+#enable x11 forwarding
+sudo vi /etc/ssh/sshd_config
+X11Forwarding yes
+X11UseLocalhost no
+
+#restart server
+sudo /etc/init.d/sshd reload
+
+#install stuff
+yum install xauth
+```
+
+
+
 ####Required Software
+
+
+Previous stuff
+```bash 
+#Install gcc and some basic stuff
+yum install gcc wget perl
+
+#Aditional repository. This can be "epel" or "epel-release" depending on something (not totally sure of this, anyway)
+ yum install epel-release
+
+```
+
 
 [NFS](NFS) for disk sharing
 
@@ -330,30 +358,6 @@ Execute:
 ./regression
 ```
 
-####Development tools
-
-If you are going to use one of this machines (master makes sense) for development, you have to follow the next steps.
-
-First, download Sublime Text
-
-It requires some configuration.
-
-```bash
-#enable x11 forwarding
-sudo vi /etc/ssh/sshd_config
-X11Forwarding yes
-X11UseLocalhost no
-
-#restart server
-sudo /etc/init.d/sshd reload
-
-#install stuff
-yum install xauth
-```
-
-you can then login with
-ssh -X mymachine
-
 
 
 ####Slurm - single machine
@@ -452,6 +456,5 @@ solution: munge key must be identical both in master and computing nodes. For so
 
 ######Error:
 MPICH does not work when employing a single physical node with several slurmd running. it requires a "standard" cluster (vitualized or whatever)
-
 
 
