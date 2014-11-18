@@ -98,7 +98,7 @@ NFS
 
 CHECKPOINTING LIBRARY
 
-[Munge](../Munge)
+[Munge](Munge)
 
 MPICH
 
