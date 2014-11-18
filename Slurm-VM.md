@@ -8,7 +8,6 @@ Note that there are two users. In the master machine everythign is executed as r
 
 This starts with a clean machine. in this case, image called "CentOS-minimal" (user= root, password = admin). Unless explicitely stated, these steps must be perfomred both in Slurm Master and Compute.
 
-if you experience problems, please visit [Slurm-troubleshooting](Slurm-troubleshooting)
 
 DANGER
 MPI employes a shared key mechanism, so you can access passwordless from the master to the computing nodes. However, OpenNebula contextualization overwrites it. So, in the computing template (not neccesarily in the master one) you have to disable "context-> add ssh contextualization"
@@ -160,9 +159,8 @@ grant all on slurm_acct_db.* TO 'slurm'@'slurm-master';
 
 
 
-####SLURM 
+####Slurm Installation
 
-Install slurm
 ```bash
 # Download SLURM from http://www.schedmd.com/#repos . I used
 wget http://www.schedmd.com/download/latest/slurm-14.03.8.tar.bz2
@@ -254,9 +252,14 @@ su slurm -c  '/usr/local/sbin/slurmdbd start'
 /usr/local/sbin/slurmd start
 ```
 
-Now, testing is in a separate page: [Slurm-testing](Slurm-testing)
+#####Testing and troubleshooting
 
-####Slurm - single machine
+They are on sepparate pages
+- [Slurm-testing](Slurm-testing)
+- [Slurm-troubleshooting](Slurm-troubleshooting)
+
+
+####Slurm - installation on a single machine
 
 This is an advanced guide. it described how to install a full Slurm cluster (master + computing elements) in a single node.
 
@@ -337,4 +340,3 @@ slurmd -N slurm-master2
 ```
 
 And that's pretty much everything
-
