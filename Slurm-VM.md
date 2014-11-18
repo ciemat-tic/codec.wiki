@@ -8,6 +8,8 @@ Note that there are two users. In the master machine everythign is executed as r
 
 This starts with a clean machine. in this case, image called "CentOS-minimal" (user= root, password = admin). Unless explicitely stated, these steps must be perfomred both in Slurm Master and Compute.
 
+if you experience problems, please visit [Slurm-troubleshooting](Slurm-troubleshooting)
+
 DANGER
 MPI employes a shared key mechanism, so you can access passwordless from the master to the computing nodes. However, OpenNebula contextualization overwrites it. So, in the computing template (not neccesarily in the master one) you have to disable "context-> add ssh contextualization"
 
@@ -335,19 +337,4 @@ slurmd -N slurm-master2
 ```
 
 And that's pretty much everything
-
-
-####Troubleshooting:
-
-######Error:
-```
-slurmctld: error: Munge decode failed: Invalid credential
-slurmctld: error: authentication: Invalid credential 
-slurmctld: error: slurm_receive_msg: Protocol authentication error
-```
-solution: munge key must be identical both in master and computing nodes. For some reason, sometimes is different (I think other times it is not present on computing nodes, or something). Anyway, error is solved by copying it from /etc/munge/something.key on the master to the computing nodes. 
-
-
-######Error:
-MPICH does not work when employing a single physical node with several slurmd running. it requires a "standard" cluster (vitualized or whatever)
 
