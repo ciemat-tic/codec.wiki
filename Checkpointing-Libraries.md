@@ -112,7 +112,7 @@ cr_checkpoint <pid of the app run in the previous line>
 
 ```
 
-Full test
+There is a regression test suite. To execute it, 
 ```bash
 #From blcr folder
 make insmod check
