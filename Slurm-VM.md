@@ -94,50 +94,13 @@ chkconfig ntpd on
 
 ####Required Software
 
-####NFS
-NFS server to share disk. In this case, they share "/home"
+NFS
 
-```
-#SERVER
-#install packages
-yum install nfs-utils nfs-utils-lib
+CHECKPOINTING LIBRARY
 
-#start services
-chkconfig nfs on #with this one, it will start on boot
-service rpcbind start
-service nfs start
+[Munge](../Munge)
 
-#export home directory
-vi /etc/exports
-/home 192.168.122.0/24(rw,sync,no_root_squash,no_subtree_check)
-
-#start exporting
- exportfs -a
-
-#CLIENTS
-#install
-yum install nfs-utils nfs-utils-lib
-
-#create folders
-mkdir /home
-
-#and mount!
-mount slurm-master:/home /home
-
-#add it to /etc/fstab, so it starts at init time
-slurm-master:/home  /home   nfs      auto,noatime,nolock,bg,nfsvers=3,intr,tcp,actimeo=1800 0 0
-```
-
-Make sure that users and groups have consistent PIDs. In my case, 
-```bash
-#/etc/group
-munge:x:499:
-slurm:x:500:
-
-#/etc/passwd
-slurm:x:500:500::/home/slurm:/bin/bash
-
-```
+MPICH
 
 #####Random stuff
 
@@ -175,143 +138,7 @@ grant all on slurm_acct_db.* TO 'slurm'@'localhost';
 grant all on slurm_acct_db.* TO 'slurm'@'slurm-master';
 ```
 
-#####Munge
-[MUNGE](https://code.google.com/p/munge/), employed for security. I followed guide here https://code.google.com/p/munge/wiki/InstallationGuide
-```bash
-#install
-yum install munge munge-devel
 
-#create random key
-dd if=/dev/urandom bs=1 count=1024 >/etc/munge/munge.key
-chown munge /etc/munge/munge.key
-
-#and required folder (¿?)
-mkdir /var/run/munge/
-chown munge /var/run/munge/
-
-#permission fix
-chmod 400 /etc/munge/munge.key
-chmod 711 /var/lib/munge/
-chmod 755 /var/run/munge/
-
-#make it start on system boot
-service munge start
-chkconfig  munge on
-
-```
-
-#####BLCR
-
-This is the checkpointing library.
-
-IMPORTANT: there is a testsuite for this library, but it fails and hangs my virtual machine when running it. I have not tested it with this mechanism (just with the following instructions) and works fine, but who knows...
-
-Download from official repo. At this moment it is located [here](http://crd.lbl.gov/groups-depts/ftg/projects/current-projects/BLCR/berkeley-lab-checkpoint-restart-for-linux-blcr-downloads/)
-
-Required libraries
-```
-yum install kernel-devel
-```
-
-REQUIRED PATCH
-This is necessary at the moment of writing this, but probably won't be in the future. Lord knows...
-```bash
---- cr_module/cr_rstrt_req.c    25 Dec 2012 03:27:28 -0000      1.393.4.16
-+++ cr_module/cr_rstrt_req.c    8 Sep 2014 23:40:48 -0000
-@@ -399,6 +399,7 @@
-            spin_lock_irq(&pidmap_lock);
-            upid = &pid->numbers[0];
-            hlist_add_head_rcu(&upid->pid_chain,
-&pid_hash[pid_hashfn(upid->nr, upid->ns)]);
-+           upid->ns->nr_hashed++;
-            spin_unlock_irq(&pidmap_lock);
-        #endif
-        }
-```
-
-Install
-```bash
-tar zxf blcr-<VERSION>.tar.gz
-cd blcr-<VERSION>
-../configure [ options ]
-make
-make install
-```
-
-
-Configure
-```
-#Load modules at boot time for every user
-vi  /etc/sysconfig/modules/blcr.modules
-#!/bin/sh
-/sbin/insmod /usr/local/lib/blcr/2.6.32-431.29.2.el6.x86_64/blcr_imports.ko 
-/sbin/insmod /usr/local/lib/blcr/2.6.32-431.29.2.el6.x86_64/blcr.ko 
-
-chmod 755  /etc/sysconfig/modules/blcr.modules
-
-
-#and indicate library path on boot
-vi /etc/profile
-export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64
-```
-
-Command-line based test (there are some more in [the official user guide](https://upc-bugs.lbl.gov/blcr/doc/html/BLCR_Users_Guide.html):
-```bash
-#path and so
-cr_checkpoint --help
-
-#run with checkpointing 
-cr_run /bin/sleep 100
-
-#save status
-cr_checkpoint <pid of the app run in the previous line>
-
-#restore
- cr_restart <file created in the previous path> 
-
-```
-
-Full test
-```bash
-#From blcr folder
-make insmod check
-```
-
-#####MPICH
-
-This is the checkpointing library.
-
-What I have found easier is to install everything in a shared disk, so only one installation is required.
-
-NOTE: MPICH2 is present in yum for CentOS. It is however an older version, so I prefer to download the source code and install it from scratch
-
-Required software
-```bash 
-yum install gcc-gfortran  gcc-c++
-```
-
-Download from [MPICH HOME PAGE](http://www.mpich.org/downloads/)
-
-Install. As said, this is only required in the master, as will be exported via NFS to the rest
-```bash
- tar -xzvf mpich-*
-
-#create folder where everything will be installed, plus a tmp folder
-mkdir /home/mpich3
-mkdir /tmp/mpich3
-cd /tmp/mpich3
-
-#install
-(source code)/mpich-3.1.3/configure --prefix=/home/mpich3/
-make
-make install
-
-#update PATH so it can be used
-export PATH=/home/mpich3/bin:$PATH
-vi /etc/profile
-(copy the same export here)
-
-```
 
 
 ####SLURM 
@@ -493,13 +320,6 @@ sbatch <script>
 
 #####Automatic
 
-BLCR
-
-There is a regression test suite. To execute it, 
-```bash
-make clean
-make insmod check
-```
 
 
 SLURM
@@ -646,42 +466,3 @@ MPICH does not work when employing a single physical node with several slurmd ru
 
 
 
-####DMTCP
-
-Another checkpointing library
-
-Required libraries
-```
-yumm install svn patch
-
-```
-
-Obtain code from official repository with
-```
- svn co svn://svn.code.sf.net/p/dmtcp/code/trunk dmtcp-trunk 
-```
-
-
-Straightforward installation
-```
-./configure
-make
-make install
-```
-
-Test on a single machine.
-
-- run coordinator in a shell with  "dmtcp_coordinator "
-- Execute an app to checkpoint in another shell with "dmtcp_launch  my_application" 
-- checkpoint from coordinator entering "c"
-    - this creates a .dmtcp file where "dmtcp_launch" was executed an a dmtcp_restart_script.sh where "dmtcp_coordinator" was executed. This is a pointer to dmtcp_restart_script_XXXX.sh, also in the same folder.
-    - execute this "dmtcp_restart_script.sh" to continue with the execution.
-- Note that the file permissions belong to the user runnning dmtcp_launch . It does not work when executed with root, security issues or something 
-
-It requires to compile batch plugin (to checkpoint Slurm apps) after installation. To do so, 
-```bash
-cd plugin/batch-queue
-make install
-```
-
-And then execute applications with "dmtcp_launch **--rm** my_application"
