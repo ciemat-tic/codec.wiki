@@ -94,25 +94,14 @@ chkconfig ntpd on
 
 ####Required Software
 
-NFS
+[NFS](NFS) for disk sharing
 
-CHECKPOINTING LIBRARY
+One [Checkpointing library](Checkpointing-Libraries)
 
-[Munge](Munge)
+[Munge](Munge) for identification stuff
 
-MPICH
+An MPI implementation, such as [MPICH2](MPICH-2)
 
-#####Random stuff
-
-Install additional software:
-```bash 
-#Install gcc and some basic stuff
-yum install gcc wget perl
-
-#This can be "epel" or "epel-release" depending on something (not totally sure of this, anyway)
- yum install epel-release
-
-```
 
 #####MySQL
 Mysql configuration
