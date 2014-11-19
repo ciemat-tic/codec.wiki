@@ -1,6 +1,6 @@
 This is the page for Slurm testing
 
-#####Manual tests
+###Manual tests
 This is not intensive, just some stuff to check configuration
 
 Basic slurm  Functions
@@ -17,7 +17,7 @@ srun <script> #like sbatch but does not send to queue and returns promt. Instead
 ```
 
 
-MPI
+#####MPI
 ```c
 /* C Example */
 #include <stdio.h>
@@ -27,11 +27,19 @@ int main (argc, argv)
      int argc;
      char *argv[];
 {
-  int rank, size;
+  int rank, size, namelen;
 
   MPI_Init (&argc, &argv);	/* starts MPI */
   MPI_Comm_rank (MPI_COMM_WORLD, &rank);	/* get current process id */
   MPI_Comm_size (MPI_COMM_WORLD, &size);	/* get number of processes */
+
+  char   processor_name[MPI_MAX_PROCESSOR_NAME];
+  MPI_Get_processor_name(processor_name,&namelen);
+
+  fprintf(stdout,"Process %d of %d is on %s\n",
+      rank, size, processor_name);
+
+
   printf( "Hello world from process %d of %d\n", rank, size );
   sleep(30 * (rank + 1) );
   printf( "Goodbye world from process %d of %d\n", rank, size );
@@ -41,22 +49,46 @@ int main (argc, argv)
 }
 ```
 
-Test:
+Test script:
 ```
 #SCRIPT
 #!/bin/sh
 mpirun ./helloWorldMPI
+```
+
+Machinefile (file that indicates MPI the names of computing nodes to employ. Not requred when executing MPI tasks with slurm)
+```
+$more machinefile 
+slurm-compute1
+slurm-compute2
+slurm-compute3
+```
 
 
-mpicc helloWorldMPI.c -o helloWorldMPI #Compile
-srun -n 3 helloWorldMPI #submission with srun, as before. Note that we employ application name here
-sbatch -N 3 mpi_script.sh  #here we employ the previous script. This is because sbatch does not support direct commands, just scripts
+Tests:
+```
+#compilation
+mpicc helloWorldMPI.c -o helloWorldMPI 
+
+#MPI on a single machine. Helps to check for configurations and so
+ mpiexec -n 3 ./helloWorldMPI
+
+
+#MPI on multiple machines. Their names and priority are as stabished in "machinefile" file
+ mpiexec -n 3 -f machinefile ./helloWorldMPI
+
+
+#submission with slurm trhough srun for an inmediate execution. Note that we employ application name here
+srun -n 3 helloWorldMPI 
+
+# Submission with slurm through queue system. Note that we employ the script here. This is because sbatch does not support direct commands, just scripts
+sbatch -N 3 mpi_script.sh 
 ```
 
 
 
 
-BLCR test
+#####BLCR test
 
 ```bash
 #script
@@ -81,11 +113,11 @@ scontrol checkpoint restart <id> #restarts a checkpoint of task Id of slurm
 sbatch <script> 
 ```
 
-#####Automatic
+###Automatic
 
 
 
-SLURM
+#####SLURM
 There is an automatic regression testing suite. It is located in the downloaded folder with the source code and so, "/testsuite/expect". It must be accessible both from master and computing nodes. 
 
 Install: it requires a package. 
