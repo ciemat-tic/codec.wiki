@@ -32,3 +32,18 @@ Aaaand that's pretty much everything.
 aaaand that's pretty much everything to start working with it.
 
 
+###Eclipse
+
+Good ol' Eclipse.
+
+How to make it work on virtual machines:
+```
+yum install java-1.7.0-openjdk
+yum install xauth
+
+(probably some more stuff)
+```
+
+Check the server's sshd_config (normally /etc/ssh/sshd_config), and make sure the X11Forwarding option is enabled with the line "X11Forwarding yes"
+
+Help -> Eclipse Marketplace -> PyDev
