@@ -46,4 +46,10 @@ yum install xauth
 
 Check the server's sshd_config (normally /etc/ssh/sshd_config), and make sure the X11Forwarding option is enabled with the line "X11Forwarding yes"
 
-Help -> Eclipse Marketplace -> PyDev
+####PyDev
+
+Install with marketplace in: 
+- Help -> Eclipse Marketplace -> PyDev
+
+Some configuration, as explained in: 
+- http://pydev.org/manual_101_interpreter.html
