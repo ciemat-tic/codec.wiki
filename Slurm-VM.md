@@ -340,3 +340,35 @@ slurmd -N slurm-master2
 ```
 
 And that's pretty much everything
+
+
+####Slurm - topology 
+
+Slurm allows to specify different topologies. This is an example. 
+
+We want a tree topology. Then, what we need is:
+
+Compile the topology plugin on the master node. 
+```bash
+cd src/plugins/topology/tree/
+make install
+```
+
+Tell slurmctld to employ this plugin
+```bash
+vi /usr/local/etc/slurm.conf
+TopologyPlugin=topology/tree
+```
+
+Specify the topology. It must be in a file called topology.conf, located in the same folder that slurm.conf.
+```
+vi /usr/local/etc/topology.conf
+# Switch Configuration
+# imaginary topology:
+#a switch for the working nodes in master
+#a switch for the rest of working nodes
+#a switch connecting everything
+SwitchName=masterSwitch Nodes=slurm-master[1-3]
+SwitchName=workingSwitch Nodes=slurm-compute[1-9]
+SwitchName=bigFatSwitch Switches=masterSwitch,workingSwitch
+```
