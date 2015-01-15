@@ -11,7 +11,7 @@ The goal of this objective is to build the testbed for the development of the pr
 
 [Slurm](http://slurm.schedmd.com/) workload manager
 
-[MPICH-2] (http://www.mpich.org/) MPI library
+[MPICH] (http://www.mpich.org/) MPI library
 
 
 ###Installation and configuration of the default environment
@@ -86,6 +86,10 @@ Links:
 * Documentation: https://computing.llnl.gov/linux/slurm/documentation.html
 * Pretty useless presentation, *Overview of a virtual cluster using OpenNebula and SLURM* . May be of interest though: https://portal.futuregrid.org/sites/default/files/one-slurm.pdf
 
+
+
+####MPICH
+This is on an independent page, [MPICH] (MPICH)
 
 
 ### Fault tolerance
