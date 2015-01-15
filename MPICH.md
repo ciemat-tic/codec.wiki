@@ -33,5 +33,5 @@ make install
 export PATH=/home/mpich3/bin:$PATH
 vi /etc/profile
 (copy the same export here)
-
+(repeat these last steps in the computing nodes, so they can access the library too)
 ```
