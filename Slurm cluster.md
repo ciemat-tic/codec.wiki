@@ -125,11 +125,12 @@ yum install gcc wget perl
 ```
 
 Required software. The installation of every one is detailed on an independent page
+
+- [Munge](Munge) for user identification 
+
 - [NFS](NFS) for disk sharing
 
 - [Checkpointing library](Checkpointing-Libraries) to for task checkpoint/restart
-
-- [Munge](Munge) for user identification 
 
 - [MPICH](MPICH) MPI library
 
