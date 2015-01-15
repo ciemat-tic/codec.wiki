@@ -146,7 +146,7 @@ sudo yum install mysql mysql-dev mysql-server mysql-devel
 * Start on boot
 ```bash
 vi /etc/rc.local
-add mysqld_safe&
+chkconfig mysqld on
 ```
 
 * Configuration
