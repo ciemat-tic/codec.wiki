@@ -1,9 +1,9 @@
 
 #####MPICH
 
-This is the checkpointing library.
+This is the MPI library.
 
-What I have found easier is to install everything in a shared disk, so only one installation is required.
+The easier solution is to install the library on a shared disk that can be read by all the cluster nodes. This way only one installation is required and version/config issues dissapear.
 
 NOTE: MPICH2 is present in yum for CentOS. It is however an older version, so I prefer to download the source code and install it from scratch
 
@@ -14,7 +14,8 @@ yum install gcc-gfortran  gcc-c++
 
 Download from [MPICH HOME PAGE](http://www.mpich.org/downloads/)
 
-Install. As said, this is only required in the master, as will be exported via NFS to the rest
+Installation. Remember that this is only required in the master node of the cluster, as will be exported via NFS to the working nodes. 
+
 ```bash
  tar -xzvf mpich-*
 
