@@ -151,6 +151,9 @@ chkconfig mysqld on
 
 * Configuration
 ```bash
+#reboot system or start it (only first time) with
+mysqld_safe&
+
 #login
 mysql
 
