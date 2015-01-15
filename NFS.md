@@ -41,3 +41,5 @@ slurm:x:500:
 slurm:x:500:500::/home/slurm:/bin/bash
 
 ```
+
+It may be necessary to reboot master and computing elements to make this work
