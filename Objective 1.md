@@ -92,7 +92,10 @@ Links:
 This is on an independent page, [MPICH] (MPICH)
 
 
+
 ### Fault tolerance
+
+(this is not needed, just some interesting info I found some time ago)
 
 [Google data](http://googleresearch.blogspot.com.es/2011/11/more-google-cluster-data.html)
 * Recently, we released a larger dataset. It covers a longer period of time (29 days) for a larger cell (about 11k machines) and includes significantly more information, including:
