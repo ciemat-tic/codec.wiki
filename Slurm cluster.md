@@ -1,18 +1,20 @@
-##§lurm virtual machines
+##Slurm cluster
 
-####Configuration
+This page explains how to build a Slurm-based cluster with MPI capabilities and checkpointing mechanism. It includes an explanation on the required software and how to install and configure it.
 
-This is my experience on following https://computing.llnl.gov/linux/slurm/quickstart_admin.html
+It is based on https://computing.llnl.gov/linux/slurm/quickstart_admin.html , tailored to this project needs
 
-Note that there are two users. In the master machine everythign is executed as root. In the computing elements, slurm daemons and stuff is executed as "slurm". This is different that in the configuration manuals, and explains the manual creation of several folders.
-
-This starts with a clean machine. in this case, image called "CentOS-minimal" (user= root, password = admin). Unless explicitely stated, these steps must be perfomred both in Slurm Master and Compute.
+This guide starts with a clean machine. In this case, image called "CentOS-minimal" (user= root, password = admin). Unless explicitly stated, these steps must be performed both in Slurm Master and Compute.
 
 
-DANGER
-MPI employes a shared key mechanism, so you can access passwordless from the master to the computing nodes. However, OpenNebula contextualization overwrites it. So, in the computing template (not neccesarily in the master one) you have to disable "context-> add ssh contextualization"
+##### DANGER. Known bugs/incompatibilities
+
+MPI employs a shared key mechanism, so you can access passwordless from the master to the computing nodes. However, OpenNebula contextualization overwrites it. So, in the computing template (not necessarily in the master one) you have to disable "context-> add ssh contextualization"
 
 ##### Users
+
+Note that there are two users. In the master machine everything is executed as root. In the computing elements, slurm daemons and stuff is executed as "slurm". This is different that in the configuration manuals, and explains the manual creation of several folders.
+
 
 Create user slurm, which will manage everything. it is important that it has the same ID in all machines
 
@@ -21,7 +23,7 @@ Create user slurm, which will manage everything. it is important that it has the
 useradd -p slurm  -u 500 -m slurm
 ```
 
-Create slurm folder, where everythign related to slurm (logs, config...) wil be stored
+Create slurm folder, where everything related to slurm (logs, config...) will be stored
 ```bash
 mkdir /var/spool/slurm/
 chown slurm /var/spool/slurm/
@@ -112,7 +114,7 @@ yum install xauth
 ####Required Software
 
 
-Previous stuff
+Required libraries
 ```bash 
 #Install gcc and some basic stuff
 yum install gcc wget perl
@@ -122,14 +124,14 @@ yum install gcc wget perl
 
 ```
 
-Required software
+Required software. The installation of every one is detailed on an independent page
 - [NFS](NFS) for disk sharing
 
-- One [Checkpointing library](Checkpointing-Libraries)
+- [Checkpointing library](Checkpointing-Libraries) to for task checkpoint/restart
 
-- [Munge](Munge) for identification stuff
+- [Munge](Munge) for user identification 
 
-- An MPI implementation, such as [MPICH2](MPICH-2)
+- [MPICH](MPICH) MPI library
 
 
 #####MySQL
