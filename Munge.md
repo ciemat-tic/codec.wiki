@@ -5,11 +5,15 @@
 #install
 yum install munge munge-devel
 
-#create random key
+#create random key (only in master)  
 dd if=/dev/urandom bs=1 count=1024 >/etc/munge/munge.key
 chown munge /etc/munge/munge.key
 
-#and required folder (¿?)
+#Copy the key to every computing element (only in master, to every computing element)
+ scp /etc/munge/munge.key root@COMPUTING-ELEMENT:/etc/munge/munge.key
+
+
+#create required folders
 mkdir /var/run/munge/
 chown munge /var/run/munge/
 
