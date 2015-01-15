@@ -5,11 +5,13 @@ The goal of this objective is to build the testbed for the development of the pr
 
 ##Tools employed
 
-[Xen]() or [KVM]() Virtualization. KVM seems to work way better with CentOS, so it is my preferred option right now.
+[KVM]() Virtualization.
 
 [OpenNebula](http://opennebula.org/) Virtual Machine orchestrator
 
 [Slurm](http://slurm.schedmd.com/) workload manager
+
+[MPICH-2] (http://www.mpich.org/) MPI library
 
 
 ###Installation and configuration of the default environment
