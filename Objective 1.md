@@ -13,6 +13,8 @@ The goal of this objective is to build the testbed for the development of the pr
 
 [MPICH] (http://www.mpich.org/) MPI library
 
+A checkpointing library. The election of the most suitable one has not been performed yet.
+
 
 ###Installation and configuration of the default environment
 
@@ -76,24 +78,27 @@ SELINUX=disabled
 ####OpenNebula
 
 This is on an independent page, [OpenNebula](Open-Nebula)
-####Slurm
 
-Installation & Configuration:
-This is on an independent page, [Slurm-VM](Slurm-VM)
+####Slurm cluster
 
-Links: 
+#####Installation & Configuration:
+
+This installation guide includes installation and configuration on all the required software (e.g. MPI, checkpointing)
+
+This is on an independent page, [Slurm-cluster](Slurm-cluster)
+
+######Links: 
 * Official web: http://slurm.schedmd.com/
 * Documentation: https://computing.llnl.gov/linux/slurm/documentation.html
 * Pretty useless presentation, *Overview of a virtual cluster using OpenNebula and SLURM* . May be of interest though: https://portal.futuregrid.org/sites/default/files/one-slurm.pdf
 
+### MPI
 
-
-####MPICH
-This is on an independent page, [MPICH] (MPICH)
-
-
+This is on an independent page, [MPICH](MPICH)
 
 ### Fault tolerance
+
+This is on an independent page, [Checkpointing-Libraries] (Checkpointing-Libraries), although there is still no decision taken on the library to be employed on the project.
 
 (this is not needed, just some interesting info I found some time ago)
 
