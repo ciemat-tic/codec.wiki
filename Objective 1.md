@@ -37,6 +37,9 @@ Apparently easier to install and employ that Xen. Great integration with CentOS
 ```bash
 yum install kvm kmod-kvm
 ```
+##### Test. 
+
+This is not necessary if things work correctly. Documentation will remain here just in case that manually creating and managing VMs is required for debugging purposes.
 
 * Install QEMU, a set of commands for an easy management
 ```bash
@@ -112,4 +115,3 @@ This is on an independent page, [Checkpointing-Libraries] (Checkpointing-Librari
     * (obfuscated) job and job-submitter names, to help identify repeated or related jobs
     * more types of usage information
     * CPI (cycles per instruction) and memory traffic for some of the machines
-
