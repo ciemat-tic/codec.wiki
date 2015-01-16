@@ -43,7 +43,7 @@ yum install kvm kmod-kvm
 Configure network to grant internet access to VMs.
 (this is how it is done with CentOS + KVM, probably similar with different platforms)
 
-* obtain host IP with ipconfig -> virbr0
+* obtain host IP with ifconfig -> virbr0
 * Set this ip in the VMs
 ```bash 
 # more /etc/resolv.conf 
