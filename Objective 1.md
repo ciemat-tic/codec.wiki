@@ -37,7 +37,27 @@ Apparently easier to install and employ that Xen. Great integration with CentOS
 ```bash
 yum install kvm kmod-kvm
 ```
-##### Test. 
+
+
+##### Configuration
+Configure network to grant internet access to VMs.
+(this is how it is done with CentOS + KVM, probably similar with different platforms)
+
+* obtain host IP with ipconfig -> virbr0
+* Set this ip in the VMs
+```bash 
+# more /etc/resolv.conf 
+search ciemat.es
+nameserver 192.168.122.1 
+```
+
+Disable SElinux
+```bash
+vi /etc/sysconfig/selinux
+SELINUX=disabled
+```
+
+##### Test
 
 This is not necessary if things work correctly. Documentation will remain here just in case that manually creating and managing VMs is required for debugging purposes.
 
@@ -58,24 +78,6 @@ qemu-system-x86_64 -hda vdisk.img -cdrom Descargas/CentOS-7.0-1406-x86_64-Minima
 * Start VM
 ```bash
 qemu-system-x86_64 vdisk.img 
-```
-
-##### Configuration
-Configure network to grant internet access to VMs.
-(this is how it is done with CentOS + KVM, probably similar with different platforms)
-
-* obtain host IP with ipconfig -> virbr0
-* Set this ip in the VMs
-```bash 
-# more /etc/resolv.conf 
-search ciemat.es
-nameserver 192.168.122.1 
-```
-
-Disable SElinux
-```bash
-vi /etc/sysconfig/selinux
-SELINUX=disabled
 ```
 
 ####OpenNebula
