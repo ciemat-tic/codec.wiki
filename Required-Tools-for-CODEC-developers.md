@@ -51,5 +51,8 @@ Check the server's sshd_config (normally /etc/ssh/sshd_config), and make sure th
 Install with marketplace in: 
 - Help -> Eclipse Marketplace -> PyDev
 
+If not found, add repository:
+- http://pydev.org/updates
+
 Some configuration, as explained in: 
 - http://pydev.org/manual_101_interpreter.html
