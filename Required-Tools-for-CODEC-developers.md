@@ -34,7 +34,7 @@ aaaand that's pretty much everything to start working with it.
 
 ###Eclipse
 
-Good ol' Eclipse.
+Good ol' Eclipse. Please regard that the version on repositories is old and outdated, so downolad the latest one from the official web
 
 How to make it work on virtual machines:
 ```
