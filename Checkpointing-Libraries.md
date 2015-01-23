@@ -116,3 +116,12 @@ There is a regression test suite. To execute it,
 #From blcr folder
 make insmod check
 ```
+
+
+#####SLURM integration
+
+######BLCR
+https://computing.llnl.gov/linux/slurm/checkpoint_blcr.html
+
+######DMTCP
+TO DO
