@@ -4,7 +4,7 @@ Another checkpointing library
 
 Required libraries
 ```
-yumm install svn patch
+yum install svn patch
 
 ```
 
