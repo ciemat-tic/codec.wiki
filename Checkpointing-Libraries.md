@@ -47,8 +47,7 @@ This is the checkpointing library.
 
 IMPORTANT: at this moment, you have to apply the patch explained later. if not, it kind of works but sometimes crashes
 
-Download from official repo. At this moment it is located [here](http://crd.lbl.gov/groups-depts/ftg/projects/current-projects/BLCR/berkeley-lab-checkpoint-restart-for-linux-blcr-downloads/)
-
+Download from official repo. At this moment it is located [here](http://crd.lbl.gov/departments/computer-science/CLaSS/research/BLCR/berkeley-lab-checkpoint-restart-for-linux-blcr-downloads/)
 Required libraries
 ```
 yum install kernel-devel
