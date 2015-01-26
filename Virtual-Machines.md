@@ -10,7 +10,7 @@
 - Others
     - Non persistent- avoid being altered by errors or tests
 
-#####SlurmBase
+#####pysLurmDev
 
 -Based on SlurmBase
 
@@ -19,8 +19,9 @@
     - Computing: computing elements
 
 - Software stack
- - Slurm 14.11.3
+ - slurm 15.08.0-0pre1
  - Mpich 3
+ - bclr 0.85
 
 - Others
     - master is persistent (for development)
