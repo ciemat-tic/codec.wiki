@@ -140,7 +140,7 @@ cr_checkpoint <PID>
 
 To checkpoint from Master node (the proper way)
 ```
-scontrol checkpoint create
+scontrol checkpoint create <slurm id>
 ```
 
 Restart:
