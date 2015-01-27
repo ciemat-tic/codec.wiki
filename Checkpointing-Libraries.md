@@ -123,21 +123,28 @@ make insmod check
 ######BLCR
 https://computing.llnl.gov/linux/slurm/checkpoint_blcr.html
 
-Execute application with
+Execute application:
+
 ```
 #srun_cr <my_app>
 srun_cr sh long_task.sh
 ```
 
-Checkpoint? 
+Checkpoint:
+
 -one test is accessing to the computing element, checkpointing it there knowing its PID.
 ```
 ssh computing-element
 cr_checkpoint <PID>
 ```
--this is not enough, we should be able to checkpoint from frontend
 
-Restart?
+To checkpoint from Master node (the proper way)
+```
+scontrol checkpoint create
+```
+
+Restart:
+
 -This restarts the process in the computing element. 
 ```
 cr_restart <context.id>
