@@ -95,7 +95,7 @@ vi /etc/profile
 export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64
 ```
 
-Command-line based test (there are some more in [the official user guide](https://upc-bugs.lbl.gov/blcr/doc/html/BLCR_Users_Guide.html):
+Command-line based test in single machines (there are some more in [the official user guide](https://upc-bugs.lbl.gov/blcr/doc/html/BLCR_Users_Guide.html):
 ```bash
 #path and so
 cr_checkpoint --help
@@ -122,6 +122,33 @@ make insmod check
 
 ######BLCR
 https://computing.llnl.gov/linux/slurm/checkpoint_blcr.html
+
+Execute application with
+```
+#srun_cr <my_app>
+srun_cr sh long_task.sh
+```
+
+Checkpoint? 
+-one test is accessing to the computing element, checkpointing it there knowing its PID.
+```
+ssh computing-element
+cr_checkpoint <PID>
+```
+-this is not enough, we should be able to checkpoint from frontend
+
+Restart?
+-This restarts the process in the computing element. 
+```
+cr_restart <context.id>
+```
+
+-it is not enough, we should be able to restart on the working nodes
+
+
+
+
+
 
 ######DMTCP
 TO DO
