@@ -150,7 +150,15 @@ Restart:
 cr_restart <context.id>
 ```
 
--it is not enough, we should be able to restart on the working nodes
+-it is not enough, we should be able to restart on the working nodes. Code failing now is:
+
+```
+scontrol checkpoint restart <context.id>
+```
+
+Regard that this looks for context file in a certain location. if not found, the returned error is 
+`scontrol_checkpoint error: No such file or directory`
+
 
 
 
