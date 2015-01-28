@@ -149,12 +149,13 @@ Restart:
 ```
 cr_restart <context.id>
 ```
-
--it is not enough, we should be able to restart on the working nodes. Code failing now is:
+- this restarts sending to srun. It is a bit weird, should be polished
 
 ```
-scontrol checkpoint restart <context.id>
+ srun --restart-dir=/home/slurm/slurm_jobs/2512.0/ random_command
 ```
+where "2512.0" is the folde automatically created in the previous step, and "random_command" is anything, as it is not read. 
+
 
 Regard that this looks for context file in a certain location. if not found, the returned error is 
 `scontrol_checkpoint error: No such file or directory`
