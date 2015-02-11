@@ -20,4 +20,4 @@
 
 ###Random Stuff
 
-Problem in CentOS 7 with OpenVPN: http://software-engineer.gatsbylee.com/centos7openvpn-verify-error-depth0-errorcertificate-signature-failure/
+[OpenVPN] (OpenVPN) configuration for INFN network
