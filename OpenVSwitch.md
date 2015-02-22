@@ -49,13 +49,11 @@ ovs-vsctl del-port ${switch} $1
 ```
 ovs-vsctl add-br openVN-br0
 ovs-vsctl add-port openVN-br0 eth0
+
 ```
 
+Listar bridges
+``` 
+brctl show
+```
 
-APARENTE BUG
-```
-/etc/init.d/openvswitch start
-Inserting openvswitch module FATAL: Module openvswitch_mod not found.
-                                                           [FAILED]
-```
-pero el modulo se llama solo $openvswitch$
