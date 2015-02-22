@@ -74,3 +74,13 @@ Listar bridges que ve el sistema
 brctl show
 ```
 
+Hay un error con un modulo del kernel. Es un cambio de nombre. Entonces, hay que hacerlo en un fichero de open VSwitch que carga los modulos, o da error. 
+```
+/usr/share/openvswitch/scripts/ovs-ctl
+#reemplazar openvswitch_mod por openvswitch
+```
+
+Arrancar el open VSwitch
+```
+service openvswitch start
+```
