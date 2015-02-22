@@ -27,7 +27,26 @@ ovs-vswitchd --pidfile --detach
  lsmod | grep openvswitch
 
 
--
+-Crear scripts para noseque
+```
+[root@vmpool016 openvswitch-1.2.2]# more /etc/ovs-ifup 
+#!/bin/sh
 
+switch='openVN-br0'
+/sbin/ifconfig $1 0.0.0.0 up
+ovs-vsctl add-port ${switch} $1
 
+[root@vmpool016 openvswitch-1.2.2]# more /etc/ovs-ifdown
+#!/bin/sh
 
+switch='openVN-br0'
+/sbin/ifconfig $1 0.0.0.0 down
+ovs-vsctl del-port ${switch} $1
+
+```
+
+-Crear el bridge y asignarlo a eth0
+```
+ovs-vsctl add-br openVN-br0
+ovs-vsctl add-port openVN-br0 eth0
+```
