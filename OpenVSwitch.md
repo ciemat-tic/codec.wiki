@@ -47,12 +47,29 @@ ovs-vsctl del-port ${switch} $1
 
 -Crear el bridge y asignarlo a eth0
 ```
-ovs-vsctl add-br openVN-br0
-ovs-vsctl add-port openVN-br0 eth0
+ovs-vsctl add-br openVS-br0
+ovs-vsctl add-port openVS-br0 eth0
 
 ```
 
-Listar bridges
+Listar bridges segun la BBDD de OVS
+```
+  ovs-vsctl show
+5510fc2b-8f79-4ccb-b204-baf70246ae68
+    Bridge "openVS-br0"
+        Port "eth0"
+            Interface "eth0"
+        Port "openVS-br0"
+            Interface "openVS-br0"
+                type: internal
+    Bridge "br0"
+        Port "br0"
+            Interface "br0"
+                type: internal
+```
+
+
+Listar bridges que ve el sistema
 ``` 
 brctl show
 ```
