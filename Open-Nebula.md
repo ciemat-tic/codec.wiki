@@ -1,40 +1,62 @@
 ##Installation with CentOS/ KVM
 
-The [official guide]  (http://docs.opennebula.org/4.8/design_and_installation/quick_starts/qs_centos_xen.html) is great, just follow it
+As root:
+
+Install EPEL
+
+```
+wget https://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
+yum install epel-release-7-5.noarch.rpm
+yum update
+```
+
+Install Open Nebula repo
+```
+ cat << EOT > /etc/yum.repos.d/opennebula.repo
+[opennebula]
+name=opennebula
+baseurl=http://downloads.opennebula.org/repo/4.12/CentOS/7/x86_64
+enabled=1
+gpgcheck=0
+EOT
+```
+
+Install Open Nebula and the related libs
+
+```
+yum install opennebula-server opennebula-sunstone opennebula-ruby
+/usr/share/one/install_gems
+```
+
 
 ## Configuration
 
-* change passwords. Sunstone password is stored in /var/lib/one/.one/one_auth . 
-    * Log in with that 
-    * Change password in sunstone
-    * put the same one in the file
-    * (there probably is a better way to do this. This one works though) 
-
-* Add host
-```bash
-
-onehost create localhost -i xen -v xen -n dummy #Some xen-specific confign
-onehost create localhost -i kvm -v kvm -n dummy #and KVM
+As oneadmin, change password
 ```
-* Create image, network and configure it. 
-onevnet create mynetwork.one # crea red para opennebula (fichero presente en /opennebula/ de este repo )
-```bash
-oneimage create --name "CentOS-6.5_x86_64" \
-    --path "http://appliances.c12g.com/CentOS-6.5/centos6.5.qcow2.gz" \
-    --driver qcow2 \
-    --datastore default #crea una imagen
-
-onetemplate create --name "CentOS-6.5" --cpu 1 --vcpu 1 --memory 512 \
-    --arch x86_64 --disk "CentOS-6.5_x86_64" --nic "private" --vnc \
-    --ssh  #crea una template para esa imagen, con su memoria, CPUs y tal
-
-EDITOR=vi onetemplate update CentOS-6.5   #edita la template, diciendo que el editor sea vi
-    add  BOOTLOADER = "pygrub", to the "CPU" section
-
-EDITOR=vi oneuser update oneadmin
-   add SSH_PUBLIC_KEY="(content of cat ~/.ssh/id_dsa.pub)"
-
+mkdir ~/.one
+echo "oneadmin:password" > ~/.one/one_auth
+chmod 600 ~/.one/one_auth
 ```
+
+Configure frontend for shared storage
+```
+mkdir /auto_nfs
+mkdir /auto_nfs/VMdisks/
+chmod -R /auto_nfs
+
+vi /etc/fstab
+scr4.ciemat.es:/disco_nfs32/VMsOpenNebula01 /auto_nfs/VMdisks	  nfs	  defaults	  0 0
+
+
+cd /var/lib/one/
+rm -r datastores
+ln -s /auto_nfs/VMdisks/ datastores
+```
+
+
+
+
+
 
 * (EYE!) (OJO) If you configure SSH_PUBLIC_KEY with Sunstone graphic interface, be aware of the copy/paste: DO NOT INTRODUCE line breaks when copy/pasting from shell. If not, passwordless ssh will fail
 
