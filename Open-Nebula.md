@@ -36,6 +36,9 @@ As oneadmin, change password
 mkdir ~/.one
 echo "oneadmin:password" > ~/.one/one_auth
 chmod 600 ~/.one/one_auth
+
+#copy it in the remote sites for a passworless ssh
+ scp -r /var/lib/one/.ssh root@vmpool016:/var/lib/one/
 ```
 
 Configure frontend for shared storage
@@ -51,6 +54,18 @@ scr4.ciemat.es:/disco_nfs32/VMsOpenNebula01 /auto_nfs/VMdisks	  nfs	  defaults	 
 cd /var/lib/one/
 rm -r datastores
 ln -s /auto_nfs/VMdisks/ datastores
+```
+
+
+Create a couple of config files
+```
+pwd
+/var/lib/one/.one
+[root@one01 .one]# more one_auth 
+oneadmin:password
+[root@one01 .one]# more sunstone_auth 
+oneadmin:oneadmin
+
 ```
 
 
