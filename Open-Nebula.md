@@ -24,7 +24,7 @@ EOT
 Install Open Nebula and the related libs
 
 ```
-yum install opennebula-server opennebula-sunstone opennebula-ruby
+yum install opennebula-server opennebula-sunstone opennebula-ruby novnc
 /usr/share/one/install_gems
 ```
 
