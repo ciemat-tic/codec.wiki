@@ -68,8 +68,11 @@ oneadmin:oneadmin
 
 ```
 
-
-
+Set IP for sunstone server
+```
+vi /etc/one/sunstone-server.conf
+:host: 192.101.161.227 #well, your server's IP
+```
 
 
 
