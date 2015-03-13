@@ -74,68 +74,73 @@ vi /etc/one/sunstone-server.conf
 :host: 192.101.161.227 #well, your server's IP
 ```
 
+This may not be neccesary, but it was a problem in my installation
+```
+(as oneadmin)
 
+oneuser list 
 
-* (EYE!) (OJO) If you configure SSH_PUBLIC_KEY with Sunstone graphic interface, be aware of the copy/paste: DO NOT INTRODUCE line breaks when copy/pasting from shell. If not, passwordless ssh will fail
-
-* Configure ssh server in host machine (in my case, localhost), so passwordless connections can be stablished between "oneadmin" and "root" at localhost.
-```bash
-
-#start ssh server
-sudo service sshd start # start ssh
-
-# (optional). Make ssh server to start on boot
- sudo systemctl enable sshd
-
-#(as oneadmin) configuración passwordless ssh
-cat << EOT > ~/.ssh/config
-Host *
-    StrictHostKeyChecking no
-    UserKnownHostsFile /dev/null
-EOT    
-chmod 600 ~/.ssh/config
+(see ID of user "serveradmin", likely to be 1)
+oneuser passwd 1 myPassword --sha1
+echo serveradmin:myPassword >  /var/lib/one/.one/sunstone_auth
 ```
 
-* Move datastore to user space (if desired). In my case, it was on a 50 GB drive and I wanted it to be at my home (250 GB)
-    * Move it .
-```bash
-mkdir /home/one_files/datastores #or any other
-chown oneadmin:oneadmin /home/one_files -R #permissions
-mv /var/lib/one/datastores/* /home/one_files/datastores #move content
-rmdir /var/lib/one/datastores
-ln -s /home/one_files/datastores /var/lib/one/datastores #and create symlink
+##Install AppMarket
+
+Install MongoDB. 
+To do so, create a repo
+
 ```
-    * Change info in open nebula config file
-```bash
-vi /etc/one/oned.conf
-
-#look for this variable, uncomment and set value
-DATASTORE_LOCATION  = /home/one_files/datastores
-DATASTORE_BASE_PATH = /home/one_files/datastores
+[root@one01 one]# more /etc/yum.repos.d/mongodb.repo 
+[mongodb-org-3.0]
+name=MongoDB Repository
+baseurl=http://repo.mongodb.org/yum/redhat/$releasever/mongodb-org/3.0/x86_64/
+gpgcheck=0
+enabled=1
 ```
-
-
-* start VM with
-```bash
- onetemplate instantiate "CentOS-6.5" --name "My Scratch VM"  
+Install it 
+```
+yum install mongodb-org
+```
+And start it. NOTA: ¿ESTO SE TIENE QUE HACER AUTOMATICO AL ARRANCAR? IMAGINO QUE SI...
+```
+service mongod start
 ```
 
-## Usage
-
-Mostly everything can be done through Sunstone interface. This are some notes on particular stuff
-
-####Creating persistent / non persistent images
-
-When you create an image, there is a "persistent" option (just right to "clone").
-
-Note that when you declare an image to be persistente, you can only instantiate it once. The basic idea is then to have a set of "persistent" images with the correct configuration and clone them to try stuff
+Install required packages
+```
+yum install patch
+```
 
 
-####Random notes
+Get the rpms and install them. This might be done from source too (I guess...). I did it from 
+```
+wget http://downloads.opennebula.org/packages/appmarket-2.0.3/appmarket-worker_2.0.3.rpm
+wget http://downloads.opennebula.org/packages/appmarket-2.0.3/appmarket_2.0.3.rpm
 
-* If the following error appears when starting the VM, the problem is with the "Template" config. Add "qcow2" (or whatever type the image is) to "storage - driver"
+sudo yum localinstall appmarket_*.rpm
+```
 
-```bash
-Carácter de escape es ^] 
-Error:error interno: No se puede encontrar dispositivo de caracteres (null)
-``` 
+Install ruby stuff 
+```
+gem install bundler
+
+/usr/lib/one/ruby/oneapps/market
+bundle install
+```
+
+Configure IP
+```
+vi /etc/one/appmarket-server.conf
+:host: 192.101.161.227 #well, your server's IP
+```
+
+Start it!
+
+```
+appmarket-server  start
+```
+
+Accesss at 
+
+http://192.101.161.227:6242/
