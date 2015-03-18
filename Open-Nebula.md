@@ -266,3 +266,9 @@ Yaml /etc/one/sunstone-views/user.yaml:
                 AppMarket.delete: false
                 AppMarket.convert: false
                 AppMarket.create_dialog: false
+
+##FALTA ACABAR DE DESCRIBIR INSTALACION DEL MARKET (NO FUNCIONA AL 100%)
+
+## rOCCI
+
+Server guide: https://wiki.egi.eu/wiki/rOCCI:ROCCI-server_Admin_Guide
