@@ -274,3 +274,9 @@ Yaml /etc/one/sunstone-views/user.yaml:
 Server guide: https://wiki.egi.eu/wiki/rOCCI:ROCCI-server_Admin_Guide
 
 Depsues de crear usuario rocci, cambar la pass con  oneuser passwd <id> <password> --sha1 . Lo del sha1 es improtante, si no casca (error de "password is too short" en el log de one)
+
+
+#### Plantillas para CHAIN
+estan en 
+    /etc/rocci-server/backends/opennebula/fixtures/resource_tpl
+
