@@ -283,3 +283,39 @@ Passwd que hay que meter para CHAIN
 estan en 
     /etc/rocci-server/backends/opennebula/fixtures/resource_tpl
 
+
+#### Image contextualization
+
+Objective is to include Open Nebula contextualization software on OS images, so they get network and so.
+
+This is valid for images that you can't access (because you don't have root access or whatever).
+
+mount image
+```
+losetup /dev/loop0 ttylinux.img #image name
+kpartx -av /dev/loop0
+mount /dev/mapper/loop0p1 /mnt    #replace /mnt where the folder you want
+```
+
+Download OpenNebula contextualization package. Information is on their web, http://docs.opennebula.org/4.12/user/virtual_machine_setup/bcont.html#bcont
+
+Unpack RPM
+```
+rpm2cpio one-context_4.10.0.rpm  | cpio -idmv
+```
+
+Copy RPM content on virtual machine. In this case, 
+
+```
+(DO NOT COPY/PASTE THIS, IT IS JUST AN EXAMPLE)
+ cp ./etc/init.d/vmcontext mounted_image/etc/init.d/
+  cp -r etc/one-context.d/ mounted_image/etc/
+ cp ./etc/udev/rules.d/*  mounted_image/etc/udev/rules.d/
+```
+
+and umount image
+```
+umount /mnt
+kpartx -dv /dev/loop0
+ losetup -d /dev/loop0
+```
