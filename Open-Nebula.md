@@ -319,3 +319,103 @@ umount /mnt
 kpartx -dv /dev/loop0
  losetup -d /dev/loop0
 ```
+
+
+#### Problem mounting images
+if
+```
+mount /dev/mapper/loop0p1 /mnt    #replace /mnt where the folder you want
+```
+returns 
+
+```
+mount: unknown filesystem type 'LVM2_member'
+```
+
+there is some stuff to do.
+
+```
+fdisk -l
+
+Disk /dev/sda: 73.4 GB, 73407820800 bytes, 143374650 sectors
+Units = sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disk label type: dos
+Identificador del disco: 0x000b859e
+
+Disposit. Inicio    Comienzo      Fin      Bloques  Id  Sistema
+/dev/sda1   *        2048     1230847      614400   83  Linux
+/dev/sda2         1230848    21710847    10240000   83  Linux
+/dev/sda3        21710848    23807999     1048576   82  Linux swap / Solaris
+/dev/sda4        23808000   143374649    59783325    5  Extended
+/dev/sda5        23810048   143374335    59782144   83  Linux
+
+Disk /dev/mapper/loop0p2: 10.2 GB, 10212081664 bytes, 19945472 sectors
+Units = sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/mapper/loop0p3: 21.5 GB, 21472778240 bytes, 41939020 sectors
+Units = sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/mapper/VolGroup-lv_root: 30.6 GB, 30605836288 bytes, 59777024 sectors
+Units = sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/mapper/VolGroup-lv_swap: 1073 MB, 1073741824 bytes, 2097152 sectors
+Units = sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/mapper/loop0p1: 524 MB, 524288000 bytes, 1024000 sectors
+Units = sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+```
+Here we see 
+- /dev/mapper/loop0p2
+- /dev/mapper/loop0p3
+
+
+We do a disk scan
+```
+[root@vmpool018 1]# lvmdiskscan
+  /dev/loop0            [      30,00 GiB] 
+  /dev/mapper/loop0p1   [     500,00 MiB] 
+  /dev/sda1             [     600,00 MiB] 
+  /dev/mapper/loop0p2   [       9,51 GiB] LVM physical volume
+  /dev/sda2             [       9,77 GiB] 
+  /dev/mapper/loop0p3   [      20,00 GiB] LVM physical volume
+  /dev/sda3             [       1,00 GiB] 
+  /dev/VolGroup/lv_swap [       1,00 GiB] 
+  /dev/VolGroup/lv_root [      28,50 GiB] 
+  /dev/sda5             [      57,01 GiB] 
+  2 disks
+  6 partitions
+  0 LVM physical volume whole disks
+  2 LVM physical volumes
+```
+
+We examine the logical volumes
+
+```
+[root@vmpool018 1]# lvscan
+  ACTIVE            '/dev/VolGroup/lv_root' [28,50 GiB] inherit
+  ACTIVE            '/dev/VolGroup/lv_swap' [1,00 GiB] inherit
+```
+
+And we can then mount the one we want
+```
+ mount /dev/VolGroup/lv_root mounted_image/
+```
+
+I don't know exactly why this works and whether it makes any sense, but it does work, so I guess it is OK.
