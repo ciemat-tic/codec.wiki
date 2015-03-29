@@ -92,6 +92,15 @@ echo serveradmin:myPassword >  /var/lib/one/.one/sunstone_auth
 oneuser passwd 0 oneadmin
 ```
 
+If configuring to employ Localhost as a computing resource, there may be problems (in CentOS ) with security.  What it helped me was 
+```
+#When you start virt-manager as a regular user, you may still be asked for the root password, even when you have setup the correct unix socket permissions (notification: “system policy prevents management of local virtualized systems”). This is because older versions of libvirt were using PolicyKit by default. Disable the use of PolicyKit by editing /etc/libvirt/libvirtd.conf. Uncomment the following options and change them to none :
+
+vi /etc/libvirt/libvirtd.conf
+and set
+auth_unix_ro = "none"
+auth_unix_rw = "none"
+```
 ##Install AppMarket
 
 Install MongoDB. 
