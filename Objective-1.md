@@ -35,7 +35,7 @@ Apparently easier to install and employ that Xen. Great integration with CentOS
 
 * Install KVM
 ```bash
-yum install kvm kmod-kvm
+yum install kvm 
 ```
 
 
