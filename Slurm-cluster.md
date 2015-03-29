@@ -140,24 +140,20 @@ Required software. The installation of every one is detailed on an independent p
 
 
 #####MySQL
-Mysql configuration
-* Installation
-```bash
-sudo yum install mysql mysql-dev mysql-server mysql-devel
-/usr/bin/mysql_install_db  # create tables and so
-```
+
+I have installed MariabDB, according to this
+
+https://mariadb.com/blog/installing-mariadb-10-centos-7-rhel-7
+
 
 * Start on boot
 ```bash
 vi /etc/rc.local
-chkconfig mysqld on
+chkconfig mysql on
 ```
 
 * Configuration
 ```bash
-#reboot system or start it (only first time) with
-mysqld_safe&
-
 #login
 mysql
 
