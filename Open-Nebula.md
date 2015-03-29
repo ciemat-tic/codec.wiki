@@ -88,6 +88,8 @@ oneuser list
 (see ID of user "serveradmin", likely to be 1)
 oneuser passwd 1 myPassword --sha1
 echo serveradmin:myPassword >  /var/lib/one/.one/sunstone_auth
+
+oneuser passwd 0 oneadmin
 ```
 
 ##Install AppMarket
