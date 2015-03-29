@@ -112,6 +112,24 @@ auth_unix_rw = "none"
 Create network with name localnetwork, driver dummy, bridge eno1, start mac 02:00:c0:65:a1:f0 , start IP 192.168.1.2
 
 
+Change some security stuff on libvirt
+```
+vi  /etc/libvirt/qemu.conf
+
+#values:
+user = "root"
+group = "root"
+cgroup_device_acl = [
+    "/dev/null", "/dev/full", "/dev/zero",
+    "/dev/random", "/dev/urandom",
+    "/dev/ptmx", "/dev/kvm", "/dev/kqemu",
+    "/dev/rtc","/dev/hpet", "/dev/vfio/vfio"
+]
+ear_emulator_capabilities = 0
+#
+service libvirtd restart
+```
+
 ### AppMarket installation
 
 Install MongoDB. 
