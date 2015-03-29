@@ -37,8 +37,13 @@ mkdir ~/.one
 echo "oneadmin:password" > ~/.one/one_auth
 chmod 600 ~/.one/one_auth
 
-#copy it in the remote sites for a passworless ssh
- scp -r /var/lib/one/.ssh root@vmpool016:/var/lib/one/
+#passwordless ssh (where "localhost" is the host we want to access without being asked for password)
+ ssh-keygen -t rsa
+ ssh root@localhost
+ ssh root@localhost mkdir -p .ssh
+ cat .ssh/id_rsa.pub | ssh root@localhost 'cat >> .ssh/authorized_keys'
+ ssh root@localhost
+
 ```
 
 Configure frontend for shared storage
