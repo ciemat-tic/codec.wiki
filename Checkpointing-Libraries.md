@@ -19,7 +19,21 @@ make install
 #test
 make insmod check
 ```
+And make them available for all users on init
 
+```
+#Load modules at boot time for every user
+vi  /etc/sysconfig/modules/blcr.modules
+#!/bin/sh
+/sbin/insmod /usr/local/lib/blcr/3.10.0-123.20.1.el7.x86_64/blcr_imports.ko
+/sbin/insmod /usr/local/lib/blcr/3.10.0-123.20.1.el7.x86_64/blcr.ko
+chmod 755  /etc/sysconfig/modules/blcr.modules
+
+
+#and indicate library path on boot
+vi /etc/profile
+export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64
+```
 
 ####DMTCP
 
