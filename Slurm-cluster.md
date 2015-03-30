@@ -145,10 +145,17 @@ I have installed MariabDB, according to this
 
 https://mariadb.com/blog/installing-mariadb-10-centos-7-rhel-7
 
+It is also required to install the dev package and the server. all together, now I have
+```
+MariaDB-client.x86_64                                                 10.0.17-1.el7.centos                                          @mariadb
+MariaDB-common.x86_64                                                 10.0.17-1.el7.centos                                          @mariadb
+MariaDB-devel.x86_64                                                  10.0.17-1.el7.centos                                          @mariadb
+MariaDB-server.x86_64                                                 10.0.17-1.el7.centos                                          @mariadb
+MariaDB-shared.x86_64                                                 10.0.17-1.el7.centos                                          @mariadb
+```
 
 * Start on boot
 ```bash
-vi /etc/rc.local
 chkconfig mysql on
 ```
 
@@ -162,6 +169,18 @@ grant all on slurm_acct_db.* TO 'slurm'@'localhost';
 grant all on slurm_acct_db.* TO 'slurm'@'slurm-master';
 ```
 
+Root should be able to access without password.
+```
+(login with user root, and current password)
+
+mysql> use mysql;
+mysql> update user set password=PASSWORD("") where User='root';
+mysql> flush privileges;
+mysql> quit
+Step # 5: Stop MySQL Server:
+
+/etc/init.d/mysql restart
+```
 
 
 
