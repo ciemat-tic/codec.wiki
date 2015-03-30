@@ -485,3 +485,74 @@ And we can then mount the one we want
 ```
 
 I don't know exactly why this works and whether it makes any sense, but it does work, so I guess it is OK.
+
+
+####DHCP server
+
+This process installs a DHCP at the head node of the OpenNebula cluster. This way, nodes do not require to be contextualized, as they get the IP and so from DHCP.
+
+Fisrt step is to create a network in Open Nebula that asigns the MAC and IP. In fact only the MAC will be employed (as the IP is assigned by the DHCP server) but we eant Open Nebula to know the IP.  In our configuration, MAC is 02:00:c0:65:a1:f0 and IP range starts at 192.101.161.240
+
+Then, install dhcp server at the head node, one01. Just a package,
+
+```
+yum install dhcp
+```
+
+Then, configuration of DHCP server at /etc/dhcp/dhcpd.conf.
+
+Basic idea is: 
+- do not give an address to anybody except the hardcoded MACS.
+- MC-IP asignment is the same that in one01 network. 
+
+```
+[root@one01 dhcp]# more dhcpd.conf
+#
+# DHCP Server Configuration file.
+#   see /usr/share/doc/dhcp*/dhcpd.conf.example
+#   see dhcpd.conf(5) man page
+#
+
+# create new
+# specify domain name
+option domain-name "ciemat-vms";
+
+# specify name server's hostname or IP address
+option domain-name-servers one01.ciemat.es;
+
+# default lease time
+default-lease-time 600;
+# max lease time
+max-lease-time 7200;
+
+# this DHCP server to be declared valid
+authoritative;
+
+# specify network address and subnet mask
+subnet 192.101.161.0 netmask 255.255.255.0 {
+    # specify the range of lease IP address
+#    range dynamic-bootp 192.101.161.240 192.101.161.249;
+    
+    # specify broadcast address
+    option broadcast-address 192.101.161.255;
+    
+   # specify default gateway
+    option routers 192.101.161.1;
+
+    group {
+	    host host0  { hardware ethernet 02:00:c0:65:a1:f0; fixed-address 192.101.161.240; } 
+	    host host1  { hardware ethernet 02:00:c0:65:a1:f1; fixed-address 192.101.161.241; } 
+	    host host2  { hardware ethernet 02:00:c0:65:a1:f2; fixed-address 192.101.161.242; } 
+	    host host3  { hardware ethernet 02:00:c0:65:a1:f3; fixed-address 192.101.161.243; } 
+	    host host4  { hardware ethernet 02:00:c0:65:a1:f4; fixed-address 192.101.161.244; } 
+	    host host5  { hardware ethernet 02:00:c0:65:a1:f5; fixed-address 192.101.161.245; } 
+	    host host6  { hardware ethernet 02:00:c0:65:a1:f6; fixed-address 192.101.161.246; } 
+	    host host7  { hardware ethernet 02:00:c0:65:a1:f7; fixed-address 192.101.161.247; } 
+	    host host8  { hardware ethernet 02:00:c0:65:a1:f8; fixed-address 192.101.161.248; } 
+	    host host9  { hardware ethernet 02:00:c0:65:a1:f9; fixed-address 192.101.161.249; } 
+    }
+}
+
+```
+
+and this works. 
