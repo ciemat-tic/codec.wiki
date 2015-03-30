@@ -94,6 +94,24 @@ oneuser passwd 0 oneadmin
 
 
 ##Additional configuration and stuff
+
+###Convert CHAIN images
+
+The problem is that the images are in a format not supported by Open Nebula.
+
+The AppMArket and AppConverter should to this automatically, but until it is correctly configured the best alternative is to do it manually.
+
+```
+#download image: OVA format
+#open OVA
+tar -xvf generic_www.ova 
+
+#convert extracted OVA to RAW
+ qemu-img convert -f vmdk  generic_www-disk1.vmdk  -O raw converted_www.raw
+```
+and this RAW does work with OpenNebula
+
+
 ### Installation of a worker node on localhost
 
 Create  host with name localhost, 
@@ -226,7 +244,7 @@ Also edit */etc/one/sunstone-views/admin.yaml* and */etc/one/sunstone-views/user
 
 And the corresponding sections for the tabs at the end of the file. These tabs are configurable and can be adapted depending on the kind of user that is interacting with the AppMarket. These are the two options that we propose as an example, one for the admin of the marketplace and another one for regular users.
 
-### Admin View /etc/one/sunstone-views/admin.yaml
+#### Admin View /etc/one/sunstone-views/admin.yaml
 
 The admin will be able to:
 
@@ -271,7 +289,7 @@ Yaml /etc/one/sunstone-views/admin.yaml:
                 AppMarket.convert: true
                 AppMarket.create_dialog: true
 
-### User View /etc/one/sunstone-views/user.yaml
+#### User View /etc/one/sunstone-views/user.yaml
 
 The user will be able to:
 
@@ -312,9 +330,11 @@ Yaml /etc/one/sunstone-views/user.yaml:
                 AppMarket.convert: false
                 AppMarket.create_dialog: false
 
-##FALTA ACABAR DE DESCRIBIR INSTALACION DEL MARKET (NO FUNCIONA AL 100%)
+####And...
 
-## rOCCI
+This does not work 100% right now. Will finish documentation when it is ready
+
+### rOCCI
 
 Server guide: https://wiki.egi.eu/wiki/rOCCI:ROCCI-server_Admin_Guide
 
@@ -324,16 +344,17 @@ Passwd que hay que meter para CHAIN
 
 "/C=IT/O=INFN/OU=Robot/L=Catania/CN=Robot:CataniaScienceGateway-RobertoBarbera/VO=eumed/Role=NULL/Capability=NULL"
 
-#### Plantillas para CHAIN
-estan en 
-    /etc/rocci-server/backends/opennebula/fixtures/resource_tpl
+####  CHAIN templates
+Location:  /etc/rocci-server/backends/opennebula/fixtures/resource_tpl
 
 
 #### Image contextualization
 
 Objective is to include Open Nebula contextualization software on OS images, so they get network and so.
 
-This is valid for images that you can't access (because you don't have root access or whatever).
+This process is valid for images that you can't access (because you don't have root access or whatever).
+
+Note that this may not be the best alternative. Right now I am following the next step, DHCP server. 
 
 mount image
 ```
