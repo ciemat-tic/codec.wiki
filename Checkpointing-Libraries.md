@@ -1,3 +1,26 @@
+####BLCR - new version
+
+this is the one being used right now. 
+
+Easy to install, direct integration with slurm
+
+```
+#download last version
+wget https://upc-bugs.lbl.gov/blcr-dist/blcr-0.8.6_b2-1.src.rpm
+#unpack
+rpm2cpio blcr-0.8.6_b2-1.src.rpm | cpio -idmv
+
+#install 
+ cd blcr-0.8.6_b2/
+./configure
+make
+make install
+
+#test
+make insmod check
+```
+
+
 ####DMTCP
 
 Another checkpointing library
