@@ -24,6 +24,7 @@ It is more or less grouped by related things. Probably each one would serve for 
                 - job execution database
                 - failures
                 - Scheduled stops
+        - Decide whether FT-sync (Elena's) is finally suitable for anything
 
 - Euler execution log
     - process logs and include them in a database
