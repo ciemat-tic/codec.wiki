@@ -2,7 +2,6 @@ This is a list of work to be done at some moment.
 
 It is more or less grouped by related things. Probably each one would serve for a good article. 
 
-
 - Creation of a job migration call in Slurm API
     - kind of jobs:
         - serial
@@ -12,10 +11,10 @@ It is more or less grouped by related things. Probably each one would serve for 
     - Software stack: Slurm + MPI + Checkpoint
         - Choose MPI and checkpoint implementation
             - MPICH3 + blcr? test it
-        - if SLurm + MPI + checkpoint is not woarking, implement it
-            - talk to slutm people to do it and get some support
+        - if Slurm + MPI + checkpoint is not working, implement it
+            - talk to Slurm people to do it and get some support
 
-- Scheduling algorithms that employ task migation.
+- Scheduling algorithms that employ task migration.
     - probably the best option is to modify existing ones to include this. 
     - Simulator
         - Creation of a simulator to test these scheduling algorithm
@@ -28,17 +27,35 @@ It is more or less grouped by related things. Probably each one would serve for 
 - Euler execution log
     - process logs and include them in a database
     - analize results
-    - Create a simulator, or use previous one, analyzing how different scheduling policies would affect the execution in terms of time and resource usage.
+    - Create a simulator, or use previous one, analysing how different scheduling policies would affect the execution in terms of time and resource usage.
 
 - Virtualization for task migration
-   - virtualization of Slurm nodes
+    - most of this is already studied. 
+    - virtualization of Slurm nodes
     - technologies
         - Virtual machines
         - Docker container
-    - Integration with MPI?
-    - Chekpointint /restart.
-        - Probably easy for serial jobs
-        - What happens with MPI?
     - Performance losss VS flexibility 
         - This might be useful http://domino.research.ibm.com/library/cyberdig.nsf/papers/0929052195DD819C85257D2300681E7B/$File/rc25482.pdf
-        - Scalability 
+    - Scalability of MPI (network performance loss of VMs)
+        -This might be useful http://marceloneves.org/papers/pdp2013-containers.pdf
+    - Integration with MPI?
+    - Checkpoint /restart. This is probably new. 
+        - Probably easy for serial jobs
+        - Probably difficult for MPI jobs
+        - Probably very difficult for tasks inside MPI jobs
+
+- Application profiling
+    - Basic idea: create tools to determine best places to checkpoint, based on CPU + Memory consumption, so we minimize checkpoint time while increasing fault tolerance. 
+    - Allinea tools are great
+        - Open source version of those? 
+    - Valgrid probably does 99% of what we want
+        - https://en.wikipedia.org/wiki/Valgrind
+        - Test it!
+    - Our original idea was a modification of gProf to include memory.
+        - We have to check the feasibility of that. 
+        - Ideal output would be something like this, including not only CPU but also memory. https://sourceware.org/binutils/docs/gprof/Annotated-Source.html#Annotated-Source
+    - According to Juan Carlos Saez (UCM, https://artecs.dacya.ucm.es/user/jcsaez ) this makes no sense on current HPC, as applications get all the neccesary memory at the beggining of the execution. 
+        - Stated in some article that we should find
+        - Probably not 100% accurate, so maybe it does make sense. 
+  
