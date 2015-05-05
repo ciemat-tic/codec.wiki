@@ -24,6 +24,7 @@ It is more or less grouped by related things. Probably each one would serve for 
                 - job execution database
                 - failures
                 - Scheduled stops
+
 - Euler execution log
     - process logs and include them in a database
     - analize results
@@ -59,3 +60,12 @@ It is more or less grouped by related things. Probably each one would serve for 
         - Stated in some article that we should find
         - Probably not 100% accurate, so maybe it does make sense. 
   
+- UCM
+    - Ellos hacen cosas de scheduling de tareas en los procesadores (creo, no se a qué nivel ) así que lo nuestro parece complementario.
+    - Tienen hecho algo para medir la energía que se consume en un core (CPU y memoria, no sé si algo más) y utilizar esa información en la planificación de tareas
+
+
+- Find the relation of ALL the previous work with Xeon Phi & GPUs. In particular, 
+    - Checkpoint? 
+    - Job scheduling? 
+    - Virtualization? 
