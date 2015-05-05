@@ -30,4 +30,15 @@ It is more or less grouped by related things. Probably each one would serve for 
     - analize results
     - Create a simulator, or use previous one, analyzing how different scheduling policies would affect the execution in terms of time and resource usage.
 
-- 
+- Virtualization for task migration
+   - virtualization of Slurm nodes
+    - technologies
+        - Virtual machines
+        - Docker container
+    - Integration with MPI?
+    - Chekpointint /restart.
+        - Probably easy for serial jobs
+        - What happens with MPI?
+    - Performance losss VS flexibility 
+        - This might be useful http://domino.research.ibm.com/library/cyberdig.nsf/papers/0929052195DD819C85257D2300681E7B/$File/rc25482.pdf
+        - Scalability 
