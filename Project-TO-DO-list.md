@@ -51,6 +51,10 @@ It is more or less grouped by related things. Probably each one would serve for 
         - Probably easy for serial jobs
         - Probably difficult for MPI jobs
         - Probably very difficult for tasks inside MPI jobs
+    - (random thoughts) There are two different approaches: 
+        - have virtual machines (or containers) configured as slurm worker nodes. When they start, they connect to slurm frontend and start executing tasks.
+        - have virtual machines configured to execute jobs. Slurm sends them to the nodes, and they start the job execution. This is kind of a pilot job approach, but on clusters. 
+        - Probably the first one makes more sense for this work, but we cannot forget about the second
 
 - Application profiling
     - Basic idea: create tools to determine best places to checkpoint, based on CPU + Memory consumption, so we minimize checkpoint time while increasing fault tolerance. 
