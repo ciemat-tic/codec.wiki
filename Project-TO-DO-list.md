@@ -14,22 +14,27 @@ It is more or less grouped by related things. Probably each one would serve for 
         - if Slurm + MPI + checkpoint is not working, implement it
             - talk to Slurm people to do it and get some support
 
+- Analysis of a real supercomuputer in production: Euler 
+    - Information to analyze
+        - execution log
+        - Error log
+    - Creation of a database with the information
+    - analize results & publish them
+    - present the database to the scientific community
+
 - Scheduling algorithms that employ task migration.
     - probably the best option is to modify existing ones to include this. 
     - Simulator
         - Creation of a simulator to test these scheduling algorithm
         - test BSC one http://www.bsc.es/marenostrum-support-services/services/slurm-simulator
-            - existing database
-            - Euler execution log. Include:
-                - job execution database
-                - failures
-                - Scheduled stops
-        - Decide whether FT-sync (Elena's) is finally suitable for anything
+        - Decide whether FT-sync (Elena's) is finally suitable for error simulation
+            - If so, is it possible to couple it with the Slurm one, so we can simulate failures + execution?
+            - If not, is it possible to create a tool to provide a similar functionality inside the Slurm simulator?
+        - Data:
+            - Original data from the existing simulators
+            - Euler data
 
-- Euler execution log
-    - process logs and include them in a database
-    - analize results
-    - Create a simulator, or use previous one, analysing how different scheduling policies would affect the execution in terms of time and resource usage.
+
 
 - Virtualization for task migration
     - most of this is already studied. 
