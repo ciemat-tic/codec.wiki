@@ -93,6 +93,80 @@ oneuser passwd 0 oneadmin
 ```
 
 
+###Network configuration
+Basic idea is:
+- host connects to the internet
+- Bridge connects to host
+- Virtual machines connect to bridge
+- host translates information from virtual machines to the internet.
+
+so, 
+```
+[root@localhost network-scripts]# pwd
+/etc/sysconfig/network-scripts
+
+[root@localhost network-scripts]# more ifcfg-eno1
+TYPE=Ethernet
+BOOTPROTO=dhcp
+DEFROUTE=yes
+IPV4_FAILURE_FATAL=no
+IPV6INIT=yes
+IPV6_AUTOCONF=yes
+IPV6_DEFROUTE=yes
+IPV6_FAILURE_FATAL=no
+NAME=eno1
+UUID=11c2543d-939a-4435-a5f4-98f10ea5de90
+ONBOOT=yes
+HWADDR=FC:4D:D4:4B:27:62
+PEERDNS=yes
+PEERROUTES=yes
+IPV6_PEERDNS=yes
+IPV6_PEERROUTES=yes
+
+[root@localhost network-scripts]# more ifcfg-br0
+DEVICE=br0
+TYPE=Bridge
+IPADDR=192.168.1.1
+NETMASK=255.255.255.0
+GATEWAY=172.17.0.183
+DNS=8.8.8.8
+ONBOOT=yes
+BOOTPROTO=static
+NM_CONTROLLED=no
+DELAY=0
+```
+
+OpenNebula virtual network:
+```
+[oneadmin@tecno6 ~]$ onevnet show 4
+VIRTUAL NETWORK 4 INFORMATION                                                   
+ID             : 4                   
+NAME           : private             
+USER           : oneadmin            
+GROUP          : oneadmin            
+CLUSTER        : -                   
+BRIDGE         : br0                 
+VLAN           : No                  
+USED LEASES    : 2                   
+
+PERMISSIONS                                                                     
+OWNER          : um-                 
+GROUP          : ---                 
+OTHER          : ---                 
+
+VIRTUAL NETWORK TEMPLATE                                                        
+BRIDGE="br0"
+DNS="8.8.8.8"
+GATEWAY="192.168.1.1"
+NETWORK_ADDRESS="192.168.1.0"
+NETWORK_MASK="255.255.255.0"
+PHYDEV=""
+SECURITY_GROUPS="0"
+VLAN="NO"
+VLAN_ID=""
+```
+
+
 ##Additional configuration and stuff
 
 ###Convert CHAIN images
