@@ -100,7 +100,7 @@ Basic idea is:
 - Virtual machines connect to bridge
 - host translates information from virtual machines to the internet.
 
-so, 
+To create bridge and host internet connection
 ```
 [root@localhost network-scripts]# pwd
 /etc/sysconfig/network-scripts
@@ -135,6 +135,32 @@ BOOTPROTO=static
 NM_CONTROLLED=no
 DELAY=0
 ```
+
+Configure iptables to route info from bridge to the outside world with NAT (extracted from http://www.bctes.com/nat-linux-iptables.html) . Note that eno1 is the internet connection and br0 the bridge
+```
+#flush old rules
+iptables -F
+iptables -t nat -F
+iptables -t mangle -F
+
+#enable NAT 
+iptables -t nat -A POSTROUTING -o eno1 -j MASQUERADE
+iptables -A FORWARD -i br0 -j ACCEPT
+```
+
+Enable IP forwarding: follow this guide. http://www.ducea.com/2006/08/01/how-to-enable-ip-forwarding-in-linux/
+```
+ #enable it on the fly
+sysctl -w net.ipv4.ip_forward=1 
+
+#permanent enabling
+/etc/sysctl.conf:
+net.ipv4.ip_forward = 1
+
+#reload new info
+service network restart
+```
+
 
 OpenNebula virtual network:
 ```
