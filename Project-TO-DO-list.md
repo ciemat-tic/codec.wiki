@@ -60,13 +60,23 @@ It is more or less grouped by related things. Probably each one would serve for 
     - According to Juan Carlos Saez (UCM, https://artecs.dacya.ucm.es/user/jcsaez ) this makes no sense on current HPC, as applications get all the neccesary memory at the beggining of the execution. 
         - Stated in some article that we should find
         - Probably not 100% accurate, so maybe it does make sense. 
-  
+ 
+- Find the relation of ALL the previous work with Xeon Phi & GPUs. In particular, 
+    - Checkpoint? 
+    - Job scheduling? 
+    - Virtualization? 
+
+
+####Collaborations / Work to explore
+
 - UCM
     - Ellos hacen cosas de scheduling de tareas en los procesadores (creo, no se a qué nivel ) así que lo nuestro parece complementario.
     - Tienen hecho algo para medir la energía que se consume en un core (CPU y memoria, no sé si algo más) y utilizar esa información en la planificación de tareas
 
 
-- Find the relation of ALL the previous work with Xeon Phi & GPUs. In particular, 
-    - Checkpoint? 
-    - Job scheduling? 
-    - Virtualization? 
+- Enabling Adaptive, Fault-tolerant MPI Applications with Dynamic Resource Allocation (paper presented at EASC2015)
+    - http://easychair.org/smart-program/EASC2015/2015-04-23.html#talk:4863
+    - author: http://www.researchgate.net/profile/Maciej_Szpindler
+    - Group: http://www.icm.edu.pl/
+    - This work is about dynamically varying the number of tasks on a MPI job.  Strong relationship with our work
+    - They were using Slurm + MPICH3 as software stack.
