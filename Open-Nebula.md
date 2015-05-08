@@ -171,7 +171,16 @@ service network restart
 ```
 
 
-OpenNebula virtual network:
+OpenNebula virtual network
+- bridge : br0
+- IP start: 192.168.1.10 (same range than br0)
+- Number of IPs: whatever you want. 10 for example
+- GATEWAY="192.168.1.1"
+- NETWORK_ADDRESS="192.168.1.0"
+- NETWORK_MASK="255.255.255.0"
+- DNS: 8.8.8.8
+
+Resulting network looks like
 ```
 [oneadmin@tecno6 ~]$ onevnet show 4
 VIRTUAL NETWORK 4 INFORMATION                                                   
@@ -199,6 +208,16 @@ PHYDEV=""
 SECURITY_GROUPS="0"
 VLAN="NO"
 VLAN_ID=""
+
+ADDRESS RANGE POOL                                                              
+AR 0                                                                            
+SIZE           : 10                  
+LEASES         : 2                   
+
+RANGE                                   FIRST                               LAST
+MAC                         02:00:c0:a8:01:0a                  02:00:c0:a8:01:13
+IP                               192.168.1.10                       192.168.1.19
+
 ```
 
 
