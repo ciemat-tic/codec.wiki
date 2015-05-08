@@ -104,7 +104,10 @@ To create bridge and host internet connection
 ```
 [root@localhost network-scripts]# pwd
 /etc/sysconfig/network-scripts
+```
 
+this is the connection with outside world
+```
 [root@localhost network-scripts]# more ifcfg-eno1
 TYPE=Ethernet
 BOOTPROTO=dhcp
@@ -122,7 +125,13 @@ PEERDNS=yes
 PEERROUTES=yes
 IPV6_PEERDNS=yes
 IPV6_PEERROUTES=yes
+```
 
+this is the bridge. 
+- the IP is internal, so you can set the one you want.
+- Gateway is the IP of eno1, as it will provide conection to the outside world
+- DNS is any DNS server (this one is google one)
+```
 [root@localhost network-scripts]# more ifcfg-br0
 DEVICE=br0
 TYPE=Bridge
@@ -148,7 +157,7 @@ iptables -t nat -A POSTROUTING -o eno1 -j MASQUERADE
 iptables -A FORWARD -i br0 -j ACCEPT
 ```
 
-Enable IP forwarding: follow this guide. http://www.ducea.com/2006/08/01/how-to-enable-ip-forwarding-in-linux/
+Enable IP forwarding. this commands come from this guide. http://www.ducea.com/2006/08/01/how-to-enable-ip-forwarding-in-linux/
 ```
  #enable it on the fly
 sysctl -w net.ipv4.ip_forward=1 
