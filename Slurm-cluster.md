@@ -43,7 +43,9 @@ chown slurm /var/spool/slurm/checkpoint
 
 ```
 
-Allow passwordless ssh from master to computing elements. NOTE: Here it is configured for user root, but possible must be done with someone else too.
+Allow passwordless ssh from master to computing elements. 
+
+NOTE: repeat this with user slurm, so it can ssh root@slurm-compute1
 ```bash
 #on master, as the user you want to configure
 #create key
