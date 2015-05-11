@@ -57,6 +57,11 @@ cat .ssh/id_rsa.pub | ssh root@slurm-compute1 'cat >> .ssh/authorized_keys'
 ssh slurm-compute1
 ```
 
+NOTE: if you are configuring a single node, then the ssh config is 
+```
+cat .ssh/id_rsa.pub >> .ssh/authorized_keys
+```
+
 #####Network
 Network configuration:
 * we want that the machine obtains its name via DNS. To do so, 
