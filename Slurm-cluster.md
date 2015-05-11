@@ -133,6 +133,8 @@ Required libraries
 #Install gcc and some basic stuff
 yum install gcc wget perl
 
+yum install openssl-libs openssl-devel
+
 #Aditional repository. This can be "epel" or "epel-release" depending on something (not totally sure of this, anyway)
  yum install epel-release
 
