@@ -290,6 +290,9 @@ su slurm -c  '/usr/local/sbin/slurmdbd start'
 
 #computing elements
 /usr/local/sbin/slurmd start
+
+#and make it executable
+chmod 777 /etc/rc.local
 ```
 
 #####Testing and troubleshooting
