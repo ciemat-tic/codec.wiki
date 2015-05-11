@@ -10,6 +10,17 @@ chkconfig nfs on #with this one, it will start on boot
 service rpcbind start
 service nfs start
 
+#(other option to start on init. Weird but seems to work)
+systemctl enable rpcbind
+systemctl enable nfs-server
+systemctl enable nfs-lock
+systemctl enable nfs-idmap
+systemctl start rpcbind
+systemctl start nfs-server
+systemctl start nfs-lock
+systemctl start nfs-idmap
+
+
 #export home directory
 vi /etc/exports
 /home 192.168.122.0/24(rw,sync,no_root_squash,no_subtree_check)
