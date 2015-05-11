@@ -284,7 +284,7 @@ Make it start on init. Add these lines in /etc/rc.local
 #Master
 su slurm -c  '/usr/local/sbin/slurmctld start'
 
-mysqld_safe&
+mysqld_safe&  #depending on the DB. With mariaDB it is not needed
 sleep 10
 su slurm -c  '/usr/local/sbin/slurmdbd start'
 
