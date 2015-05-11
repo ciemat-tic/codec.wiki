@@ -1,5 +1,6 @@
 ###AS ROOT
 
+```
    16  yum install epel-release
     3  vi /etc/yum.repos.d/mariadb.repo  <--- meter la info del repo, esta x ahí (en esta wiki en la sección de slurm cluster x ejemplo)
     4  yum update
@@ -18,7 +19,7 @@
    26  passwd tester  <--- poner "tester" de password
    28  yum install gtk2-devel
    29  yum install ncurses
-
+```
 
 mysql: create slurm user, set password
 
