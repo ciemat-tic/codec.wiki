@@ -92,6 +92,9 @@ Configure IPtables.
 * in the meanwhile, disable
 ```bash
 chkconfig iptables off
+systemctl disable iptables
+systemctl disable firewalld
+systemctl stop firewalld
 ```
 
 Configure NTP server so all the machines have the same time
