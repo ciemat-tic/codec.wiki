@@ -163,7 +163,10 @@ MariaDB-devel.x86_64                                                  10.0.17-1.
 MariaDB-server.x86_64                                                 10.0.17-1.el7.centos                                          @mariadb
 MariaDB-shared.x86_64                                                 10.0.17-1.el7.centos                                          @mariadb
 ```
-
+installwed with 
+```
+yum install MariaDB-client MariaDB-common MariaDB-devel MariaDB-server MariaDB-shared
+```
 * Start on boot
 ```bash
 chkconfig mysql on
