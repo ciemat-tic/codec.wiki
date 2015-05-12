@@ -301,6 +301,14 @@ They are on sepparate pages
 - [Slurm-testing](Slurm-testing)
 - [Slurm-troubleshooting](Slurm-troubleshooting)
 
+#####Configure the ssh
+To avoid the security question about connecting to a new remote machine, edit the /etc/ssh/ssh_config file and add:
+
+```bash
+#vi /etc/ssh/ssh_config
+Host 192.168.1.*
+        StrictHostKeyChecking no 
+```
 
 ####Slurm - installation on a single machine
 
