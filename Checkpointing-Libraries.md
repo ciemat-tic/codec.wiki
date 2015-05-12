@@ -5,6 +5,10 @@ this is the one being used right now.
 Easy to install, direct integration with slurm
 
 ```
+
+#required lib
+yum install kernel-devel
+
 #download last version
 wget https://upc-bugs.lbl.gov/blcr-dist/blcr-0.8.6_b2-1.src.rpm
 #unpack
