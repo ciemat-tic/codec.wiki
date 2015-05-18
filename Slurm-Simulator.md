@@ -1,0 +1,109 @@
+### Download the project with Git 
+First of all, clone the project with <b>git</b> y get the correct branch
+```
+# git clone https://github.com/SchedMD/slurm.git
+# git checkout simulator
+# git branch
+  master
+* simulator
+```
+### Required Software:
+Required libraries
+```
+yum install gcc wget perl
+yum install openssl-libs openssl-devel
+yum install epel-release
+```
+Required Software:
+- [Munge](Munge) for user identification 
+- MariaDB. According to https://mariadb.com/blog/installing-mariadb-10-centos-7-rhel-7
+Once you have the repository:
+```
+ # sudo yum install MariaDB-server MariaDB-common MariaDB-devel MariaDB-server MariaDB-shared
+```
+Configuration:
+```bash
+chkconfig mysql on
+mysql
+#Grant access to user slurm (or whoever executes slurmdbd)
+create user 'slurm'@'localhost' identified by 'ihatelsf';
+grant all privileges on *.* to 'slurm'@'localhost' with grant opt;
+exit
+```
+Restart the Database:
+```
+/etc/init.d/mysql restart
+```
+### Create the users
+```
+#Create slurm user
+useradd -p slurm  -u 500 -m slurm
+
+#aditional user, required for some tests
+useradd -p testuser  -u 502 -m testuser
+```
+
+####Network
+Network configuration:
+* we want that the machine obtains its name via DNS. To do so, 
+* remove any /etc/hostname
+* remove name (if any) from /etc/sysconfig/network
+* add the following /etc/hosts. The idea is that to obtain its name, the machine first look at the previous file (that don't provide any information) and then employ its /etc/hosts to determine its own name based on its IP. 
+```bash
+127.0.0.1   localhost.localdomain
+::1         localhost localhost.localdomain
+
+192.168.122.2 slurm-master
+192.168.122.11 slurm-master
+
+192.168.122.121 slurm-compute1
+192.168.122.122 slurm-compute2
+192.168.122.123 slurm-compute3
+192.168.122.124 slurm-compute4
+192.168.122.125 slurm-compute5
+192.168.122.126 slurm-compute6
+192.168.122.127 slurm-compute7
+192.168.122.128 slurm-compute8
+192.168.122.129 slurm-compute9
+```
+### Install the simulator
+```
+# cd /root/slurm
+# ./configure --enable-simulator --prefix=/home/SLURM_SIM
+# make -j install
+# cd contribs/simulator
+# make -j install
+```
+As oneadmin:
+Create a subdirectory "tmp" for logs, which can be used by both the Slurm daemons and the simulator.
+```
+su - oneadmin
+mkdir /home/SLURM_SIM/tmp
+```
+### Build config files
+Create the directory etc in /home/SLURM_SIM.
+Upload the files (check first slurm.conf and slurmdbd.conf) to /home/SLURM_SIM/etc:
+- slurm.conf  
+- slurmdbd.conf  
+- users.sim
+
+### Start the service:
+Start the slurmdbd program, which creates your database. This command line will start the daemon in the foreground and send output to your terminal.As oneadmin again
+```
+   /home/SLURM_SIM/sbin/slurmdbd -Dvv
+```
+### Populate the database
+(As root) Upload the file mysql_perfdevel_slurm and copy it:
+```
+mysql slurm_acct_db < mysql_perfdevel_slurm
+/home/SLURM_SIM/bin/sacctmgr show qos
+/home/SLURM_SIM/bin/sacctmgr show qos
+/home/slurmSim/bin/sacctmgr show assoc
+/home/SLURM_SIM/bin/sacctmgr show assoc
+```
+## Start the services:
+```
+   /home/SLURM_SIM/sbin/slurmctld -Dcv
+   /home/SLURM_SIM/sbin/slurmd -Dcv
+   /home/SLURM_SIM/bin/sinfo
+```
