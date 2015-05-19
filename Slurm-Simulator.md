@@ -109,3 +109,23 @@ Start the **slurmdbd** program, which creates your database. This command line w
   $ /home/SLURM_SIM/sbin/slurmd -Dcv
   $ /home/SLURM_SIM/bin/sinfo
 ```
+### TODO
+
+Stop the slurmctld and slurmd processes.
+
+Start the daemons under the simulator:
+   cd SIM_DIR/sbin
+   ./exec_sim.pl SIM_DIR 100
+
+   This scripts calls the sim_mgr program, which starts slurmctld and slurmd.
+   After 10 seconds or so, run:
+   ps axl | grep slurm
+
+   If you do not see sim_mgr, slurmctld and slurmd programs there's a problem.
+   Check exec_sim.log, sim_mgr.log, slurmcltd.log and slurmd_sim.log files in
+   SIM_DIR/tmp.
+
+   If the simulator runs file, see a log of completed jobs in the file
+   SIM_DIR/tmp/job_comp.log
+
+   Use the program SIMDIR/sbin/list_trace to get a list of launched jobs.
