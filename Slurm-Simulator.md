@@ -10,9 +10,9 @@ First of all, clone the project with <b>git</b> and get the correct branch
 ### Required Software:
 Required libraries
 ```
-yum install gcc wget perl
-yum install openssl-libs openssl-devel
-yum install epel-release
+# yum install gcc wget perl
+# yum install openssl-libs openssl-devel
+# yum install epel-release
 ```
 Required Software:
 - [Munge](Munge) for user identification 
