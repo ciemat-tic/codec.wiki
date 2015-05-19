@@ -124,23 +124,27 @@ As slurm user, start the **slurmdbd** program, which creates your database. This
   $ /home/SLURM_SIM/sbin/slurmd -Dcv
   $ /home/SLURM_SIM/bin/sinfo
 ```
-### TODO
+## Use the simulator
 
-Stop the slurmctld and slurmd processes.
+Stop the slurmctld and slurmd processes.<br/>
+As root, create the symbolic link:
+```
+# ln -s /usr/lib64/ /lib/x86_64-linux-gnu
+``` 
 
-Start the daemons under the simulator:
-   cd SIM_DIR/sbin
-   ./exec_sim.pl SIM_DIR 100
-
-   This scripts calls the sim_mgr program, which starts slurmctld and slurmd.
-   After 10 seconds or so, run:
-   ps axl | grep slurm
-
-   If you do not see sim_mgr, slurmctld and slurmd programs there's a problem.
-   Check exec_sim.log, sim_mgr.log, slurmcltd.log and slurmd_sim.log files in
-   SIM_DIR/tmp.
-
-   If the simulator runs file, see a log of completed jobs in the file
-   SIM_DIR/tmp/job_comp.log
-
-   Use the program SIMDIR/sbin/list_trace to get a list of launched jobs.
+As slurm, start the daemons under the simulator:
+```
+   $ cd /home/SLURM_SIM/sbin
+   $ ./exec_sim.pl SIM_DIR 100
+```
+This scripts calls the sim_mgr program, which starts slurmctld and slurmd.<br/>
+If you run:
+```
+   ps axl | grep sim_mgr
+```
+You get the something, then it is executing.<br/>
+Check exec_sim.log, sim_mgr.log, slurmcltd.log and slurmd_sim.log files in /home/SLURM_SIM/tmp.
+<br/>
+If the simulator runs file, see a log of completed jobs in the file /home/SLURM_SIM/tmp/exec_sim.log
+<br/>
+Use the program SIMDIR/sbin/list_trace to get a list of launched jobs.
