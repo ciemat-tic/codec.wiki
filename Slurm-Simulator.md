@@ -16,21 +16,22 @@ Required libraries
 # yum install epel-release
 ```
 Required Software:
-- [Munge](Munge) for user identification 
-- MariaDB. According to https://mariadb.com/blog/installing-mariadb-10-centos-7-rhel-7 <br/>
+- [Munge](Munge) for user identification (everything but copying the key to every computing element) 
+- MariaDB. Install the last repository throught https://downloads.mariadb.org/mariadb/repositories <br/>
 Once you have the repository:
 ```
  # sudo yum install MariaDB-server MariaDB-common MariaDB-devel MariaDB-server MariaDB-shared
 ```
 Configuration:
 ```
+# service mysql start
 # chkconfig mysql on
 # mysql
 ```
 Grant access to user slurm (or whoever executes slurmdbd):
 ```
 > create user 'slurm'@'localhost' identified by 'ihatelsf';
-> grant all privileges on *.* to 'slurm'@'localhost' with grant opt;
+> grant all privileges on *.* to 'slurm'@'localhost';
 > exit
 ```
 Restart the Database:
@@ -77,22 +78,25 @@ Network configuration:
 # cd contribs/simulator
 # make -j install
 ```
-As oneadmin:
 Create a subdirectory "tmp" for logs, which can be used by both the Slurm daemons and the simulator.
 ```
-$ su - oneadmin
-$ mkdir /home/SLURM_SIM/tmp
+# mkdir /home/SLURM_SIM/tmp
+# chown slurm:slurm /home/SLURM_SIM/tmp -R
 ```
 ### Build config files
 Create the directory etc in /home/SLURM_SIM.
+```
+# mkdir /home/SLURM_SIM/etc
+```
 Upload the files (check first slurm.conf and slurmdbd.conf) to /home/SLURM_SIM/etc. The files are in https://github.com/ciemat-tic/codec/tree/master/software/slurm-simulator 
 - slurm.conf  
 - slurmdbd.conf  
 - users.sim
 
 ### Start the service:
-Start the **slurmdbd** program, which creates your database. This command line will start the daemon in the foreground and send output to your terminal.As slurm again
+As slurm user, start the **slurmdbd** program, which creates your database. This command line will start the daemon in the foreground and send output to your terminal.As slurm again
 ```
+ # su - slurm
  $ /home/SLURM_SIM/sbin/slurmdbd -Dvv
 ```
 ### Populate the database
