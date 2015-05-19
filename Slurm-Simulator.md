@@ -84,7 +84,7 @@ $ mkdir /home/SLURM_SIM/tmp
 ```
 ### Build config files
 Create the directory etc in /home/SLURM_SIM.
-Upload the files (check first slurm.conf and slurmdbd.conf) to /home/SLURM_SIM/etc:
+Upload the files (check first slurm.conf and slurmdbd.conf) to /home/SLURM_SIM/etc. The files are in https://github.com/ciemat-tic/codec/tree/master/software/slurm-simulator 
 - slurm.conf  
 - slurmdbd.conf  
 - users.sim
@@ -95,7 +95,7 @@ Start the **slurmdbd** program, which creates your database. This command line w
  $ /home/SLURM_SIM/sbin/slurmdbd -Dvv
 ```
 ### Populate the database
-(As root) Upload the file mysql_perfdevel_slurm and copy it:
+(As root) Upload the file mysql_perfdevel_slurm (you can get it from https://github.com/ciemat-tic/codec/tree/master/software/slurm-simulator) and copy it:
 ```
 # mysql slurm_acct_db < mysql_perfdevel_slurm
 # /home/SLURM_SIM/bin/sacctmgr show qos
