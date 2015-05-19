@@ -2,6 +2,7 @@
 First of all, clone the project with <b>git</b> and get the correct branch
 ```
 # git clone https://github.com/SchedMD/slurm.git
+# cd slurm
 # git checkout simulator
 # git branch
   master
