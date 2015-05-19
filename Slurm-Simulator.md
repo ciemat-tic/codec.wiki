@@ -1,5 +1,9 @@
 ### Download the project with Git 
-First of all, clone the project with <b>git</b> and get the correct branch
+First of all, update yum:
+```
+# yum update
+```
+Then, clone the project with <b>git</b> and get the correct branch
 ```
 # git clone https://github.com/SchedMD/slurm.git
 # cd slurm
@@ -20,7 +24,7 @@ Required Software:
 - MariaDB. Install the last repository throught https://downloads.mariadb.org/mariadb/repositories <br/>
 Once you have the repository:
 ```
- # sudo yum install MariaDB-server MariaDB-common MariaDB-devel MariaDB-server MariaDB-shared
+ # sudo yum install MariaDB-server MariaDB-common MariaDB-devel MariaDB-shared
 ```
 Configuration:
 ```
@@ -53,22 +57,27 @@ Network configuration:
 * remove any /etc/hostname
 * remove name (if any) from /etc/sysconfig/network
 * add the following /etc/hosts. The idea is that to obtain its name, the machine first look at the previous file (that don't provide any information) and then employ its /etc/hosts to determine its own name based on its IP. 
+**Important!!** The IP of slurm-master must be your IP
 ```bash
 127.0.0.1   localhost.localdomain
 ::1         localhost localhost.localdomain
 
-192.168.122.2 slurm-master
-192.168.122.11 slurm-master
+192.168.1.10 slurm-master #your IP
 
-192.168.122.121 slurm-compute1
-192.168.122.122 slurm-compute2
-192.168.122.123 slurm-compute3
-192.168.122.124 slurm-compute4
-192.168.122.125 slurm-compute5
-192.168.122.126 slurm-compute6
-192.168.122.127 slurm-compute7
-192.168.122.128 slurm-compute8
-192.168.122.129 slurm-compute9
+192.168.1.12 slurm-compute1
+192.168.1.13 slurm-compute2
+192.168.1.14 slurm-compute3
+192.168.1.15 slurm-compute4
+192.168.1.16 slurm-compute5
+192.168.1.17 slurm-compute6
+192.168.1.18 slurm-compute7
+192.168.1.19 slurm-compute8
+192.168.1.20 slurm-compute
+
+```
+Reboot the system:
+```
+# reboot
 ```
 ### Install the simulator
 ```
@@ -100,16 +109,17 @@ As slurm user, start the **slurmdbd** program, which creates your database. This
  $ /home/SLURM_SIM/sbin/slurmdbd -Dvv
 ```
 ### Populate the database
-(As root) Upload the file mysql_perfdevel_slurm (you can get it from https://github.com/ciemat-tic/codec/tree/master/software/slurm-simulator) and copy it:
+(As root) In a new shell: Download the file mysql_perfdevel_slurm (you can get it from https://github.com/ciemat-tic/codec/tree/master/software/slurm-simulator) and copy it:
 ```
+# wget https://raw.githubusercontent.com/ciemat-tic/codec/master/software/slurm-simulator/mysql_perfdevel_slurm
 # mysql slurm_acct_db < mysql_perfdevel_slurm
 # /home/SLURM_SIM/bin/sacctmgr show qos
 # /home/SLURM_SIM/bin/sacctmgr show qos
-# /home/slurmSim/bin/sacctmgr show assoc
 # /home/SLURM_SIM/bin/sacctmgr show assoc
 ```
-## Start the services as **slurm**:
+## Start the services as **slurm** (every service in a different shell):
 ```
+  # su - slurm
   $ /home/SLURM_SIM/sbin/slurmctld -Dcv
   $ /home/SLURM_SIM/sbin/slurmd -Dcv
   $ /home/SLURM_SIM/bin/sinfo
