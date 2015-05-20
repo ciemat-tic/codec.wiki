@@ -75,7 +75,6 @@ Network configuration:
 ::1         localhost localhost.localdomain
 
 192.168.122.2 slurm-master
-192.168.122.11 slurm-master
 
 192.168.122.121 slurm-compute1
 192.168.122.122 slurm-compute2
