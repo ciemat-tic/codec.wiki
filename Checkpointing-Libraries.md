@@ -190,8 +190,22 @@ cd plugin/batch-queue
 make
 ```
 
-- test local execution with remote plugin (--rm mpirun flag)
- dmtcp_launch --rm mpirun ./checkpoint_tester 10 20
+- Adapt the slurm submission script, located in plugin/batch-queue/job_examples/slurm_launch.job, to your details. It  must again be placed on your home directory
+
+- execute it
+```
+sbatch myscript
+```
+
+-  (there is probably a better way to do this). Take a look at slurm output dir, and get the remote hostname and port. Then, 
+
+```
+dmtcp_command c --host slurm-compute2 --port 58552  #checkpoint
+dmtcp_command k --host slurm-compute2 --port 58552 #kill 
+```
+
+- restart with plugin/batch-queue/job_examples/slurm_launch.job, that must again be placed on your home directory
+
 
 
 
