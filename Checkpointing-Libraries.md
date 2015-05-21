@@ -204,9 +204,18 @@ dmtcp_command c --host slurm-compute2 --port 58552  #checkpoint
 dmtcp_command k --host slurm-compute2 --port 58552 #kill 
 ```
 
-- restart with plugin/batch-queue/job_examples/slurm_launch.job, that must again be placed on your home directory
+- restart with plugin/batch-queue/job_examples/slurm_rstr.job, that must again be placed on your home directory
 
 
+######Parallel app, remote machine
 
+This is juts as the previous one, and surprisingly works! Just sumbit the script with 
+```
+sbatch -N numJobs myScript
+```
 
+and restore with 
+```
+sbatch -N numJobs slurm_rstr.job
+```
 
