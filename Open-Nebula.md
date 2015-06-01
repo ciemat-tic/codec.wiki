@@ -156,7 +156,7 @@ iptables -t mangle -F
 iptables -t nat -A POSTROUTING -o eno1 -j MASQUERADE
 iptables -A FORWARD -i br0 -j ACCEPT
 ```
-To can tell the system to execute these commands on startup (they are not persistent):
+To can tell the system to execute these commands on startup (they are not persistent):<br/>
 Make rc.local executable
 ```
 # chmod +x /etc/rc.d/rc.local
