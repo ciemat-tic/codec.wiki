@@ -156,7 +156,22 @@ iptables -t mangle -F
 iptables -t nat -A POSTROUTING -o eno1 -j MASQUERADE
 iptables -A FORWARD -i br0 -j ACCEPT
 ```
-
+To can tell the system to execute these commands on startup (they are not persistent):
+Make rc.local executable
+```
+# chmod +x /etc/rc.d/rc.local
+``` 
+And write in it the commands:
+```
+# vi /etc/rc.d/rc.local
+```
+```
+iptables -F
+iptables -t nat -F
+iptables -t mangle -F
+iptables -t nat -A POSTROUTING -o eno1 -j MASQUERADE
+iptables -A FORWARD -i br0 -j ACCEPT
+```
 Enable IP forwarding. this commands come from this guide. http://www.ducea.com/2006/08/01/how-to-enable-ip-forwarding-in-linux/
 ```
  #enable it on the fly
