@@ -132,10 +132,11 @@ As root, create the symbolic link:
 # ln -s /usr/lib64/ /lib/x86_64-linux-gnu
 ``` 
 
-As slurm, start the daemons under the simulator:
+As **slurm**, start the daemons under the simulator:
 ```
+   # su - slurm
    $ cd /home/SLURM_SIM/sbin
-   $ ./exec_sim.pl SIM_DIR 100
+   $ ./exec_sim.pl /home/SLURM_SIM/ 100
 ```
 This scripts calls the sim_mgr program, which starts slurmctld and slurmd.<br/>
 If you run:
@@ -143,8 +144,8 @@ If you run:
    ps axl | grep sim_mgr
 ```
 You get the something, then it is executing.<br/>
-Check exec_sim.log, sim_mgr.log, slurmcltd.log and slurmd_sim.log files in /home/SLURM_SIM/tmp.
+Check exec_sim.log, sim_mgr.log, slurmctld.log files in /home/SLURM_SIM/tmp.
 <br/>
-If the simulator runs file, see a log of completed jobs in the file /home/SLURM_SIM/tmp/exec_sim.log
+If the simulator runs fine, see a log of completed jobs in the file /home/SLURM_SIM/tmp/exec_sim.log
 <br/>
-Use the program SIMDIR/sbin/list_trace to get a list of launched jobs.
+Use the program /home/SLURM_SIM/sbin/list_trace to get a list of launched jobs.
