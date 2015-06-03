@@ -152,6 +152,7 @@ If the simulator runs fine, see a log of completed jobs in the file /home/SLURM_
 Use the program /home/SLURM_SIM/sbin/list_trace to get a list of launched jobs. If it doesn't work, you need to download **test.trace** from https://github.com/ciemat-tic/codec/blob/master/software/slurm-simulator/test.trace and copy it in /home/SLURM_SIM/sbin
 ```
 $ cd /home/SLURM_SIM/sbin
-$ wget https://github.com/ciemat-tic/codec/blob/master/software/slurm-simulator/test.trace
+$ wget https://github.com/ciemat-tic/codec/blob/master/software/slurm-simulator/test.trace?raw=true
+$ mv test.trace?raw=true test.trace
 $ ./list_trace
 ```
