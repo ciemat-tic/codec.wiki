@@ -18,3 +18,27 @@ sudo apt-get install samba samba-client smbclient
 ```
 
 although I suspect most of them are useless
+
+
+
+#Make a Spanish Mac keyboard work in Linux
+
+The problem is that two keys are changed.
+
+In CentOS 7 it is solved by modifying
+
+```
+#/usr/share/X11/xkb/symbols/es
+xkb_symbols "basic" {
+(....)
+
+#comment this line (original one) 
+//    key <TLDE>        { [ masculine, ordfeminine,    backslash,   backslash ] };
+
+#and add these two (replace functionality of previous one, and modify default behaviour of another
+    key <LSGT>  { [ masculine, ordfeminine,    backslash,   backslash ] }; //esta es la de arriba a la izda, debe ir abajo izda
+    key <TLDE> {[       less, greater, guillemotleft, guillemotright    ]};
+
+```
+
+
