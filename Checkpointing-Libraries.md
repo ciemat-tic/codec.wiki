@@ -38,7 +38,7 @@ make install
 And then execute applications with "dmtcp_launch **--rm** my_application"
 
 
-Testsuite:
+Testsuite: NOTE: it does not workin in my computer right now :(
 ```
 cd test
 autotest.py
