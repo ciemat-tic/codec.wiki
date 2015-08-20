@@ -345,3 +345,19 @@ MPI_Finalize(237).....:
 MPID_Finalize(131)....: 
 MPIDI_PG_Finalize(106): PMI_Finalize failed, error -1
 ```
+#Pending tests & TODO lists
+
+- migrate tasks with DMTCP? Checkpoint & allocate in a different node
+    - serial
+    - MPI
+
+- Save restart script in a different location?
+    - save in a different place
+    - save in the same, then move & rename
+
+- Centralized coordinator VS. Distributed one. 
+    - distributed coordinators: 
+        - communication? 
+    - centralized: 
+        - scalability?
+        - how to checkpoint one code or another?
