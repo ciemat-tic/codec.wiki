@@ -40,6 +40,11 @@ int main (argc, argv)
 
 
 ```
+Compiled with
+```
+mpicc helloWorldMPI.c -o helloWorldMPI
+```
+
 
 ```
 #more counter.c 
@@ -78,7 +83,6 @@ int main (argc, argv)
 #Tests
 
 ##Srun Serial files
-
 
 ### No checkpoint
 
@@ -182,3 +186,162 @@ sh ./dmtcp_restart_script.sh
 Files, error, output:
 
 None
+
+
+
+##Srun MPI files
+
+### No checkpoint
+
+Command
+```
+srun -N 2 ./helloWorldMPI
+```
+
+Output text
+```
+Process 0 of 2 is on slurm-compute3
+Hello world from process 0 of 2
+this is iteration 0 on process 0 of host slurm-compute3
+Process 1 of 2 is on slurm-compute4
+Hello world from process 1 of 2
+this is iteration 0 on process 1 of host slurm-compute4
+this is iteration 1 on process 0 of host slurm-compute3
+(...)
+this is iteration 9 on process 0 of host slurm-compute3
+this is iteration 9 on process 1 of host slurm-compute4
+Goodbye world from process 0 of 2
+Goodbye world from process 1 of 2
+```
+
+Output files:
+
+None
+
+Errors:
+
+none
+
+
+### With checkpoint
+
+#### Single coordinator at slurm-master
+
+####Execute 
+
+Command
+```
+#run
+ srun -N 2 dmtcp_launch -h slurm-master -p 7779   --ckptdir /home/slurm/slurmFiles  /home/slurm/helloWorldMPI
+```
+
+
+
+####Checkpoint & Kill
+
+Command
+```
+#checkpoint, option 1
+press "c" at the coordinator
+
+#checkpoint, option 2
+dmtcp_command c  #Checkpoint all nodes
+
+#kill, option 1
+press "k" at the coordinator
+
+#kill, option 2
+dmtcp_command k  #kill all nodes
+
+#kill, option 3
+Just cancel job
+```
+
+Output text:
+
+Nothing
+
+Output files:
+
+```
+#where dmtcp_lauch was executed
+dmtcp_restart_script_5e6cf1fdf038fb26-43000-55d5e547.sh # or similar, ID changes
+dmtcp_restart_script.sh
+
+#in the specified path
+slurmFiles/ (2 files, as there were 2 tasks)
+
+```
+
+Errors:
+
+none
+#### Restart
+
+#####Option 1: with slurm
+
+Command:
+```
+#Option 1
+srun -N 2 sh ./dmtcp_restart_script.sh 
+
+#option 2:
+ srun  sh ./dmtcp_restart_script.sh 
+
+```
+
+Files, error, output:
+
+Option 1: nothing happens, finishes fast. It looks like nothing is being executed. 
+
+Option 2:
+```
+Restart error: Cannot map initial resources into the restart allocation
+Allocated resources: *slurm-compute3:1 
+
+```
+
+
+#####Option 2: without slurm
+Just execute the script. it DOES NOT appear on Slurm. REMOTE EXECUTION
+
+- It doesn't care about Slurm. Does not check that the node is empty. Does not reallocale in different nodes. 
+
+Command:
+```
+ sh dmtcp_restart_script.sh
+```
+
+error, output:
+
+```
+dmtcp_restart_script.sh: line 30: nslookup: command not found
+which: no ifconfig in (/home/mpich3/bin:/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/slurm/.local/bin:/home/slurm/bin)
+dmtcp_restart_script.sh: line 43: /sbin/ifconfig: No such file or directory
+dmtcp_restart_script.sh: line 30: nslookup: command not found
+which: no ifconfig in (/home/mpich3/bin:/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/slurm/.local/bin:/home/slurm/bin)
+dmtcp_restart_script.sh: line 43: /sbin/ifconfig: No such file or directory
+this is iteration 3 on process 0 of host slurm-compute3
+this is iteration 3 on process 1 of host slurm-compute4
+(...)
+this is iteration 9 on process 1 of host slurm-compute4
+this is iteration 9 on process 0 of host slurm-compute3
+Goodbye world from process 0 of 2
+[cli_0]: write_line error; fd=10 buf=:cmd=finalize
+:
+system msg for write_line failure : Bad file descriptor
+Fatal error in MPI_Finalize: Other MPI error, error stack:
+MPI_Finalize(313).....: MPI_Finalize failed
+MPI_Finalize(237).....: 
+MPID_Finalize(131)....: 
+MPIDI_PG_Finalize(106): PMI_Finalize failed, error -1
+Goodbye world from process 1 of 2
+[cli_1]: write_line error; fd=10 buf=:cmd=finalize
+:
+system msg for write_line failure : Bad file descriptor
+Fatal error in MPI_Finalize: Other MPI error, error stack:
+MPI_Finalize(313).....: MPI_Finalize failed
+MPI_Finalize(237).....: 
+MPID_Finalize(131)....: 
+MPIDI_PG_Finalize(106): PMI_Finalize failed, error -1
+```
