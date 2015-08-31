@@ -376,15 +376,7 @@ Slurm + DMTCP execution. Just one node.
 
 Srun + DMTCP + MPICH. 
 ```
-#Con este se ejecuta solo en un nodo, 2 threads por nodo
-srun  sh   slurm_launch_parallel_srun.job -N 2 ./helloWorldMPI
-
-#Con este se ejecuta en dos nodos, 2 threads por nodo
-srun  -N 2  sh   slurm_launch_parallel_srun.job -N 2 ./helloWorldMPI
-
-#Con este lo mismo
-srun  -N 2  sh   slurm_launch_parallel_srun.job -N 2 ./helloWorldMPI
-
+srun -n 2 sh slurm_launch_parallel_srun.job ./helloWorldMPI
 
 ```
 
