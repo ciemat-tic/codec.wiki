@@ -345,6 +345,46 @@ MPI_Finalize(237).....:
 MPID_Finalize(131)....: 
 MPIDI_PG_Finalize(106): PMI_Finalize failed, error -1
 ```
+
+
+
+#Parallel executions with DMTCP.
+
+MPICH execution. No slurm. No checkpoint
+```
+mpiexec -n 2 -f machinefile ./helloWorldMPI
+```
+
+Srun execution. no checkpoint.
+```
+srun -n 2 helloWorldMPI
+```
+
+DMTCP execution. No Slurm.
+
+```
+dmtcp_launch  mpiexec -n 2 -f machinefile ./helloWorldMPI
+```
+
+Slurm + DMTCP execution. Just one node. 
+
+```
+ srun_dmtcp mpiexec -n 1 -f machinefile ./helloWorldMPI
+
+```
+
+
+Srun + DMTCP + MPICH. PROBLEM: IT CREATES 2 COORDINATORS, ONE ON EACH HOST
+```
+ srun -n 2 dmtcp_launch ./helloWorldMPI
+
+```
+
+
+
+
+
+
 #Pending tests & TODO lists
 
 - migrate tasks with DMTCP? Checkpoint & allocate in a different node
