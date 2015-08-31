@@ -374,11 +374,26 @@ Slurm + DMTCP execution. Just one node.
 ```
 
 
-Srun + DMTCP + MPICH. PROBLEM: IT CREATES 2 COORDINATORS, ONE ON EACH HOST
+Srun + DMTCP + MPICH. 
 ```
- srun -n 2 dmtcp_launch ./helloWorldMPI
+#Con este se ejecuta solo en un nodo, 2 threads por nodo
+srun  sh   slurm_launch_parallel_srun.job -N 2 ./helloWorldMPI
+
+#Con este se ejecuta en dos nodos, 2 threads por nodo
+srun  -N 2  sh   slurm_launch_parallel_srun.job -N 2 ./helloWorldMPI
+
+#Con este lo mismo
+srun  -N 2  sh   slurm_launch_parallel_srun.job -N 2 ./helloWorldMPI
+
 
 ```
+
+Sbatch + DMTCP + MPICH. OK
+
+```
+sbatch -N 2 slurm_launch_parallel.job
+```
+
 
 
 
@@ -394,10 +409,3 @@ Srun + DMTCP + MPICH. PROBLEM: IT CREATES 2 COORDINATORS, ONE ON EACH HOST
 - Save restart script in a different location?
     - save in a different place
     - save in the same, then move & rename
-
-- Centralized coordinator VS. Distributed one. 
-    - distributed coordinators: 
-        - communication? 
-    - centralized: 
-        - scalability?
-        - how to checkpoint one code or another?
