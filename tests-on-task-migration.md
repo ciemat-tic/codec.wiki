@@ -390,6 +390,40 @@ sbatch -N 2 slurm_launch_parallel.job
 
 
 
+## CHECKPOINT/RESTORE MPI TASKS
+
+###Execution 1
+
+Command
+```
+ srun -n 2 sh /home/slurm/semaphore.sh /home/slurm/helloWorldMPI
+```
+
+Executes coordinator in a host. All tasks connect there.
+
+Result:
+
+Folder with 2 .dmtcp files, coordinator file, dmtcp_restart_script_whatever.sh
+
+
+Restart:
+```
+srun -n 2   dmtcp_restart_script.sh 
+```
+
+Result:
+
+- It is neccesary to modify the script and add "source coordinator_file". If not, nothing happens
+
+-If coordinator IS running on the expected node:
+    - connect to coordinator
+    - start 2 tasks per node. 
+    - MPI crashes at the end of execution
+
+-If coordinator IS NOT running
+    - It does not start, connect or anything, just crashes with no error
+
+
 
 
 #Pending tests & TODO lists
