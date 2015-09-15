@@ -94,15 +94,61 @@ mpirun ./helloWorldMPI
 ```
 
 
+#Preliminary tests
+
+##MPICH 
+
+```
+mpiexec -n 2 -f machinefile ./helloWorldMPI
+```
+
+##DMTCP in local machine
+
+###Serial app
+- start coordinator as user slurm with 
+```
+dmtcp_coordinator
+```
+
+- execute serial application with
+```
+dmtcp_launch /home/slurm/checkpoint_tester 10 20
+```
+
+- checkpoint pressing "c" in coordinator
+
+- kill it
+
+- restore executing 
+```
+sh dmtcp_restart_script.sh #find this file, it is created in the same folder where dmtcp_coordinator was executed. 
+```
+
+###Parallel app
+- start coordinator as user slurm with 
+```
+dmtcp_coordinator
+```
+
+- execute parallel application with
+```
+dmtcp_launch mpirun -n 3 /home/slurm/helloWorldMPI
+```
+
+- checkpoint pressing "c" in coordinator
+
+- kill it. You can kill it with CTRL+C or pressing "k" in coordinator. 
+
+- you can check that it has been killed pressing "l" in coordinator, and seing whether there is any connected thread. 
+
+- restore executing 
+```
+sh dmtcp_restart_script.sh 
+```
 
 
-
-#Tests
-
-##Srun Serial files
-
-### No checkpoint
-
+##SRUN 
+##Serial APP 
 Command
 ```
 srun ./counter
@@ -126,37 +172,29 @@ Errors:
 none
 
 
-### With checkpoint
+#Srun + Checkpoint for serial APPs
 
-#### Single coordinator at slurm-master
 
-####Execute 
+##Execute 
 
+###Local coordinator at Slurm Master
 Command
 ```
 #run
 srun dmtcp_launch -h slurm-master -p 7779  --ckptdir /home/slurm/slurmFiles  /home/slurm/counter
 ```
 
-####Checkpoint & Kill
+###Coordinator on remote host
+Command: same, but no "-h slurm-master" flag
 
-Command
 ```
-#checkpoint, option 1
-press "c" at the coordinator
-
-#checkpoint, option 2
-dmtcp_command c  #Checkpoint all nodes
-
-#kill, option 1
-press "k" at the coordinator
-
-#kill, option 2
-dmtcp_command k  #kill all nodes
-
-#kill, option 3
-Just cancel job
+#run
+srun dmtcp_launch -p 7779  --ckptdir /home/slurm/slurmFiles  /home/slurm/counter
 ```
+
+##Checkpoint & Kill
+Note that this has to be made on the host where the coordinator is running 
+
 
 Output text:
 
@@ -178,9 +216,43 @@ Errors:
 
 none
 
-#### Restart
 
-#####Option 1: with slurm
+###Local coordinator at Slurm Master
+Command
+```
+#checkpoint
+press "c" at the coordinator
+
+#kill
+press "k" at the coordinator
+
+```
+###Coordinator on remote host
+Command
+```
+#checkpoint
+dmtcp_command c  #Checkpoint all nodes
+
+#kill
+dmtcp_command k  #kill all nodes
+
+```
+
+## Restart
+
+### Without slurm
+Just execute the script. it DOES NOT appear on Slurm. LOCAL EXECUTION
+
+Command:
+```
+sh ./dmtcp_restart_script.sh
+```
+
+Files, error, output:
+
+None
+
+### With slurm
 Execute with Slurm. Just like any other srun. It DOES appear in squeue commands and so. 
 
 Command:
@@ -192,17 +264,33 @@ Files, error, output:
 
 None
 
-#####Option 2: without slurm
-Just execute the script. it DOES NOT appear on Slurm. LOCAL EXECUTION
 
-Command:
-```
-sh ./dmtcp_restart_script.sh
-```
 
-Files, error, output:
+#SRUN tests for MPI files
 
-None
+
+
+
+
+
+
+
+---
+---
+---
+---
+#Tests
+
+##Srun Serial files
+
+### No checkpoint
+
+
+
+
+### With checkpoint
+
+
 
 
 
@@ -367,11 +455,6 @@ MPIDI_PG_Finalize(106): PMI_Finalize failed, error -1
 
 #Parallel executions with DMTCP.
 
-MPICH execution. No slurm. No checkpoint
-```
-mpiexec -n 2 -f machinefile ./helloWorldMPI
-```
-
 Srun execution. no checkpoint.
 ```
 srun -n 2 helloWorldMPI
@@ -456,50 +539,6 @@ Result:
 #DUMP (sort this)
 
 
-#####DMTCP testing
-
-######Serial app, local machine
-- start coordinator as user slurm with 
-```
-dmtcp_coordinator
-```
-
-- execute serial application with
-```
-dmtcp_launch /home/slurm/checkpoint_tester 10 20
-```
-
-- checkpoint pressing "c" in coordinator
-
-- kill it
-
-- restore executing 
-```
-sh dmtcp_restart_script.sh #find this file, it is created in the same folder where dmtcp_coordinator was executed. 
-```
-
-
-######Parallel app, local machine
-- start coordinator as user slurm with 
-```
-dmtcp_coordinator
-```
-
-- execute parallel application with
-```
-dmtcp_launch mpirun -n 3 /home/slurm/helloWorldMPI
-```
-
-- checkpoint pressing "c" in coordinator
-
-- kill it. You can kill it with CTRL+C or pressing "k" in coordinator. 
-
-- you can check that it has been killed pressing "l" in coordinator, and seing whether there is any connected thread. 
-
-- restore executing 
-```
-sh dmtcp_restart_script.sh 
-```
 
 ######Serial app, remote machine
 
