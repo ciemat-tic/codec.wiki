@@ -11,6 +11,4 @@
 
 ###Random Stuff
 
-[OpenVPN] (OpenVPN) configuration for INFN network
-
-[Random Stuff] (RANDOM-STUFF): Quick notes on different stuff (configuration and so)
+[Random Stuff] (RANDOM-STUFF): Quick notes on different things (configuration and so)
