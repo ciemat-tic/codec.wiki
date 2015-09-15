@@ -435,3 +435,90 @@ Result:
 - Save restart script in a different location?
     - save in a different place
     - save in the same, then move & rename
+
+#DUMP (sort this)
+
+
+#####DMTCP testing
+
+######Serial app, local machine
+- start coordinator as user slurm with 
+```
+dmtcp_coordinator
+```
+
+- execute serial application with
+```
+dmtcp_launch /home/slurm/checkpoint_tester 10 20
+```
+
+- checkpoint pressing "c" in coordinator
+
+- kill it
+
+- restore executing 
+```
+sh dmtcp_restart_script.sh #find this file, it is created in the same folder where dmtcp_coordinator was executed. 
+```
+
+
+######Parallel app, local machine
+- start coordinator as user slurm with 
+```
+dmtcp_coordinator
+```
+
+- execute parallel application with
+```
+dmtcp_launch mpirun -n 3 /home/slurm/helloWorldMPI
+```
+
+- checkpoint pressing "c" in coordinator
+
+- kill it. You can kill it with CTRL+C or pressing "k" in coordinator. 
+
+- you can check that it has been killed pressing "l" in coordinator, and seing whether there is any connected thread. 
+
+- restore executing 
+```
+sh dmtcp_restart_script.sh 
+```
+
+######Serial app, remote machine
+
+This includes connection with slurm.
+
+-Compile 
+```
+cd plugin/batch-queue
+make
+```
+
+- Adapt the slurm submission script, located in plugin/batch-queue/job_examples/slurm_launch.job, to your details. It  must again be placed on your home directory
+
+- execute it
+```
+sbatch myscript
+```
+
+-  (there is probably a better way to do this). Take a look at slurm output dir, and get the remote hostname and port. Then, 
+
+```
+dmtcp_command c --host slurm-compute2 --port 58552  #checkpoint
+dmtcp_command k --host slurm-compute2 --port 58552 #kill 
+```
+
+- restart with plugin/batch-queue/job_examples/slurm_rstr.job, that must again be placed on your home directory
+
+
+######Parallel app, remote machine
+
+This is juts as the previous one, and surprisingly works! Just sumbit the script with 
+```
+sbatch -N numJobs myScript
+```
+
+and restore with 
+```
+sbatch -N numJobs slurm_rstr.job
+```
