@@ -6,7 +6,7 @@ Right now, the recommended tools are
 
 1. [GitHub](https://github.com/ciemat-tic/CODEC) for source repository
 
-2. [Atom.] (https://atom.io/) as text editor & GIT GUI
+2. [Atom] (https://atom.io/) as text editor & GIT GUI
 
 ###GitHub
 
