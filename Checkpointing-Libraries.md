@@ -31,13 +31,6 @@ Test on a single machine.
     - execute this "dmtcp_restart_script.sh" to continue with the execution.
 - Note that the file permissions belong to the user runnning dmtcp_launch . It does not work when executed with root, security issues or something 
 
-It requires to compile batch plugin (to checkpoint Slurm apps) after installation. To do so, 
-```bash
-cd plugin/batch-queue
-make install
-```
-And then execute applications with "dmtcp_launch **--rm** my_application"
-
 
 Testsuite: NOTE: it does not workin in my computer right now :(
 ```
