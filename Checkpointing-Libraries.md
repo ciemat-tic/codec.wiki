@@ -95,25 +95,25 @@ srun_cr sh long_task.sh
 
 - Checkpoint:
 
-    - first test is accessing to the computing element, checkpointing it there knowing its PID.
+- first test is accessing to the computing element, checkpointing it there knowing its PID.
 ```
 ssh computing-element
 cr_checkpoint <PID>
 ```
 
-    - Second test is to checkpoint from Master node (the proper way)
+- Second test is to checkpoint from Master node (the proper way)
 ```
 scontrol checkpoint create <slurm id>
 ```
 
 - Restart:
 
-    - This restarts the process in the computing element.
+- This restarts the process in the computing element.
 ```
 cr_restart <context.id>
 ```
 
-    - this restarts sending to srun. It is a bit weird, should be polished
+- this restarts sending to srun. It is a bit weird, should be polished
 
 ```
  srun --restart-dir=/home/slurm/slurm_jobs/2512.0/ random_command
