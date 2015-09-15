@@ -1,5 +1,6 @@
+There are different checkpoint libraries that can be used. At this moment we are employing DMTCP.
 
-####DMTCP
+#DMTCP
 
 We are using this one now. 
 
@@ -45,12 +46,13 @@ autotest.py
 ```
 
 
-####BLCR - new version
+#BLCR 
 
-this is the one being used right now. 
+IMPORTANT: NOT USED RIGHT NOW. 
 
-Easy to install, direct integration with slurm
+This is easy to use an has directly integration with Slurm, BUT it does not checkpoint parallel apps.
 
+##Installation and configuration
 ```
 
 #required lib
@@ -87,135 +89,41 @@ export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64
 ```
 
 
-#####SLURM integration
-
-######BLCR
+##SLURM integration
 https://computing.llnl.gov/linux/slurm/checkpoint_blcr.html
 
-Execute application:
+###Slurm integration test
 
+- Execute application:
 ```
 #srun_cr <my_app>
 srun_cr sh long_task.sh
 ```
 
-Checkpoint:
+- Checkpoint:
 
--one test is accessing to the computing element, checkpointing it there knowing its PID.
+    - first test is accessing to the computing element, checkpointing it there knowing its PID.
 ```
 ssh computing-element
 cr_checkpoint <PID>
 ```
 
-To checkpoint from Master node (the proper way)
+    - Second test is to checkpoint from Master node (the proper way)
 ```
 scontrol checkpoint create <slurm id>
 ```
 
-Restart:
+- Restart:
 
--This restarts the process in the computing element. 
+    - This restarts the process in the computing element.
 ```
 cr_restart <context.id>
 ```
-- this restarts sending to srun. It is a bit weird, should be polished
+
+    - this restarts sending to srun. It is a bit weird, should be polished
 
 ```
  srun --restart-dir=/home/slurm/slurm_jobs/2512.0/ random_command
 ```
-where "2512.0" is the folde automatically created in the previous step, and "random_command" is anything, as it is not read. 
-
-
-Regard that this looks for context file in a certain location. if not found, the returned error is 
+where "2512.0" is the folde automatically created in the previous step, and "random_command" is anything, as it is not read. If the context file is not found, the returned error is 
 `scontrol_checkpoint error: No such file or directory`
-
-
-
-######DMTCP
-TO DO
-
-
-#####DMTCP testing
-
-######Serial app, local machine
-- start coordinator as user slurm with 
-```
-dmtcp_coordinator
-```
-
-- execute serial application with
-```
-dmtcp_launch /home/slurm/checkpoint_tester 10 20
-```
-
-- checkpoint pressing "c" in coordinator
-
-- kill it
-
-- restore executing 
-```
-sh dmtcp_restart_script.sh #find this file, it is created in the same folder where dmtcp_coordinator was executed. 
-```
-
-
-######Parallel app, local machine
-- start coordinator as user slurm with 
-```
-dmtcp_coordinator
-```
-
-- execute parallel application with
-```
-dmtcp_launch mpirun -n 3 /home/slurm/helloWorldMPI
-```
-
-- checkpoint pressing "c" in coordinator
-
-- kill it. You can kill it with CTRL+C or pressing "k" in coordinator. 
-
-- you can check that it has been killed pressing "l" in coordinator, and seing whether there is any connected thread. 
-
-- restore executing 
-```
-sh dmtcp_restart_script.sh 
-```
-
-######Serial app, remote machine
-
-This includes connection with slurm.
-
--Compile 
-```
-cd plugin/batch-queue
-make
-```
-
-- Adapt the slurm submission script, located in plugin/batch-queue/job_examples/slurm_launch.job, to your details. It  must again be placed on your home directory
-
-- execute it
-```
-sbatch myscript
-```
-
--  (there is probably a better way to do this). Take a look at slurm output dir, and get the remote hostname and port. Then, 
-
-```
-dmtcp_command c --host slurm-compute2 --port 58552  #checkpoint
-dmtcp_command k --host slurm-compute2 --port 58552 #kill 
-```
-
-- restart with plugin/batch-queue/job_examples/slurm_rstr.job, that must again be placed on your home directory
-
-
-######Parallel app, remote machine
-
-This is juts as the previous one, and surprisingly works! Just sumbit the script with 
-```
-sbatch -N numJobs myScript
-```
-
-and restore with 
-```
-sbatch -N numJobs slurm_rstr.job
-```
-
