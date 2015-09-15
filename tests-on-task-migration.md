@@ -148,7 +148,7 @@ sh dmtcp_restart_script.sh
 
 
 ##SRUN 
-##Serial APP 
+###Serial APP 
 Command
 ```
 srun ./counter
@@ -171,9 +171,15 @@ Errors:
 
 none
 
+###MPI app
+
+Command
+```
+srun -n 2 ./helloWorldMPI
+```
+
 
 #Srun + Checkpoint for serial APPs
-
 
 ##Execute 
 
