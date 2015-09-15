@@ -1,6 +1,6 @@
 This is the page for Slurm testing
 
-###Manual tests
+#Manual tests
 This is not intensive, just some stuff to check configuration
 
 Basic slurm  Functions
@@ -17,7 +17,10 @@ srun <script> #like sbatch but does not send to queue and returns promt. Instead
 ```
 
 
-#####MPI
+##MPI
+###Codes
+
+Code
 ```c
 /* C Example */
 #include <stdio.h>
@@ -65,7 +68,8 @@ slurm-compute3
 ```
 
 
-Tests:
+###Tests
+
 ```
 #compilation
 mpicc helloWorldMPI.c -o helloWorldMPI 
@@ -85,40 +89,9 @@ srun -n 3 helloWorldMPI
 sbatch -N 3 mpi_script.sh 
 ```
 
+#Automatic tests
 
-
-
-#####BLCR test
-
-```bash
-#script
-#!/bin/sh 
-hostname
-sleep (100)
-echo "now exiting"
-
-#first, local tests
-cr_run <scrip> #execute script with checkpoint support
-cr_checkpoint <script_pid> #checkpoints task
-cr_restart context.<pid> #restart execution, where context.<pid> is the name of the context file
-
-#Then, slurm tests for serial tasks
-srun_cr <script> #identical to srun, but allows to stop / checkpoint (like cr_run)
-sbatch <script> this can be used only if checkpointing library has been specified in configuration (I think, not toatlly sure of this)
-scancel <id> #cancel job (so you can test the restart)
-scontrol checkpoint create <id> #creates a checkpoint of task Id of slurm
-scontrol checkpoint restart <id> #restarts a checkpoint of task Id of slurm
-
-#Last, slurm tests for parallel tasks
-sbatch <script> 
-```
-
-###Automatic
-
-
-
-#####SLURM
-There is an automatic regression testing suite. It is located in the downloaded folder with the source code and so, "/testsuite/expect". It must be accessible both from master and computing nodes. 
+Slurm includes an automatic regression testing suite. It is located in the downloaded folder with the source code and so, "/testsuite/expect". It must be accessible both from master and computing nodes. 
 
 Install: it requires a package. 
 ```bash
