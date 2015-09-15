@@ -1,23 +1,16 @@
-###Project planning:
+###Project structure
 
-[Objective 1](Objective-1): Creation of a development infrastructure
+[Tools for developers](Required-Tools-for-CODEC-developers): Introduction to the tools required for this project
 
-[Objective 2](Objective-2): Definition of a library and API for task migration
+[Objective 1](Objective-1): Configuration of the development infrastructure & Required software stack
 
-[Objective 3](Objective-3): Migration of serial tasks
+[Objective 2](Objective-2): New functions for job migration in Slurm API
 
-[Future Objectives](Future-Objectives): Stuff that will be done at some moment in the future. 
-
-
-###Developing CODEC
-
-[Tools for developers](Required-Tools-for-CODEC-developers): Introduction to the tools employed on this project
-
-[GIT tutorial](GIT-Tutorial): A small and rather incomplete introduction to GIT and how to employ it with CODEC. 
-
-[Agile-Scrum](Agile-Scrum): An introduction of this methodology and how it is applied in CODEC.
+[Objective 3](Objective-3): Implementation of these functions
 
 
 ###Random Stuff
 
 [OpenVPN] (OpenVPN) configuration for INFN network
+
+[Random Stuff] (RANDOM-STUFF): Quick notes on different stuff (configuration and so)
