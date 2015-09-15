@@ -41,4 +41,16 @@ xkb_symbols "basic" {
 
 ```
 
+#Google Data
+
+[Google data](http://googleresearch.blogspot.com.es/2011/11/more-google-cluster-data.html)
+* Recently, we released a larger dataset. It covers a longer period of time (29 days) for a larger cell (about 11k machines) and includes significantly more information, including:
+
+* The original resource requests, to permit scheduling experiments
+    * request constraints and machine attriibutes
+    * machine availability and failure events
+    * some of the reasons for task exits
+    * (obfuscated) job and job-submitter names, to help identify repeated or related jobs
+    * more types of usage information
+    * CPI (cycles per instruction) and memory traffic for some of the machines
 
