@@ -21,10 +21,6 @@ Create user slurm, which will manage everything. it is important that it has the
 ```
 #Create slurm user
 useradd -p slurm  -u 500 -m slurm
-
-#aditional user, required for some tests
-useradd -p testuser  -u 502 -m testuser
-
 ```
 
 Create slurm folder, where everything related to slurm (logs, config...) will be stored
