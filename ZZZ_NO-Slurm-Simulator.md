@@ -1,3 +1,6 @@
+IMPORTANT NOTE: This information is extracted from  Slurm documentation but IT DOES NOT WORK.  Left here for future usage
+
+
 ### Download the project with Git 
 First of all, update yum:
 ```
