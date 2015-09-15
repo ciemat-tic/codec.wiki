@@ -266,73 +266,12 @@ None
 
 
 
-#SRUN tests for MPI files
+#Srun + Checkpoint for MPI APPs
 
 
+##Execute 
 
-
-
-
-
-
----
----
----
----
-#Tests
-
-##Srun Serial files
-
-### No checkpoint
-
-
-
-
-### With checkpoint
-
-
-
-
-
-##Srun MPI files
-
-### No checkpoint
-
-Command
-```
-srun -N 2 ./helloWorldMPI
-```
-
-Output text
-```
-Process 0 of 2 is on slurm-compute3
-Hello world from process 0 of 2
-this is iteration 0 on process 0 of host slurm-compute3
-Process 1 of 2 is on slurm-compute4
-Hello world from process 1 of 2
-this is iteration 0 on process 1 of host slurm-compute4
-this is iteration 1 on process 0 of host slurm-compute3
-(...)
-this is iteration 9 on process 0 of host slurm-compute3
-this is iteration 9 on process 1 of host slurm-compute4
-Goodbye world from process 0 of 2
-Goodbye world from process 1 of 2
-```
-
-Output files:
-
-None
-
-Errors:
-
-none
-
-
-### With checkpoint
-
-#### Single coordinator at slurm-master
-
-####Execute 
+###Local coordinator at Slurm Master
 
 Command
 ```
@@ -340,74 +279,24 @@ Command
  srun -N 2 dmtcp_launch -h slurm-master -p 7779   --ckptdir /home/slurm/slurmFiles  /home/slurm/helloWorldMPI
 ```
 
+###Coordinator on remote host
 
-
-####Checkpoint & Kill
+Here we employ a Mutex. The first task starts the coordinator while the rest wait, and then they all join the coordinator. 
 
 Command
 ```
-#checkpoint, option 1
-press "c" at the coordinator
-
-#checkpoint, option 2
-dmtcp_command c  #Checkpoint all nodes
-
-#kill, option 1
-press "k" at the coordinator
-
-#kill, option 2
-dmtcp_command k  #kill all nodes
-
-#kill, option 3
-Just cancel job
-```
-
-Output text:
-
-Nothing
-
-Output files:
-
-```
-#where dmtcp_lauch was executed
-dmtcp_restart_script_5e6cf1fdf038fb26-43000-55d5e547.sh # or similar, ID changes
-dmtcp_restart_script.sh
-
-#in the specified path
-slurmFiles/ (2 files, as there were 2 tasks)
-
-```
-
-Errors:
-
-none
-#### Restart
-
-#####Option 1: with slurm
-
-Command:
-```
-#Option 1
-srun -N 2 sh ./dmtcp_restart_script.sh 
-
-#option 2:
- srun  sh ./dmtcp_restart_script.sh 
-
-```
-
-Files, error, output:
-
-Option 1: nothing happens, finishes fast. It looks like nothing is being executed. 
-
-Option 2:
-```
-Restart error: Cannot map initial resources into the restart allocation
-Allocated resources: *slurm-compute3:1 
-
+ srun -n 2 sh /home/slurm/semaphore.sh /home/slurm/helloWorldMPI
 ```
 
 
-#####Option 2: without slurm
+##Checkpoint & Kill
+
+Identical than Serial files, previous version
+
+##Restart
+THIS IS UNDER DEVELOPMENT
+
+###Without slurm
 Just execute the script. it DOES NOT appear on Slurm. REMOTE EXECUTION
 
 - It doesn't care about Slurm. Does not check that the node is empty. Does not reallocale in different nodes. 
@@ -451,60 +340,19 @@ MPID_Finalize(131)....:
 MPIDI_PG_Finalize(106): PMI_Finalize failed, error -1
 ```
 
+###With Slurm
+
+I don't know :((((
+
+---
+---
+---
+---
+
+#OLD STUfF, MAYBE USEFUL
 
 
-#Parallel executions with DMTCP.
-
-Srun execution. no checkpoint.
-```
-srun -n 2 helloWorldMPI
-```
-
-DMTCP execution. No Slurm.
-
-```
-dmtcp_launch  mpiexec -n 2 -f machinefile ./helloWorldMPI
-```
-
-Slurm + DMTCP execution. Just one node. 
-
-```
- srun_dmtcp mpiexec -n 1 -f machinefile ./helloWorldMPI
-
-```
-
-
-Srun + DMTCP + MPICH. 
-```
-srun -n 2 sh slurm_launch_parallel_srun.job ./helloWorldMPI
-
-```
-
-Sbatch + DMTCP + MPICH. OK
-
-```
-sbatch -N 2 slurm_launch_parallel.job
-```
-
-
-
-
-
-## CHECKPOINT/RESTORE MPI TASKS
-
-###Execution 1
-
-Command
-```
- srun -n 2 sh /home/slurm/semaphore.sh /home/slurm/helloWorldMPI
-```
-
-Executes coordinator in a host. All tasks connect there.
-
-Result:
-
-Folder with 2 .dmtcp files, coordinator file, dmtcp_restart_script_whatever.sh
-
+##Current status on restart parallel threads
 
 Restart:
 ```
@@ -525,22 +373,7 @@ Result:
 
 
 
-
-#Pending tests & TODO lists
-
-- migrate tasks with DMTCP? Checkpoint & allocate in a different node
-    - serial
-    - MPI
-
-- Save restart script in a different location?
-    - save in a different place
-    - save in the same, then move & rename
-
-#DUMP (sort this)
-
-
-
-######Serial app, remote machine
+##Serial app, remote machine. DMTCP scripts
 
 This includes connection with slurm.
 
