@@ -1,53 +1,6 @@
+#Files 
 
-THIS IS A DRAFT 
-
-#Files I'm using:
-
-```
-#more helloWorldMPI.c 
-/* C Example */
-#include <stdio.h>
-#include <mpi.h>
-
-int main (argc, argv)
-     int argc;
-     char *argv[];
-{
-  int rank, size, namelen;
-
-  MPI_Init (&argc, &argv);  /* starts MPI */
-  MPI_Comm_rank (MPI_COMM_WORLD, &rank);    /* get current process id */
-  MPI_Comm_size (MPI_COMM_WORLD, &size);    /* get number of processes */
-
-  char   processor_name[MPI_MAX_PROCESSOR_NAME];
-  MPI_Get_processor_name(processor_name,&namelen);
-
-  fprintf(stdout,"Process %d of %d is on %s\n",
-      rank, size, processor_name);
-
-
-  printf( "Hello world from process %d of %d\n", rank, size );
-
-  int i = 0;
-  for (i = 0; i < 100; i++) {
-	MPI_Get_processor_name(processor_name,&namelen);
-	printf("this is iteration %d on process %d of host %s\n", i, rank, processor_name);
-	sleep(1);
-  }
-
-  printf( "Goodbye world from process %d of %d\n", rank, size );
-
-  MPI_Finalize();
-  return 0;
-}
-
-
-```
-Compiled with
-```
-mpicc helloWorldMPI.c -o helloWorldMPI
-```
-
+##Serial Code
 
 ```
 #more counter.c 
@@ -80,6 +33,67 @@ int main (argc, argv)
 /home/slurm/counter
 
 ```
+
+
+##MPI Code
+
+```
+#more helloWorldMPI.c 
+/* C Example */
+#include <stdio.h>
+#include <mpi.h>
+
+int main (argc, argv)
+     int argc;
+     char *argv[];
+{
+  int rank, size, namelen;
+
+  MPI_Init (&argc, &argv);  /* starts MPI */
+  MPI_Comm_rank (MPI_COMM_WORLD, &rank);    /* get current process id */
+  MPI_Comm_size (MPI_COMM_WORLD, &size);    /* get number of processes */
+
+  char   processor_name[MPI_MAX_PROCESSOR_NAME];
+  MPI_Get_processor_name(processor_name,&namelen);
+
+  fprintf(stdout,"Process %d of %d is on %s\n",
+      rank, size, processor_name);
+
+
+  printf( "Hello world from process %d of %d\n", rank, size );
+
+  int i = 0;
+  for (i = 0; i < 50; i++) {
+	MPI_Get_processor_name(processor_name,&namelen);
+  	MPI_Comm_rank (MPI_COMM_WORLD, &rank);    /* get current process id */
+  	MPI_Comm_size (MPI_COMM_WORLD, &size);    /* get number of processes */
+
+	MPI_Get_processor_name(processor_name,&namelen);
+	printf("this is iteration %d on process %d of host %s\n", i, rank, processor_name);
+	sleep(1);
+  }
+
+  printf( "Goodbye world from process %d of %d\n", rank, size );
+
+  MPI_Finalize();
+  return 0;
+}
+
+
+
+```
+Compiled with
+```
+mpicc helloWorldMPI.c -o helloWorldMPI
+```
+
+```
+# more helloWorldMPI.sh 
+#!/bin/sh
+mpirun ./helloWorldMPI
+```
+
+
 
 
 
