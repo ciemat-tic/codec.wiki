@@ -1,3 +1,8 @@
+IMPORTANT NOTE:
+
+This installation is oriented to install OpenNebula on a local workstation and run the virtual machines on the same one. 
+
+
 ##Installation with CentOS/ KVM
 
 As root:
@@ -37,7 +42,7 @@ mkdir ~/.one
 echo "oneadmin:password" > ~/.one/one_auth
 chmod 600 ~/.one/one_auth
 
-#passwordless ssh (where "localhost" is the host we want to access without being asked for password)
+#passwordless ssh to this same machine. 
  ssh-keygen -t rsa
  ssh root@localhost
  ssh root@localhost mkdir -p .ssh
@@ -45,22 +50,6 @@ chmod 600 ~/.one/one_auth
  ssh root@localhost
 
 ```
-
-Configure frontend for shared storage
-```
-mkdir /auto_nfs
-mkdir /auto_nfs/VMdisks/
-chmod -R /auto_nfs
-
-vi /etc/fstab
-scr4.ciemat.es:/disco_nfs32/VMsOpenNebula01 /auto_nfs/VMdisks	  nfs	  defaults	  0 0
-
-
-cd /var/lib/one/
-rm -r datastores
-ln -s /auto_nfs/VMdisks/ datastores
-```
-
 
 Create a couple of config files
 ```
@@ -79,7 +68,7 @@ vi /etc/one/sunstone-server.conf
 :host: 192.101.161.227 #well, your server's IP
 ```
 
-This may not be neccesary, but it was a problem in my installation
+This should not be neccesary, but it was a problem in my installation. DON'T DO IT, just kept here as reference. 
 ```
 (as oneadmin)
 
@@ -156,12 +145,14 @@ iptables -t mangle -F
 iptables -t nat -A POSTROUTING -o eno1 -j MASQUERADE
 iptables -A FORWARD -i br0 -j ACCEPT
 ```
-To can tell the system to execute these commands on startup (they are not persistent):<br/>
-Make rc.local executable
+To can tell the system to execute these commands on startup (they are not persistent):
+
+- Make rc.local executable
 ```
 # chmod +x /etc/rc.d/rc.local
-``` 
-And write in it the commands:
+```
+ 
+- And write in it the commands:
 ```
 # vi /etc/rc.d/rc.local
 ```
@@ -172,6 +163,7 @@ iptables -t mangle -F
 iptables -t nat -A POSTROUTING -o eno1 -j MASQUERADE
 iptables -A FORWARD -i br0 -j ACCEPT
 ```
+
 Enable IP forwarding. this commands come from this guide. http://www.ducea.com/2006/08/01/how-to-enable-ip-forwarding-in-linux/
 ```
  #enable it on the fly
@@ -195,7 +187,17 @@ OpenNebula virtual network
 - NETWORK_MASK="255.255.255.0"
 - DNS: 8.8.8.8
 
-Resulting network looks like
+
+Start OpenNebula and the Sunstone graphical interface
+```
+#as root
+service opennebula restart
+service opennebula-sunstone restart
+```
+
+
+When Open Nebula is running, resulting network should look like
+
 ```
 [oneadmin@tecno6 ~]$ onevnet show 4
 VIRTUAL NETWORK 4 INFORMATION                                                   
@@ -236,9 +238,11 @@ IP                               192.168.1.10                       192.168.1.19
 ```
 
 
-##Additional configuration and stuff
+##Additional configuration and random stuff
 
-###Convert CHAIN images
+IMPORTANT: this is not required for CODEC project. It is just a series of notes on OpenNebula related things required at some moments, left here as a reference and for historical reasons
+
+###Convert CHAIN (or other) virtual images into OpenNebula format
 
 The problem is that the images are in a format not supported by Open Nebula.
 
@@ -258,7 +262,6 @@ and this RAW does work with OpenNebula
 ### Installation of a worker node on localhost
 
 Create  host with name localhost, 
-
 
 If configuring to employ Localhost as a computing resource, there may be problems (in CentOS ) with security.  What it helped me was 
 ```
@@ -292,6 +295,9 @@ service libvirtd restart
 ```
 
 ### AppMarket installation
+
+IMPORTANT NOTE: when this documentation was written, this was far from working fine. Look for the newest documentation in OpenNebula web
+
 
 Install MongoDB. 
 To do so, create a repo
