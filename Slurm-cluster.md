@@ -135,7 +135,7 @@ I have installed MariabDB, according to this
 https://mariadb.com/blog/installing-mariadb-10-centos-7-rhel-7
 
 Install MariaDB repo
-```
+```bash
 cat << EOT > /etc/yum.repos.d/MariaDB.repo
 [mariadb]
 name = MariaDB
@@ -147,7 +147,7 @@ EOT
 It is also required to install the dev package and the server, all together
 (MariaDB-common and MariaDB-shared are included as part of the next installation)
 
-```
+```bash
 yum install MariaDB-client MariaDB-devel MariaDB-server
 ```
 * Start on boot
@@ -188,8 +188,14 @@ Step # 5: Stop MySQL Server:
 # Download SLURM from http://www.schedmd.com/#repos . I used
 wget http://www.schedmd.com/download/latest/slurm-14.03.8.tar.bz2
 
+#Check if bzip2 is installed, if not 
+```bash
+yum install bzip2
+```
 #untar
 tar --bzip -x -f slurm*tar.bz2
+#Or
+tar --bzip2 -x -f slurm*tar.bz2
 #CD
 cd xxxxx
 
