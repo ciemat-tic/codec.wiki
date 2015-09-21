@@ -34,7 +34,7 @@ mkdir /mnt/tmpMount
 ```bash 
 sshfs root@192.168.1.15/slurm-[version]  /mnt/tmpMount
 ```
-After an Atom editing session, don't forget to unmount the files
+After an Atom editing session, don't forget to unmount it
 ```bash 
 umount /mnt/tmpMount
 ```
