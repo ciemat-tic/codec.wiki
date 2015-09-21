@@ -153,6 +153,8 @@ yum install MariaDB-client MariaDB-devel MariaDB-server
 * Start on boot
 ```bash
 chkconfig mysql on
+#Or if it fails, try
+service mysql start
 ```
 
 * Configuration
