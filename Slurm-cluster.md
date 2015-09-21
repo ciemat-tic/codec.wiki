@@ -136,6 +136,12 @@ https://mariadb.com/blog/installing-mariadb-10-centos-7-rhel-7
 
 It is also required to install the dev package and the server. all together,
 
+name = MariaDB
+baseurl = http://yum.mariadb.org/10.0/centos7-amd64
+gpgkey=https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
+gpgcheck=1
+
+
 ```
 yum install MariaDB-client MariaDB-common MariaDB-devel MariaDB-server MariaDB-shared
 ```
