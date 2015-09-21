@@ -15,3 +15,30 @@ First, register! Don't forget to choose a photo avatar.  This will be your ident
 Then, ask to join "ciemat-tic" organization, and you'll be able to collaborate on this project.
 
 Aaaand that's pretty much everything.
+
+###Atom
+
+An easy form to edit and develop code for the virtual cluster is to work in the userspace, mounting the slurm partition with FUSE. 
+
+First install [Fuse] (http://fuse.sourceforge.net/sshfs.html) locally
+
+* Install Fuse sshfs
+```bash
+yum install sshfs
+```
+To edit files at the slum-master node, mount the slurm-[version] folder 
+
+* Create a local mount point
+```bash
+mkdir /mnt/tmpMount
+
+* Proceed to mount slurm-master (192.168.1.15) folder
+```bash 
+sshfs root@192.168.1.15/slurm-[version]  /mnt/tmpMount
+```
+After an Atom editing session, not forget to unmount the files
+```bash 
+umount /mnt/tmpMount
+```
+
+  
