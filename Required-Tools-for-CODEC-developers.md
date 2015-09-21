@@ -20,9 +20,7 @@ Aaaand that's pretty much everything.
 
 A simple way to edit and develop code for the virtual cluster is to work in the userspace, mounting the slurm folder with FUSE. 
 
-First install [Fuse] (http://fuse.sourceforge.net/sshfs.html) locally
-
-* Install Fuse sshfs
+* First install [Fuse sshfs] (http://fuse.sourceforge.net/sshfs.html) locally
 ```bash
 yum install sshfs
 ```
