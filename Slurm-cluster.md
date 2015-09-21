@@ -136,8 +136,8 @@ https://mariadb.com/blog/installing-mariadb-10-centos-7-rhel-7
 
 Install MariaDB repo
 ```
- cat << EOT > /etc/yum.repos.d/MariaDB.repo
-[MariaDB]
+cat << EOT > /etc/yum.repos.d/MariaDB.repo
+[mariadb]
 name = MariaDB
 baseurl = http://yum.mariadb.org/10.0/centos7-amd64
 gpgkey=https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
