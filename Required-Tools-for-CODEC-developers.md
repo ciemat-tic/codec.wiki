@@ -24,7 +24,7 @@ A simple way to edit and develop code for the virtual cluster is to work in the 
 ```bash
 yum install sshfs
 ```
-To edit files at the slum-master node, mount the slurm-[version] folder 
+To edit files at the slum-master node, mount its slurm-[version] folder 
 
 * Create a local mount point
 ```bash
