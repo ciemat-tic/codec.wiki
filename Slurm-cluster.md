@@ -411,6 +411,7 @@ Start it!
 * worker nodes (as root): ```slurmd```
 * (add -Dvvv for debug)
 
+You may check the basic commands, type:  sinfo, squeue,...
 
 Make it start on init. Add these lines in /etc/rc.local
 
