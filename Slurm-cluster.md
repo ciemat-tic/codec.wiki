@@ -153,7 +153,7 @@ yum install MariaDB-client MariaDB-devel MariaDB-server
 * Start on boot
 ```bash
 chkconfig mysql on
-#Or if it fails, try
+#or if it fails, try
 service mysql start
 ```
 
@@ -189,12 +189,11 @@ Step # 5: Stop MySQL Server:
 wget http://www.schedmd.com/download/latest/slurm-14.03.8.tar.bz2
 
 #Check if bzip2 is installed, if not 
-```bash
 yum install bzip2
-```
+
 #untar
 tar --bzip -x -f slurm*tar.bz2
-#Or
+#or
 tar --bzip2 -x -f slurm*tar.bz2
 #CD
 cd xxxxx
