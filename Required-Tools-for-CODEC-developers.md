@@ -30,7 +30,7 @@ To edit files at the slum-master node, mount its slurm-[version] folder
 ```bash
 mkdir /mnt/tmpMount
 ```
-* Proceed to assign the mount-point path to the slurm-master (192.168.1.15) folder
+* Assign the mount-point path to the slurm-master (192.168.1.15) folder
 ```bash 
 sshfs root@192.168.1.15/slurm-[version]  /mnt/tmpMount
 ```
