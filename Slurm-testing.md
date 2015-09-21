@@ -108,3 +108,4 @@ Execute:
 ```bash
 ./regression
 ```
+RUnning the suite tests requires more than a couple of hours, typically. Be aware that if tests failures occur, it is a good idea to check the slurm folders permissions. Suggestion: copy the suitetests folder to the slurm user directory and repeat the tests execution for comparison. Besides, some tests need to have available two or three computing nodes, being this another cause of failure. When the suite is moved to the slurm user directory, the unmatching of relative library paths trigger additional failures. When some failures happens, relax and do not frustrate.   
