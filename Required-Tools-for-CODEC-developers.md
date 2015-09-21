@@ -18,7 +18,7 @@ Aaaand that's pretty much everything.
 
 ###Atom
 
-A simple way to edit and develop code for the virtual cluster is to work in the userspace, mounting the slurm folder with FUSE. 
+A simple way to edit and develop code for the virtual cluster is to work in the userspace, mounting the slurm folder path with FUSE. 
 
 * First install [Fuse sshfs] (http://fuse.sourceforge.net/sshfs.html) locally
 ```bash
@@ -30,7 +30,7 @@ To edit files at the slum-master node, mount its slurm-[version] folder
 ```bash
 mkdir /mnt/tmpMount
 ```
-* Proceed to mount the slurm-master (192.168.1.15) folder
+* Proceed to assign the mount-point path to the slurm-master (192.168.1.15) folder
 ```bash 
 sshfs root@192.168.1.15/slurm-[version]  /mnt/tmpMount
 ```
