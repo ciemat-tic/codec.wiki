@@ -95,7 +95,7 @@ Configure NTP server so all the machines have the same time
 ```bash
 yum install ntp
 /etc/init.d/ntpd restart
-#Or use instead
+#Or if it fails, use instead
 service ntpd restart
 
 #make it start on boot by adding same line on 
