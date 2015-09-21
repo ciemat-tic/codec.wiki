@@ -209,7 +209,7 @@ Create folder for Slurm sequrity copies
 mkdir /var/spool/slurm/slurmState
 chown slurm /var/spool/slurm/slurmState/
 ```
-Slurm configuration can be done in two ways. There is an automatic configurator doc/html/configurator.html. Since there is no browser in the Slurm node installation, maybe it is a good idea to set the configuration files in the local machine and to copy them to the slurm node. I prefer to do it manually. Currently, my configuration file ( /usr/local/etc/slurm.conf ) is:
+Slurm configuration can be done in two ways. There is an automatic configurator doc/html/configurator.html. Since there is no browser in the virtual machine installation, maybe it is a good idea to set the configuration files in the local machine and to copy them to the virtual machine. I prefer to do it manually. Currently, my configuration file ( /usr/local/etc/slurm.conf ) is:
 
 ```
 # /usr/local/etc/slurm.conf 
