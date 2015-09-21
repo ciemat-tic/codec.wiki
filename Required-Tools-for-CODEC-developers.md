@@ -18,7 +18,7 @@ Aaaand that's pretty much everything.
 
 ###Atom
 
-An easy form to edit and develop code for the virtual cluster is to work in the userspace, mounting the slurm partition with FUSE. 
+A simple way to edit and develop code for the virtual cluster is to work in the userspace, mounting the slurm folder with FUSE. 
 
 First install [Fuse] (http://fuse.sourceforge.net/sshfs.html) locally
 
