@@ -187,6 +187,7 @@ OpenNebula virtual network
 - NETWORK_MASK="255.255.255.0"
 - DNS: 8.8.8.8
 
+Two virtual networks must be configured in Open Nebula Infrastructure to correctly set the slurm-master and slurm-compute nodes respective IPs. Example of setting: one network "slurm-master" for the slurm-master virtual network, which comprises only one IP (i.e: IP start: 192.168.1.10). And another network "slurm-compute" linked to all the computing nodes, with IP start at the following IP (i.e. 192.168.1.11) and IPs spanning, at least, the number of slurm-compute nodes. 
 
 Start OpenNebula and the Sunstone graphical interface
 ```
