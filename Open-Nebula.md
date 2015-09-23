@@ -1,4 +1,4 @@
-IMPORTANT NOTE:
+IMPORTANT NOTE: 
 
 This installation is oriented to install OpenNebula on a local workstation and run the virtual machines on the same one. 
 
