@@ -32,7 +32,7 @@ mkdir /mnt/tmpMount
 ```
 * Assign the mount-point path to the slurm-master (192.168.1.15) folder
 ```bash 
-sshfs root@192.168.1.15/slurm-[version]  /mnt/tmpMount
+sshfs root@192.168.1.15:/slurm-[version]  /mnt/tmpMount
 ```
 After an Atom editing session, don't forget to unmount it
 ```bash 
