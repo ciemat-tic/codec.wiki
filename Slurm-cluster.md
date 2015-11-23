@@ -39,7 +39,14 @@ chown slurm /var/spool/slurm/checkpoint
 
 ```
 
-Allow passwordless ssh from master to computing elements. 
+Do not ask for confirmation when accesing new nodes.
+```bash
+
+#on /etc/ssh/ssh_config
+StrictHostKeyChecking no
+```
+
+Allow passwordless ssh from master to computing elements.
 
 NOTE: repeat this with user slurm, so it can ssh root@slurm-compute1
 ```bash
