@@ -420,21 +420,59 @@ Start it!
 
 You may check the basic commands, type:  sinfo, squeue,...
 
-Make it start on init. Add these lines in /etc/rc.local
 
+##### Services
+
+System services can be created to manage slurm daemons. 
+
+slurmctld:
 ```bash
-#Master
-su slurm -c  '/usr/local/sbin/slurmctld start'
+#/etc/systemd/system/slurmctld.service 
+[Unit]
+Description=slurmd Service
+After=home.mount
 
-mysqld_safe&  #depending on the DB. With mariaDB it is not needed
-sleep 10
-su slurm -c  '/usr/local/sbin/slurmdbd start'
+[Service]
+Type=simple
+User=slurm
+ExecStart=/home/localsoft/slurm/sbin/slurmctld -cD
+Restart=on-abort
 
-#computing elements
-/usr/local/sbin/slurmd start
+[Install]
+WantedBy=multi-user.target
+```
 
-#and make it executable
-chmod 777 /etc/rc.local
+slurmd
+```bash
+#/etc/systemd/system/slurmd.service
+[Unit]
+Description=slurmd Service
+After=home.mount
+
+[Service]
+Type=simple
+User=root
+ExecStart=/home/localsoft/slurm/sbin/slurmd -cD
+Restart=on-abort
+
+[Install]
+WantedBy=multi-user.target
+```
+
+
+Then, service commands can be employed as root
+```bash
+#start slurmctd/slurmd
+service slurmctld start
+service slurmd start
+
+#check status
+systemctl status slurmctld.service
+systemctl status slurmd.service
+
+#make them start on init
+chkconfig slurmctld on
+chkconfig slurmd on
 ```
 
 #####Testing and troubleshooting
