@@ -218,6 +218,7 @@ chown slurm /var/spool/slurm/slurmState/
 ```
 Slurm configuration can be done in two ways. There is an automatic configurator doc/html/configurator.html. Since there is no browser in the virtual machine installation, maybe it is a good idea to set the configuration files in the local machine and to copy them to the virtual machine. I prefer to do it manually. Currently, my configuration file ( /usr/local/etc/slurm.conf ) is:
 
+
 ```
 # /usr/local/etc/slurm.conf 
 
@@ -387,6 +388,10 @@ NodeName=slurm-compute[1-9] CPUs=1 State=UNKNOWN
 PartitionName=debug Nodes=slurm-compute[1-9] Default=YES MaxTime=INFINITE State=UP
 
 ```
+
+NOTE: if slurm folders are shared, with this configuration some files (SlurmctldPidFile=/var/spool/slurm/slurmctld.pid) are shared by all worker nodes. This is obviolsy wrong. IN this case it is possible to employ a wildcard, (SlurmctldPidFile=/var/spool/slurm/slurmctld.%n.pid), where %n is the host node name. This way every node creates a different one in the same folder. 
+
+
 
 
 Configure accounting. To do so, create config file in "/usr/local/etc/slurmdbd.conf" . In my case, contents are:
