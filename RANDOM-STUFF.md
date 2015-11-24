@@ -9,7 +9,12 @@ Some parameters can be tweaked. It increases overhead so it is not useful for pr
 #define PURGE_JOB_INTERVAL 300   <--- set to 10 or so. 
 ```
 
-
+This next one can be adjusted in slurm.conf (MinJobAge)or in the source code. 
+```
+#common/read_config.h
+#define DEFAULT_MIN_JOB_AGE         300  <-- Set to 10 or so, too. 
+```
+Doc says "The minimum age of a completed job before its record is purged from SLURM's active database. Set the values of MaxJobCount and MinJobAge to insure the slurmctld daemon does not exhaust its memory or other resources. The default value is 300 seconds. A value of zero prevents any job record purging. May not exceed 65533"
 
 
 #Mount a SAMBA folder in system
