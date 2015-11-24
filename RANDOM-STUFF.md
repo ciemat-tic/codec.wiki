@@ -1,3 +1,17 @@
+#Slurm adjustments for minimal migration time
+
+
+##SOME ARE MISSING, THIS IS NOT COMPLETE
+Some parameters can be tweaked. It increases overhead so it is not useful for production environments, only for development purposes.
+
+```
+#slurmctld/slurmctld.h
+#define PURGE_JOB_INTERVAL 300   <--- set to 10 or so. 
+```
+
+
+
+
 #Mount a SAMBA folder in system
 
 This is useful to mount CIEMAT shared folder on init.
