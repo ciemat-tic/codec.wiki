@@ -1,3 +1,22 @@
+#Path config
+
+When installing things on non default locations, you have to make sure that they are detected by all users. That is made by
+
+- adding new paths to default one
+```bash
+#/etc/profile
+PATH:new_stuff:$PATH
+```
+
+-load it on start, including ssh commands
+```
+#.bashrc
+
+if [ -f /etc/profile ]; then
+        . /etc/profile
+fi
+```
+
 #Slurm adjustments for minimal migration time
 
 
