@@ -11,6 +11,7 @@ chown munge /etc/munge/munge.key
 
 #Copy the key to every computing element (only in master, to every computing element)
  scp /etc/munge/munge.key root@COMPUTING-ELEMENT:/etc/munge/munge.key
+ chown munge /etc/munge/munge.key
 
 
 #create required folders
