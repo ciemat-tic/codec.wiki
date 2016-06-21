@@ -1,3 +1,4 @@
+NOTE: This has been replaced by mvapich 2.2. This page is not useful anymore
 
 #####MPICH
 
