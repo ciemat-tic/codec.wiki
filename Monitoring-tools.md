@@ -45,7 +45,7 @@ yum install VirtualBox-5.0
 y con esto debería rular, pero no hay nada seguro en esta vida
 
 
-2.- Instalar Graphite
+3.- Instalar Graphite
 http://graphiteapp.org/
 
 Graphite es la herramienta de monitorización que vamos a usar. 
@@ -62,3 +62,14 @@ vagrant up
 open https://127.0.0.1:8443/
 ```
 
+4.- Instalar X en servidor
+Sirve para poder abrir el firefox en acme31 y ver lo que acabamos de instalar
+
+```
+yum install xauth
+yum install firefox
+vi /etc/ssh/ssh_config  -> ForwardX11 yes
+service slurmctld restart
+```
+
+Abrir firefox con "firefox". El servidor está en 127.0.0.1:8443
