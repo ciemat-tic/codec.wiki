@@ -132,3 +132,30 @@ Restaurar, especificando que queremos sobreescribir el contenedor “looper2” 
 docker restore --force=true --image-dir=/home/supermanue/Downloads/tests/checkpoint looper2
 
 
+#CRIU PLUGIN
+Cosas modificadas:
+
+- carpteta CRIU: plugin entero
+- configure.ac :
+    - decirle que compile el Makefile de criu
+    - decir que compruebe si hay que hacer eso con X_AC_CRIU
+- src/plugins/checkpoint
+    - añadir “criu” a la lista para que lo compile automáticamente
+- auxdir
+    - crear auxdir/x_ac_criu.m4
+    - modificarlo para que mire si existe CRIU en /usr/local/sbin
+(esto es un poco chapuza xq creo que no lee lo que introduce el usuario, comprobarlo
+- checkpoint.h
+    - añadir CHECK_CRIU en enum checkpoint_plugin
+- Slurm/spank.h
+    - permitir que spank_get_item devuelva el directorio de checkpoint, que lo hemos llamado S_CHECKPOINT_DIR
+- src/common/plugastack.c
+    - implementación de lo anterior
+    - añadida función spank_set_item, que permite modificar un elemento con spank. Se necesita en el plugin de dmtcp, que tiene que cambiar la manera en la que se ejecuta una aplicación (añadiendo dmtcp_launch al principio)
+- /etc/sudoers
+    - #Defaults    requiretty  -> no se necesita un terminal para hacer sudo
+    - supermanue ALL = NOPASSWD: /usr/local/sbin/criu -> mi usuario puede hacer “sudo criu” sin que le pidan password. Habría que hacer esto para todos los usuarios, ver cómo
+
+
+
+
