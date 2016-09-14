@@ -75,3 +75,23 @@ service slurmctld restart
 Abrir firefox con "firefox". El servidor está en 127.0.0.1:8443
 
 La alternativa es acceder desde fuera sabiendo la IP de la máquina: https://172.17.29.181:8443/
+
+
+5.- Para conectar Slurm con el servidor necesitamos instalar un wrapper que convierte la salida de Slurm en un objeto python. Para eso,
+
+Instalar cython
+'yum install Cython'
+
+Bajar e instalar pyslurm. Aquí es un poco raro porque había bugs y los he corregido. Ahora mismo la cosa está como 
+'
+#hack
+cd usr/include/python2.7/
+ln -s pyconfig-64.h pyconfig.h
+
+#build pyslurm
+cd $HOME
+git clone https://github.com/PySlurm/pyslurm.git
+python setup.py build --slurm=/home/localsoft/slurm/
+
+
+
