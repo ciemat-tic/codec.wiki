@@ -73,3 +73,5 @@ service slurmctld restart
 ```
 
 Abrir firefox con "firefox". El servidor está en 127.0.0.1:8443
+
+La alternativa es acceder desde fuera sabiendo la IP de la máquina: https://172.17.29.181:8443/
