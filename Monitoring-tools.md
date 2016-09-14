@@ -79,8 +79,8 @@ La alternativa es acceder desde fuera sabiendo la IP de la máquina: https://172
 
 5.- Para conectar Slurm con el servidor necesitamos instalar un wrapper que convierte la salida de Slurm en un objeto python. Para eso,
 
-Instalar cython
-'yum install Cython'
+Instalar cython y alguna cosilla mas
+'yum install Cython python-devel'
 
 Bajar e instalar pyslurm. Aquí es un poco raro porque había bugs y los he corregido. Ahora mismo la cosa está como 
 '
