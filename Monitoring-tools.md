@@ -1,5 +1,9 @@
 Proceso para instalar herramientas molonas de monitorización del cluster.
 
+Documentación original:
+http://giovannitorres.me/graphing-sdiag-with-graphite.html
+
+
 
 1.- Instalar Vagrant
 
@@ -96,6 +100,34 @@ ln -s pyconfig-64.h pyconfig.h
 cd $HOME
 git clone https://github.com/PySlurm/pyslurm.git
 python setup.py build --slurm=/home/localsoft/slurm/
+`
+
+download script that will convert sdiag out into a python object and install it
+ẁget  https://gist.github.com/giovtorres/a26bcd754bf0eaa4b4e10b8e48bdfa22
+mv <script> //usr/local/libexec/slurm_sched_stats.py
+
+#change IP to the one in vagrant machine. You can see it by logging in, and then "ifconfig"
+`
+
+Install "supervisor" to automate the script execution
+`yum install -y supervisor
+
+#create init script
+echo_supervisord_conf #see if it works
+echo_supervisord_conf  > /etc/supervisord.conf #install it
+
+#add following info to /etc/supervisord.conf 
+[program:slurm-sched-stats]
+command=/usr/bin/python /usr/local/libexec/slurm_sched_stats.py
+directory=/usr/local/libexec/
+stdout_logfile=/var/log/slurm-sched-stats.log
+stdout_logfile_maxbytes=1MB
+stdout_logfile_backups=3
+redirect_stderr=true
+loglevel=warn
+user=root
+`
+
 
 
 
