@@ -130,4 +130,18 @@ user=root
 
 
 
+6.-  Instalar Gafrana en la máquina de vagrant. he seguido la documentación de http://docs.grafana.org/installation/debian/
 
+`
+wget https://grafanarel.s3.amazonaws.com/builds/grafana_3.1.1-1470047149_amd64.deb
+sudo apt-get install -y adduser libfontconfig
+sudo dpkg -i grafana_3.1.1-1470047149_amd64.deb
+
+#start
+systemctl daemon-reload
+systemctl start grafana-server
+systemctl status grafana-server
+
+#start at boot
+sudo systemctl enable grafana-server.service
+`
