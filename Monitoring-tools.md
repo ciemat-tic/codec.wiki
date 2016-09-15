@@ -62,6 +62,10 @@ vagrant up
 open https://127.0.0.1:8443/
 ```
 
+Importante:
+
+Para meterse en la maquina de vagrant, hay que ir  a la carpeta desde la que la has creado (en mi caso, /root/synthesize-master) y hacer "vagrant ssh"
+
 4.- Instalar X en servidor
 Sirve para poder abrir el firefox en acme31 y ver lo que acabamos de instalar
 
