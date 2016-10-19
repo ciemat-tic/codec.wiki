@@ -60,11 +60,16 @@ cat .ssh/id_rsa.pub | ssh root@slurm-compute1 'cat >> .ssh/authorized_keys'
 
 #and test
 ssh slurm-compute1
+
+#if it does not work, set permissions on authorized_keys
+chmod 500 .ssh/authorized_keys ##on slurm-compute1
+
 ```
 
 NOTE: if you are configuring a single node, then the ssh config is 
 ```
 cat .ssh/id_rsa.pub >> .ssh/authorized_keys
+chmod 500 .ssh/authorized_keys
 ```
 
 #####Network
