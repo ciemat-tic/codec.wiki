@@ -1,8 +1,10 @@
-There are different checkpoint libraries that can be used. At this moment we are employing DMTCP.
+There are different checkpoint libraries that can be used. Here, the functionality of each one is described
+
+
 
 #DMTCP
 
-We are using this one now. 
+##installation & configuration
 
 Required libraries
 ```
@@ -22,6 +24,10 @@ Straightforward installation
 make
 ```
 
+
+##testing
+
+###without slurm
 Test on a single machine.
 
 - run coordinator in a shell with  "dmtcp_coordinator "
@@ -31,21 +37,16 @@ Test on a single machine.
     - execute this "dmtcp_restart_script.sh" to continue with the execution.
 - Note that the file permissions belong to the user runnning dmtcp_launch . It does not work when executed with root, security issues or something 
 
+##With slurm
 
-Testsuite: NOTE: it does not workin in my computer right now :(
-```
-cd test
-autotest.py
-```
-
+missing
 
 #BLCR 
 
-IMPORTANT: NOT USED RIGHT NOW. 
 
 This is easy to use an has directly integration with Slurm, BUT it does not checkpoint parallel apps.
 
-##Installation and configuration
+##Installation and configuration of checkpoint library
 ```
 
 #required lib
@@ -82,11 +83,55 @@ export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64
 ```
 
 
-##SLURM integration
-https://computing.llnl.gov/linux/slurm/checkpoint_blcr.html
+##integration with slurm
 
-###Slurm integration test
+Compile slurm with BLCR support
+```
+./configure <rest of options> --with-blcr
+#if blcr is not on a standard folder, --with-blcr=<blcr path
+```
+Note that someting like this should appear. Be aware of warnings
 
+```
+checking for blcr installation
+result: /soft/blcr
+```
+
+rest of compilation, as usual
+```
+make 
+make install
+```
+
+
+Create the folder where checkpoint images will be stored
+```
+mkdir  <my slurm dir>/checkpoint
+```
+
+Add BLCR support to slurm and configure the image dir on slurm.conf
+
+```
+CheckpointType=checkpoint/blcr
+JobCheckpointDir=/soft/slurm/checkpoint
+```
+
+
+
+##Testing
+
+### Adding BLCR support to serial codes
+
+decir como se compila para que tenga soporte de blcr 
+
+
+### Without slurm
+
+
+
+### With slurm
+
+#### srun 
 - Execute application:
 ```
 #srun_cr <my_app>
@@ -120,3 +165,37 @@ cr_restart <context.id>
 ```
 where "2512.0" is the folde automatically created in the previous step, and "random_command" is anything, as it is not read. If the context file is not found, the returned error is 
 `scontrol_checkpoint error: No such file or directory`
+
+
+####sbatch
+
+This is the best way to do it. 
+
+First, this is an example script to be executed. Note that if the code (helloWorld) has not been compiled with BLCR support, it must be executed with "srun_cr". If it HAS been compiled with BLCR support, it can be directly executed.
+
+```
+#!/bin/bash
+
+echo "hi this is hello worldBLCR"
+
+#choose one
+srun_cr ./helloWorld  #if NOT compiled with BLCR support
+./helloWorldBLCR   # if compiled with BLCR support
+
+echo "now exit"
+```
+
+Execute the application
+```
+sbatch myScript.sh
+```
+
+Checkpoint and kill it
+```
+scontrol checkpoint vacate <app id>
+```
+
+restart
+```
+scontrol checkpoint restart <app id>
+```
