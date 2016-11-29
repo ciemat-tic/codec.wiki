@@ -2,45 +2,6 @@ There are different checkpoint libraries that can be used. Here, the functionali
 
 
 
-#DMTCP
-
-##installation & configuration
-
-Required libraries
-```
-yum install svn patch
-
-```
-
-Obtain code from official repository 
-```
-https://github.com/dmtcp/dmtcp
-```
-
-
-Straightforward installation
-```
-./configure CFLAGS='-g -O0' CXXFLAGS='-g -O0' 
-make
-```
-
-
-##testing
-
-###without slurm
-Test on a single machine.
-
-- run coordinator in a shell with  "dmtcp_coordinator "
-- Execute an app to checkpoint in another shell with "dmtcp_launch  my_application" 
-- checkpoint from coordinator entering "c"
-    - this creates a .dmtcp file where "dmtcp_launch" was executed an a dmtcp_restart_script.sh where "dmtcp_coordinator" was executed. This is a pointer to dmtcp_restart_script_XXXX.sh, also in the same folder.
-    - execute this "dmtcp_restart_script.sh" to continue with the execution.
-- Note that the file permissions belong to the user runnning dmtcp_launch . It does not work when executed with root, security issues or something 
-
-##With slurm
-
-missing
-
 #BLCR 
 
 
@@ -122,11 +83,32 @@ JobCheckpointDir=/soft/slurm/checkpoint
 
 ### Adding BLCR support to serial codes
 
-decir como se compila para que tenga soporte de blcr 
+Compile a code with BLCR support:
 
+```
+ gcc -o helloWorldBLCR helloWorld.c -L/soft/blcr/lib -lcr_run -u cr_run_link_me
+```
 
 ### Without slurm
 
+Execute application
+```
+ #compiled with BLCR support
+./helloWorldBLCR
+
+#not compiled with BLCR support
+cr_run helloWorld
+```
+
+checkpoint
+```
+cr_checkpoint <job PID>
+```
+
+restart
+```
+cr_restart context.<job_PID>
+```
 
 
 ### With slurm
@@ -199,3 +181,48 @@ restart
 ```
 scontrol checkpoint restart <app id>
 ```
+
+
+
+
+
+#DMTCP
+
+##installation & configuration
+
+Required libraries
+```
+yum install svn patch
+
+```
+
+Obtain code from official repository 
+```
+https://github.com/dmtcp/dmtcp
+```
+
+
+Straightforward installation
+```
+./configure CFLAGS='-g -O0' CXXFLAGS='-g -O0' 
+make
+```
+
+
+##testing
+
+###without slurm
+Test on a single machine.
+
+- run coordinator in a shell with  "dmtcp_coordinator "
+- Execute an app to checkpoint in another shell with "dmtcp_launch  my_application" 
+- checkpoint from coordinator entering "c"
+    - this creates a .dmtcp file where "dmtcp_launch" was executed an a dmtcp_restart_script.sh where "dmtcp_coordinator" was executed. This is a pointer to dmtcp_restart_script_XXXX.sh, also in the same folder.
+    - execute this "dmtcp_restart_script.sh" to continue with the execution.
+- Note that the file permissions belong to the user runnning dmtcp_launch . It does not work when executed with root, security issues or something 
+
+##With slurm
+
+missing
+
+
