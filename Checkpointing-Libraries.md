@@ -226,3 +226,56 @@ Test on a single machine.
 missing
 
 
+#CRIU
+
+##Installation and configuration of checkpoint library
+
+Available here:
+https://github.com/ciemat-tic/codec/wiki/CRIU---DOCKER---SLURM
+
+In particular, remember adding CRIU path to allowed sudo path: 
+```
+#/etc/sudoers
+Defaults    secure_path = /sbin:/bin:/usr/sbin:/usr/bin:/soft/criu/sbin:/soft/criu/bin
+```
+
+make sure that it is reachable:
+```
+#/etc/profile
+PATH=$PATH:/soft/criu/bin:/soft/criu/sbin #CRIU
+```
+
+and allow passwordless sudo for slurm user:
+```
+#/etc/sudoers
+%users  ALL=/soft/criu/bin/crit, /soft/criu/sbin/criu
+supermanue ALL = NOPASSWD: /soft/criu/bin/crit, /soft/criu/sbin/criu
+```
+##Integration with slurm
+
+Nothing special :)
+
+##Testing
+
+###Without slurm
+
+start application in a shell.
+```
+./helloWorld
+```
+in another one, get its PID and checkpoint it:
+```
+ps aux | grep helloWorld -> get PID
+sudo criu dump -vvvv -o checkpoint_create.log --shell-job -D .  --leave-running -t <PID>
+```
+
+Now restart it:
+(note that only a app image can exist on the dir, as its name is not specified)
+```
+$ sudo criu restore -vvvv -o checkpoint_restart.log  --shell-job -D .
+```
+
+
+###With Slurm
+
+TODO
