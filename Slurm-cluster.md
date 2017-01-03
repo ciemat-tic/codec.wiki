@@ -196,6 +196,12 @@ Step # 5: Stop MySQL Server:
 
 ####Slurm Installation
 
+Depending on the things to be done with slurm (recompiling and so) this may be required, so it's better to install them just now
+
+```
+yum install libtool gtk2-devel glib2-devel automake autoconf gcc-c++
+```
+
 ```bash
 # Download SLURM from http://www.schedmd.com/#repos . I used
 wget http://www.schedmd.com/download/latest/slurm-14.03.8.tar.bz2
