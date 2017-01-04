@@ -94,6 +94,16 @@ xkb_symbols "basic" {
 
 #Service to start and stop slurm stuff
  
+Make sure that path indicated in ExecStart is correct.
+
+Then, slurmd/slurmctl/slurmdbd can be started/stopped/restarted with
+```
+service slurmd stop
+service slurmd start
+service slurmd restart
+```
+
+
 slurmctld
 ```
 #systemd/system/slurmctld.service
@@ -121,20 +131,27 @@ After=home.mount
 [Service]
 Type=simple
 User=slurm
-ExecStart=/home/localsoft/slurm/sbin/slurmctld -cD
+ExecStart=/home/localsoft/slurm/sbin/slurmd -cD
 Restart=on-abort
 
 [Install]
 WantedBy=multi-user.target
-[root@acme31 etc]# more systemd/system/slurmdbd.service
+```
+
+slurmdbd
+```
+
+slurmd
+```
+#systemd/system/slurmdbd.service
 [Unit]
-Description=slurmi database service
+Description=slurmd Service
 After=home.mount
 
 [Service]
 Type=simple
 User=slurm
-ExecStart=/home/localsoft/slurm/sbin/slurmdbd -D
+ExecStart=/home/localsoft/slurm/sbin/slurmdbd -cD
 Restart=on-abort
 
 [Install]
