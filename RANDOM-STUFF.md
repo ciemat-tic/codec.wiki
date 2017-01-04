@@ -92,3 +92,51 @@ xkb_symbols "basic" {
     * more types of usage information
     * CPI (cycles per instruction) and memory traffic for some of the machines
 
+#Service to start and stop slurm stuff
+ 
+slurmctld
+```
+#systemd/system/slurmctld.service
+[Unit]
+Description=slurmd Service
+After=home.mount
+
+[Service]
+Type=simple
+User=slurm
+ExecStart=/home/localsoft/slurm/sbin/slurmctld -cD
+Restart=on-abort
+
+[Install]
+WantedBy=multi-user.target
+```
+
+slurmd
+```
+#systemd/system/slurmctld.service
+[Unit]
+Description=slurmd Service
+After=home.mount
+
+[Service]
+Type=simple
+User=slurm
+ExecStart=/home/localsoft/slurm/sbin/slurmctld -cD
+Restart=on-abort
+
+[Install]
+WantedBy=multi-user.target
+[root@acme31 etc]# more systemd/system/slurmdbd.service
+[Unit]
+Description=slurmi database service
+After=home.mount
+
+[Service]
+Type=simple
+User=slurm
+ExecStart=/home/localsoft/slurm/sbin/slurmdbd -D
+Restart=on-abort
+
+[Install]
+WantedBy=multi-user.target
+```
