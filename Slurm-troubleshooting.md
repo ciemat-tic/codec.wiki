@@ -54,13 +54,17 @@ SOLUTION
 The solution is the usage of cgroups in slurm
 
 Enable cgroups for slurm:
+```
 cat slurm.conf
 TaskPlugin=task/cgroup
+```
 
 Configure cgroups in slurm:
+```
 cat cgroup.conf (in slurm etc folder)
 CgroupAutomount=yes 
 ConstrainCores=yes 
+```
 
 Now slurm will decide in which particular core to run each task. It can be seen with 
 scontrol -dd show job <job_id>
