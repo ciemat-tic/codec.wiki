@@ -1,6 +1,29 @@
-NOTE: This has been replaced by mvapich 2.2. This page is not useful anymore
+NOTE: We are currently using MVAPICH2.2
 
-#####MPICH
+#MVPICH
+It's quite tricky!
+
+we want to have it integrated with slurm. This means that commands like "mpiexec" do NOT exist. Instead, mvapich uses slurm internal engine to execute mpi tasks. They have to be executed like "srun -n 2 myTask". But all this is documented here.
+
+##Compilation
+
+You need to have $LID_LIBRARY_PATH with slurm libs.
+```
+echo $LD_LIBRARY_PATH
+/mvapich2/lib:/mvapich2/libexec:/mvapich2/include:/dmtcp/lib:/slurm/lib:/slurm/include:
+```
+
+Command is:
+```
+ $ ./configure --prefix=/mvapich2 --disable-mcast --with-slurm=/slurm --with-pmi=slurm --with-pm=none -enable-fortran=all --enable-cxx --enable-timing=none --enable-debuginfo --enable-mpit-pvars=all --enable-check-compiler-flags --enable-threads=multiple --enable-weak-symbols --enable-fast-install --enable-g=dbg --enable-error-messages=all --enable-error-checking=all
+
+make 
+
+make install
+```
+
+##testing
+#MPICH
 
 This is the MPI library.
 
