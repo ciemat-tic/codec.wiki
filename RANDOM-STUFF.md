@@ -140,9 +140,6 @@ WantedBy=multi-user.target
 
 slurmdbd
 ```
-
-slurmd
-```
 #systemd/system/slurmdbd.service
 [Unit]
 Description=slurmd Service
