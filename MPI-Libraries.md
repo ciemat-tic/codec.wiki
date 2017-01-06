@@ -13,6 +13,12 @@ echo $LD_LIBRARY_PATH
 /mvapich2/lib:/mvapich2/libexec:/mvapich2/include:/dmtcp/lib:/slurm/lib:/slurm/include:
 ```
 
+A couple of required libs:
+```
+yum install libibverbs-devel gcc-gfortran
+
+```
+
 Command is:
 ```
  $ ./configure --prefix=/mvapich2 --disable-mcast --with-slurm=/slurm --with-pmi=slurm --with-pm=none -enable-fortran=all --enable-cxx --enable-timing=none --enable-debuginfo --enable-mpit-pvars=all --enable-check-compiler-flags --enable-threads=multiple --enable-weak-symbols --enable-fast-install --enable-g=dbg --enable-error-messages=all --enable-error-checking=all
