@@ -15,7 +15,7 @@ echo $LD_LIBRARY_PATH
 
 A couple of required libs:
 ```
-yum install libibverbs-devel gcc-gfortran
+yum install libibverbs-devel gcc-gfortran byacc
 
 ```
 
