@@ -13,6 +13,26 @@ echo $LD_LIBRARY_PATH
 /mvapich2/lib:/mvapich2/libexec:/mvapich2/include:/dmtcp/lib:/slurm/lib:/slurm/include:
 ```
 
+if not, set them in /etc/profile.  Including mvapich, slurm and DMTCP, mine looks like:
+```
+#SLURM
+export PATH=/slurm/bin:/slurm/sbin/:$PATH
+export LD_LIBRARY_PATH=/slurm/lib:/slurm/include:$LD_LIBRARY_PATH
+
+#DMTCP
+export PATH=/dmtcp/bin:$PATH
+export LD_LIBRARY_PATH=/dmtcp/lib:$LD_LIBRARY_PATH
+
+#MVAPICH
+export PATH=/mvapich2/bin:$PATH
+export LD_LIBRARY_PATH=/mvapich2/lib:/mvapich2/libexec:/mvapich2/include:$LD_LIBRARY_PATH
+export MV2_ENABLE_AFFINITY=0
+
+#RUNTIME
+export LIBRARY_PATH=$LD_LIBRARY_PATH
+```
+
+
 A couple of required libs:
 ```
 yum install libibverbs-devel gcc-gfortran byacc
@@ -27,6 +47,29 @@ make
 
 make install
 ```
+
+
+##Errors
+if this error is displayed when running anything
+```
+[root@slurmDev tests]# mpiexec ./helloWorldMPI
+Warning! : Core id 32615 does not exist on this architecture!
+CPU Affinity is undefined
+Error parsing CPU mapping string
+INTERNAL ERROR: invalid error code ffffffff (Ring Index out of range) in MPIDI_CH3I_set_affinity:2391
+[cli_0]: aborting job:
+Fatal error in MPI_Init:
+Other MPI error, error stack:
+MPIR_Init_thread(514):
+MPID_Init(370).......:
+```
+
+Then this has to be set as enviornment variable. I put it directly in /etc/profile
+
+```
+export MV2_ENABLE_AFFINITY=0
+```
+
 
 ##testing
 #MPICH
