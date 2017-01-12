@@ -154,3 +154,40 @@ Restart=on-abort
 [Install]
 WantedBy=multi-user.target
 ```
+
+#Remote Atom
+Remote Atom can easily be installed using the Atom package manager by going to "Settings > Install" and searching for remote-atom.
+
+On the remote server, we need to install rmate (this one is the bash version). You don't have to install it if you have been using rmate with TextMate or Sublime Text. It is the same executable for TextMate and Sublime Text. If not, it (the bash version) can be installed by running this script (assume that you have the permission),
+
+```
+curl -o /usr/local/bin/rmate https://raw.githubusercontent.com/aurora/rmate/master/rmate
+sudo chmod +x /usr/local/bin/rmate
+```
+You can also rename the command to atom
+```
+mv /usr/local/bin/rmate /usr/local/bin/atom
+```
+
+Open your Atom application, go to the menu Packages -> Remote Atom, and click Start Server. Your can also launch the server via command palette. The server can also be configured to be launched at startup in the preference.
+
+Then, open an ssh connection to the remote server with remote port forwarded. It can be done by
+
+```
+ssh -R 52698:localhost:52698 user@example.com
+```
+After running the server, you can just open the file on the remote system by
+```
+atom test.txt
+
+```
+
+If everything has been setup correctly, your should be able to see the opening file in Atom.
+
+
+It could be tedious to type -R 52698:localhost:52698 everytime you ssh. To make your life easier, add the following to ~/.ssh/config,
+```
+Host example.com
+    RemoteForward 52698 localhost:52698
+    User user
+```
