@@ -118,3 +118,88 @@ srun ./helloWorldMPI
 echo "ENDDATE=`date +%s`"
 ```
 
+# Tests
+
+## Serial 
+1.- No DMTCP 
+
+```
+sbatch helloWorld.sh
+```
+
+2.- DMTCP. Just init
+```
+sbatch --with-dmtcp helloWorld.sh
+```
+
+
+3.- DMTCP. Checkpoint+Resume
+```
+sbatch --with-dmtcp helloWorld.sh
+control checkpoint create 41
+```
+
+_**FAILS**_ 4.- DMTCP. Checkpoint + Restart. Same node. 
+```
+sbatch --with-dmtcp helloWorld.sh
+scontrol checkpoint vacate 42
+scontrol checkpoint restart  42
+```
+
+_**FAILS**_ 5.- DMTCP. Checkpoint + Restart. Different  node. 
+```
+sbatch --with-dmtcp helloWorld.sh
+scontrol checkpoint vacate 43
+sbatch --exclusive helloWorldLong.sh
+scontrol checkpoint restart  43
+```
+
+
+
+## MPI 
+1.- No DMTCP. Same node
+
+```
+sbatch -n 2 --tasks-per-node=2 helloWorldMPI.sh
+```
+
+2.- No DMTCP. Multiple nodes
+
+```
+sbatch -n 2 --tasks-per-node=1 helloWorldMPI.sh
+```
+
+3.- DMTCP. Just init. Same node
+```
+sbatch --with-dmtcp -n 2 --tasks-per-node=2 helloWorldMPI.sh
+```
+
+4.- DMTCP. Just init. Multiple nodes
+```
+sbatch --with-dmtcp -n 2 --tasks-per-node=1 helloWorldMPI.sh
+```
+
+
+---
+---
+3.- DMTCP. Checkpoint+Resume
+```
+sbatch --with-dmtcp helloWorld.sh
+control checkpoint create 41
+```
+
+_**FAILS**_ 4.- DMTCP. Checkpoint + Restart. Same node. 
+```
+sbatch --with-dmtcp helloWorld.sh
+scontrol checkpoint vacate 42
+scontrol checkpoint restart  42
+```
+
+5.- DMTCP. Checkpoint + Restart. Different  node. 
+```
+sbatch --with-dmtcp helloWorld.sh
+scontrol checkpoint vacate 43
+sbatch --exclusive helloWorldLong.sh
+scontrol checkpoint restart  43
+```
+
