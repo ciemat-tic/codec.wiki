@@ -212,6 +212,24 @@ scontrol checkpoint restart  51
 _**FAILS**_ 9.- DMTCP. Checkpoint + Restart. Single node. Restart on a different node. 
 
 Error: execution does not restart. 
+
+```
+srun: spank: option "with-dmtcp" provided by both checkpoint_dmtcp.so and checkpoint_dmtcp.so
+libibverbs: Warning: couldn't load driver 'mlx4': /usr/lib64/libmlx4-rdmav2.so: symbol ibv_cmd_dealloc_mw, version IBVERBS_1.1 not defined in file libibverbs.so.1 with link time reference
+libibverbs: Warning: couldn't load driver 'mlx5': /usr/lib64/libmlx5-rdmav2.so: symbol ibv_cmd_dealloc_mw, version IBVERBS_1.1 not defined in file libibverbs.so.1 with link time reference
+libibverbs: Warning: couldn't load driver 'mlx4': /usr/lib64/libmlx4-rdmav2.so: symbol ibv_cmd_dealloc_mw, version IBVERBS_1.1 not defined in file libibverbs.so.1 with link time reference
+[40000] ibvctx.c:522 post_restart:
+ibv_get_device_list() returned 0 devices.
+libibverbs: Warning: couldn't load driver 'mlx5': /usr/lib64/libmlx5-rdmav2.so: symbol ibv_cmd_dealloc_mw, version IBVERBS_1.1 not defined in file libibverbs.so.1 with link time reference
+Hello world from process 0 of 2 on
+In process 0, SLURM_LOCALID=0
+0 on process  0 of 2
+1 on process  0 of 2
+(output from BEFORE checkpoint)
+[41000] ibvctx.c:522 post_restart:
+ibv_get_device_list() returned 0 devices.
+```
+
 ```
 sbatch --with-dmtcp -n 2 --tasks-per-node=2 helloWorldMPI.sh
 scontrol checkpoint vacate 53
@@ -219,4 +237,7 @@ sbatch --exclusive helloWorldLong.sh
 scontrol checkpoint restart  53
 
 ```
+
+
+_**TO-DO**_ 10.- DMTCP. Checkpoint + Restart. Multiple nodes. Restart on a different node.
 
