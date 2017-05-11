@@ -209,11 +209,14 @@ scontrol checkpoint restart  51
 ```
 
 
-5.- DMTCP. Checkpoint + Restart. Single node. Restart on a different node. 
+_**FAILS**_ 9.- DMTCP. Checkpoint + Restart. Single node. Restart on a different node. 
+
+Error: execution does not restart. 
 ```
-sbatch --with-dmtcp helloWorld.sh
-scontrol checkpoint vacate 43
+sbatch --with-dmtcp -n 2 --tasks-per-node=2 helloWorldMPI.sh
+scontrol checkpoint vacate 53
 sbatch --exclusive helloWorldLong.sh
-scontrol checkpoint restart  43
+scontrol checkpoint restart  53
+
 ```
 
