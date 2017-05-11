@@ -179,31 +179,37 @@ sbatch --with-dmtcp -n 2 --tasks-per-node=2 helloWorldMPI.sh
 sbatch --with-dmtcp -n 2 --tasks-per-node=1 helloWorldMPI.sh
 ```
 
-
 5.- DMTCP. Checkpoint+Resume. Single node. 
 ```
 sbatch --with-dmtcp -n 2 --tasks-per-node=2 helloWorldMPI.sh
 scontrol checkpoint create 49
 ```
 
+_**FAILS**_  6.- DMTCP. Checkpoint+Resume. Multiple nodes. 
 
-6.- DMTCP. Checkpoint+Resume. Multiple nodes. 
+Error: crashes at the end of execution, on the finish step
 ```
 sbatch --with-dmtcp -n 2 --tasks-per-node=1 helloWorldMPI.sh
 scontrol checkpoint create 50
 ```
 
----
----
 
-_**FAILS**_ 4.- DMTCP. Checkpoint + Restart. Same node. 
+7.- DMTCP. Checkpoint + Restart. Single node. Restart on the same node
 ```
-sbatch --with-dmtcp helloWorld.sh
-scontrol checkpoint vacate 42
-scontrol checkpoint restart  42
+sbatch --with-dmtcp -n 2 --tasks-per-node=2 helloWorldMPI.sh
+scontrol checkpoint vacate 51
+scontrol checkpoint restart  51
 ```
 
-5.- DMTCP. Checkpoint + Restart. Different  node. 
+8.- DMTCP. Checkpoint + Restart. Multiple nodes. Restart on the same nodes
+```
+sbatch --with-dmtcp -n 2 --tasks-per-node=1 helloWorldMPI.sh
+scontrol checkpoint vacate 51
+scontrol checkpoint restart  51
+```
+
+
+5.- DMTCP. Checkpoint + Restart. Single node. Restart on a different node. 
 ```
 sbatch --with-dmtcp helloWorld.sh
 scontrol checkpoint vacate 43
