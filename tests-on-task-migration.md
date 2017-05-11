@@ -180,13 +180,21 @@ sbatch --with-dmtcp -n 2 --tasks-per-node=1 helloWorldMPI.sh
 ```
 
 
+5.- DMTCP. Checkpoint+Resume. Single node. 
+```
+sbatch --with-dmtcp -n 2 --tasks-per-node=2 helloWorldMPI.sh
+scontrol checkpoint create 49
+```
+
+
+6.- DMTCP. Checkpoint+Resume. Multiple nodes. 
+```
+sbatch --with-dmtcp -n 2 --tasks-per-node=1 helloWorldMPI.sh
+scontrol checkpoint create 50
+```
+
 ---
 ---
-3.- DMTCP. Checkpoint+Resume
-```
-sbatch --with-dmtcp helloWorld.sh
-control checkpoint create 41
-```
 
 _**FAILS**_ 4.- DMTCP. Checkpoint + Restart. Same node. 
 ```
