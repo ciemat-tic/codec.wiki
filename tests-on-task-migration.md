@@ -139,14 +139,14 @@ sbatch --with-dmtcp helloWorld.sh
 control checkpoint create 41
 ```
 
-_**FAILS**_ 4.- DMTCP. Checkpoint + Restart. Same node. 
+4.- DMTCP. Checkpoint + Restart. Same node. 
 ```
 sbatch --with-dmtcp helloWorld.sh
 scontrol checkpoint vacate 42
 scontrol checkpoint restart  42
 ```
 
-_**FAILS**_ 5.- DMTCP. Checkpoint + Restart. Different  node. 
+5.- DMTCP. Checkpoint + Restart. Different  node. 
 ```
 sbatch --with-dmtcp helloWorld.sh
 scontrol checkpoint vacate 43
