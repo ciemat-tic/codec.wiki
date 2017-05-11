@@ -187,7 +187,8 @@ scontrol checkpoint create 49
 
 _**FAILS**_  6.- DMTCP. Checkpoint+Resume. Multiple nodes. 
 
-Error: crashes at the end of execution, on the finish step
+Error: crashes at the end of execution, on the finish step. Full error output in next section
+
 ```
 sbatch --with-dmtcp -n 2 --tasks-per-node=1 helloWorldMPI.sh
 scontrol checkpoint create 50
@@ -211,7 +212,83 @@ scontrol checkpoint restart  51
 
 _**FAILS**_ 9.- DMTCP. Checkpoint + Restart. Single node. Restart on a different node. 
 
-Error: execution does not restart. 
+Error: execution does not restart.   Full error output in next section
+
+
+```
+sbatch --with-dmtcp -n 2 --tasks-per-node=2 helloWorldMPI.sh
+scontrol checkpoint vacate 53
+sbatch --exclusive helloWorldLong.sh
+scontrol checkpoint restart  53
+
+```
+
+
+_**TO-DO**_ 10.- DMTCP. Checkpoint + Restart. Multiple nodes. Restart on a different node.
+
+
+# ERRORS
+
+Error from experiment 6
+```
+helloWorldMPI: ibvctx.c:2685: translate_qp_num: Assertion `size == sizeof(rslt)' failed.
+[acme12.ciemat.es:mpi_rank_0][error_sighandler] Caught error: Aborted (signal 6)
+helloWorldMPI: ibvctx.c:2685: translate_qp_num: Assertion `size == sizeof(rslt)' failed.
+[acme32.ciemat.es:mpi_rank_1][error_sighandler] Caught error: Aborted (signal 6)
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]   0: /home/localsoft/mvapich2/lib/libmpi.so.12(print_backtrace+0x1c) [0x2abebc35029c]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]   1: /home/localsoft/mvapich2/lib/libmpi.so.12(error_sighandler+0x59) [0x2abebc350399]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]   2: /usr/lib64/libc.so.6(+0x35250) [0x2abebc6c4250]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]   3: /usr/lib64/libc.so.6(gsignal+0x37) [0x2abebc6c41d7]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]   4: /usr/lib64/libc.so.6(abort+0x148) [0x2abebc6c58c8]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]   5: /usr/lib64/libc.so.6(+0x2e146) [0x2abebc6bd146]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]   6: /usr/lib64/libc.so.6(+0x2e1f2) [0x2abebc6bd1f2]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]   7: /home/localsoft/dmtcp/lib/dmtcp/libdmtcp_infiniband.so(translate_qp_num+0x131) [0x2abebaa914c1]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]   8: /home/localsoft/dmtcp/lib/dmtcp/libdmtcp_infiniband.so(update_ud_send+0x1c) [0x2abebaa9153c]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]   9: /home/localsoft/dmtcp/lib/dmtcp/libdmtcp_infiniband.so(_post_send+0x8a) [0x2abebaa915ea]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]  10: /home/localsoft/mvapich2/lib/libmpi.so.12(+0x350793) [0x2abebc343793]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]  11: /home/localsoft/mvapich2/lib/libmpi.so.12(+0x350eda) [0x2abebc343eda]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]  12: /home/localsoft/mvapich2/lib/libmpi.so.12(+0x351459) [0x2abebc344459]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]   0: /home/localsoft/mvapich2/lib/libmpi.so.12(print_backtrace+0x1c) [0x2aec0526629c]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]   1: /home/localsoft/mvapich2/lib/libmpi.so.12(error_sighandler+0x59) [0x2aec05266399]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]   2: /usr/lib64/libc.so.6(+0x35670) [0x2aec055da670]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]   3: /usr/lib64/libc.so.6(gsignal+0x37) [0x2aec055da5f7]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]   4: /usr/lib64/libc.so.6(abort+0x148) [0x2aec055dbce8]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]   5: /usr/lib64/libc.so.6(+0x2e566) [0x2aec055d3566]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]   6: /usr/lib64/libc.so.6(+0x2e612) [0x2aec055d3612]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]   7: /home/localsoft/dmtcp/lib/dmtcp/libdmtcp_infiniband.so(translate_qp_num+0x131) [0x2aec039a74c1]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]   8: /home/localsoft/dmtcp/lib/dmtcp/libdmtcp_infiniban[acme12.ciemat.es:mpi_rank_0][print_backtrace]  13: /home/localsoft/mvapich2/lib/libmpi.so.12(MPIDI_CH3I_CM_Connect+0x16c) [0x2abebc346dcc]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]  14: /home/localsoft/mvapich2/lib/libmpi.so.12(MPIDI_CH3_iSend+0x193) [0x2abebc30a143]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]  15: /home/localsoft/mvapich2/lib/libmpi.so.12(MPID_Isend+0x481) [0x2abebc300601]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]  16: /home/localsoft/mvapich2/lib/libmpi.so.12(MPIC_Sendrecv+0x127) [0x2abebc2b55f7]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]  17: /home/localsoft/mvapich2/lib/libmpi.so.12(+0xc365c) [0x2abebc0b665c]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]  18: /home/localsoft/mvapich2/lib/libmpi.so.12(MPIR_Barrier_intra_MV2+0x41) [0x2abebc0b67a1]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]  19: /home/localsoft/mvapich2/lib/libmpi.so.12(MPIR_Barrier_MV2+0x9) [0x2abebc0b6969]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]  20: /home/localsoft/mvapich2/lib/libmpi.so.12(Md.so(update_ud_send+0x1c) [0x2aec039a753c]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]   9: /home/localsoft/dmtcp/lib/dmtcp/libdmtcp_infiniband.so(_post_send+0x8a) [0x2aec039a75ea]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  10: /home/localsoft/mvapich2/lib/libmpi.so.12(+0x350793) [0x2aec05259793]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  11: /home/localsoft/mvapich2/lib/libmpi.so.12(+0x350eda) [0x2aec05259eda]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  12: /home/localsoft/mvapich2/lib/libmpi.so.12(+0x351459) [0x2aec0525a459]
+PIR_Barrier_impl+0x1f) [0x2abebc05e56f]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]  21: /home/localsoft/mvapich2/lib/libmpi.so.12(PMPI_Finalize+0x13c) [0x2abebc27ecfc]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]  22: ./helloWorldMPI() [0x400ae7]
+[acme12.ciemat.es:mpi_rank_0][print_backtrace]  23: /usr/lib64/libc.so.6(__libc_start_main+0xf5) [0x2abebc6b0b35]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  13: /home/localsoft/mvapich2/lib/libmpi.so.12(MPIDI_CH3I_CM_Connect+0x16c) [0x2aec0525cdcc]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  14: /home/localsoft/mvapich2/lib/libmpi.so.12(MPIDI_CH3_iSend+0x193) [0x2aec05220143]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  15: /home/localsoft/mvapich2/lib/libmpi.so.12(MPID_Isend+0x481) [0x2aec05216601]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  16: /home/localsoft/mvapich2/lib/libmpi.so.12(MPIC_Sendrecv+0x127) [0x2aec051cb5f7]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  17: /home/localsoft/mvapich2/lib/libmpi.so.12(+0xc365c) [0x2aec04fcc65c]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  18: /home/localsoft/mvapich2/lib/libmpi.so.12(MPIR_Barrier_intra_MV2+0x41) [0x2aec04fcc7a1]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  19: /home/localsoft/mvapich2/lib/libmpi.so.12(MPIR_Barrier_MV2+0x9) [0x2aec04fcc969]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  20: /home/localsoft/mvapich2/lib/libmpi.so.12(M[acme12.ciemat.es:mpi_rank_0][print_backtrace]  24: ./helloWorldMPI() [0x400869]
+PIR_Barrier_impl+0x1f) [0x2aec04f7456f]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  21: /home/localsoft/mvapich2/lib/libmpi.so.12(PMPI_Finalize+0x13c) [0x2aec05194cfc]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  22: ./helloWorldMPI() [0x400ae7]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  23: /usr/lib64/libc.so.6(__libc_start_main+0xf5) [0x2aec055c6b15]
+[acme32.ciemat.es:mpi_rank_1][print_backtrace]  24: ./helloWorldMPI() [0x400869]
+```
+
+Error from experiment 9
+
 
 ```
 srun: spank: option "with-dmtcp" provided by both checkpoint_dmtcp.so and checkpoint_dmtcp.so
@@ -229,15 +306,3 @@ In process 0, SLURM_LOCALID=0
 [41000] ibvctx.c:522 post_restart:
 ibv_get_device_list() returned 0 devices.
 ```
-
-```
-sbatch --with-dmtcp -n 2 --tasks-per-node=2 helloWorldMPI.sh
-scontrol checkpoint vacate 53
-sbatch --exclusive helloWorldLong.sh
-scontrol checkpoint restart  53
-
-```
-
-
-_**TO-DO**_ 10.- DMTCP. Checkpoint + Restart. Multiple nodes. Restart on a different node.
-
