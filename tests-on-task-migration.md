@@ -1,3 +1,34 @@
+# Software
+
+## OS
+
+DMTCP does not support checkpoint/restart on heterogeneous systems. Make sure that the libraries are the same (including version) all around your cluster. In particular, double check the infiniband drivers
+```
+ls -l /usr/lib64/libmlx*
+ls -l /usr/lib64/libibverbs.so*
+
+```
+
+## Software stack
+
+This is the list of software known to support task migration. Note that it contains specific branches of each software stack.
+
+It will be updated, so the content here is (hopefully) always correct. 
+
+Slurm:  https://github.com/supermanue/slurm/tree/DMTCP
+
+mvapich: mvapich2-2.2. Compiled manually with
+```
+MVAPICH2 configure:   	--prefix=/home/localsoft/mvapich2 --disable-mcast --with-slurm=/home/localsoft/slurm --with-pmi=slurm --with-pm=none -enable-fortran=all --enable-cxx --enable-timing=none --enable-debuginfo --enable-mpit-pvars=all --enable-check-compiler-flags --enable-threads=multiple --enable-weak-symbols --enable-fast-install --enable-g=dbg --enable-error-messages=all --enable-error-checking=all
+```
+
+DMTCP: https://github.com/jiajuncao/dmtcp/tree/ib-id-full-virtualization . Compiled with 
+```
+./configure --prefix=/home/localsoft/dmtcp --enable-infiniband-support
+```
+
+
+
 # FILES
 
 ## serial
