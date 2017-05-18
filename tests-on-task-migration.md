@@ -1,6 +1,11 @@
-# Software
+# Infrastructure
+
+## Hardware
+
+Right now DMTCP does NOT support Omnipath. It will probably be supported by the end of the year though. All these experiments were performed on a Infiniband cluster. 
 
 ## OS
+I have successfully performed these experiments with CentOS 7. Probably many other work correctly, anyway
 
 DMTCP does not support checkpoint/restart on heterogeneous systems. Make sure that the libraries are the same (including version) all around your cluster. In particular, double check the infiniband drivers
 ```
@@ -11,13 +16,13 @@ ls -l /usr/lib64/libibverbs.so*
 
 ## Software stack
 
-This is the list of software known to support task migration. Note that it contains specific branches of each software stack.
+This is the list of software known to support task migration. Note that it contains specific branches of each application.
 
 It will be updated, so the content here is (hopefully) always correct. 
 
 Slurm:  https://github.com/supermanue/slurm/tree/DMTCP
 
-mvapich: mvapich2-2.2. Compiled manually with
+MPI: mvapich2-2.2. Compiled manually with
 ```
 MVAPICH2 configure:   	--prefix=/home/localsoft/mvapich2 --disable-mcast --with-slurm=/home/localsoft/slurm --with-pmi=slurm --with-pm=none -enable-fortran=all --enable-cxx --enable-timing=none --enable-debuginfo --enable-mpit-pvars=all --enable-check-compiler-flags --enable-threads=multiple --enable-weak-symbols --enable-fast-install --enable-g=dbg --enable-error-messages=all --enable-error-checking=all
 ```
@@ -238,11 +243,7 @@ scontrol checkpoint vacate 51
 scontrol checkpoint restart  51
 ```
 
-
-_**FAILS**_ 9.- DMTCP. Checkpoint + Restart. Single node. Restart on a different node. 
-
-Error: execution does not restart.   Full error output in next section
-
+9.- DMTCP. Checkpoint + Restart. Single node. Restart on a different node. 
 
 ```
 sbatch --with-dmtcp -n 2 --tasks-per-node=2 helloWorldMPI.sh
@@ -251,29 +252,18 @@ sbatch --exclusive helloWorldLong.sh
 scontrol checkpoint restart  53
 
 ```
+## Pending experiments
+
+10.- DMTCP. Checkpoint + Restart. Multiple nodes. Restart on a different node.
+
+11.- Slurm Preemption mechanisms.
 
 
-_**TO-DO**_ 10.- DMTCP. Checkpoint + Restart. Multiple nodes. Restart on a different node.
+# People
 
+- Slurm is developed by SchedMD. The best way of solving any issue with Slurm is probably the developers mailing list, which right now acts as the meeting point of the user community. 
 
-# ERRORS
+- DMTCP is developed by the  High Performance Computing Lab of Northeastern University. The head of the group is Dr. Gene Cooperman (mail: gene "at" ccs dot neu dot edu ). The infiniband driver and most of the development required for this project has been carried out by Jiajun Cao (mail: jiajun "at" ccs dot neu dot edu ). Please contact both of them in the case of an issue with DMTCP. 
 
-Error from experiment 9
+- the integration of both tools and the developments for this project have been carried out by Manuel Rodríguez Pascual (mail: manuel dot rodriguez dot pascual "at" gmail dot com). Contact him for anything related to this. 
 
-
-```
-srun: spank: option "with-dmtcp" provided by both checkpoint_dmtcp.so and checkpoint_dmtcp.so
-libibverbs: Warning: couldn't load driver 'mlx4': /usr/lib64/libmlx4-rdmav2.so: symbol ibv_cmd_dealloc_mw, version IBVERBS_1.1 not defined in file libibverbs.so.1 with link time reference
-libibverbs: Warning: couldn't load driver 'mlx5': /usr/lib64/libmlx5-rdmav2.so: symbol ibv_cmd_dealloc_mw, version IBVERBS_1.1 not defined in file libibverbs.so.1 with link time reference
-libibverbs: Warning: couldn't load driver 'mlx4': /usr/lib64/libmlx4-rdmav2.so: symbol ibv_cmd_dealloc_mw, version IBVERBS_1.1 not defined in file libibverbs.so.1 with link time reference
-[40000] ibvctx.c:522 post_restart:
-ibv_get_device_list() returned 0 devices.
-libibverbs: Warning: couldn't load driver 'mlx5': /usr/lib64/libmlx5-rdmav2.so: symbol ibv_cmd_dealloc_mw, version IBVERBS_1.1 not defined in file libibverbs.so.1 with link time reference
-Hello world from process 0 of 2 on
-In process 0, SLURM_LOCALID=0
-0 on process  0 of 2
-1 on process  0 of 2
-(output from BEFORE checkpoint)
-[41000] ibvctx.c:522 post_restart:
-ibv_get_device_list() returned 0 devices.
-```
