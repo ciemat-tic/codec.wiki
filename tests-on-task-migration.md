@@ -190,8 +190,6 @@ sbatch --exclusive helloWorldLong.sh
 scontrol checkpoint restart  43
 ```
 
-
-
 ## MPI 
 1.- No DMTCP. Same node
 
@@ -252,11 +250,37 @@ sbatch --exclusive helloWorldLong.sh
 scontrol checkpoint restart  53
 
 ```
-## Pending experiments
 
-10.- DMTCP. Checkpoint + Restart. Multiple nodes. Restart on a different node.
+_**TODO**_ 10.- DMTCP. Checkpoint + Restart. Multiple nodes. Restart on a different node.
 
-11.- Slurm Preemption mechanisms.
+This should work but right now I do not have a cluster with enough nodes to test it...
+
+
+
+## Preemption 
+
+1.- Slurm Preemption mechanism.
+
+Detailed information on preemption can be found here https://slurm.schedmd.com/preempt.html  . The following is just some notes on our tests. 
+
+Slurm configuration to support preemption 
+```
+PreemptMode=REQUEUE # requeue means "checkpoint and put it back into the queue to restart whenever"
+PreemptType=preempt/partition_prio
+
+PartitionName=normal Nodes=acme[12,32] default=YES MaxTime=23:59:00 State=UP  PriorityTier=10
+PartitionName=highPriority  Nodes=acme[12,32] default=no MaxTime=23:59:00 State=UP PriorityTier=100
+```
+
+Test:
+```
+sbatch --with-dmtcp -n 2 --tasks-per-node=1 --exclusive helloWorldMPI.sh  #The important thing here is to include "--with-dmtcp" and make it big enough to fill the whole cluster, so there are no free nodes where the job with higher priority could run
+
+sbatch -p highPriority helloWorldLong.sh
+```
+
+important: read the section on "about preemption"
+
 
 
 # People
@@ -267,3 +291,23 @@ scontrol checkpoint restart  53
 
 - the integration of both tools and the developments for this project have been carried out by Manuel Rodríguez Pascual (mail: manuel dot rodriguez dot pascual "at" gmail dot com). Contact him for anything related to this. 
 
+# About preemption
+
+Preemption on Slurm is an open discussion, and any feedback is welcome. 
+
+Main problems:
+
+- when preemption is configured, it is applied whenever needed. This means that all the jobs will be checkpointed if Slurm requires so. The problem is that, if the job is executed WITHOUT "--with-dmtcp", it just gets cancelled and will not restart. 
+
+- DMTCP cannot checkpoint every job. In particular, 
+  - those using GPUs cannot be saved/restored. 
+  - the ones run with "srun" should not be preempted
+  - same with "salloc"
+
+- Behavior of sbatch flag "--no-requeue" is not what I expected. What happens if that the job is just cancelled, instead of checkpoint/restarted. 
+
+- Altogether, there should be a way of specifying which jobs can and cannot be checkpointed. 
+
+Related to this, there is a more general question. Should all jobs be checkpointed by default? When DMTCP is configured on the system, Should we...
+- include the flag "--with-dmtcp" to enable checkpoint in the the jobs we want to checkpoint
+- or "--without-dmtcp" to disable checkpoint in the jobs we do NOT want to checkpoint? 
