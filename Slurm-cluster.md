@@ -621,7 +621,25 @@ SwitchName=bigFatSwitch Switches=masterSwitch,workingSwitch
 ```
 
 
-# CURRENT SLURM.CONF FILES
+# CURRENT ACME CONFIGURATION
+
+Distribution of nodes:
+- Production cluster
+  - master: acme31
+  - dabatase: acme31
+  - workers: acme11, acme13, acme21-24  . acme11 is devoted to short jobs, all the others to any kind of job
+  - partitions (queues)
+   - - normal: all nodes EXCEPT acme11. 
+   - - express: all nodes, including acme11. Jobs shorter than 20 minutes. 
+
+
+- development
+  - master: acme32
+  - workers: acme12, acme32
+
+
+
+
 
 ## PRODUCTION NODE
 Compiled with
@@ -841,7 +859,7 @@ PrivateData=jobs
 ## Devel cluster
 compiled with
 ```
-./configure --with-dmtcp=/home/localsoft/dmtcp/bin --prefix=/home/localsoft/slurm_devel --program-suffix=_devel
+./configure --with-dmtcp=/home/localsoft/dmtcp/bin --prefix=/home/localsoft/slurm_devel
 ```
 
 slurm.conf
@@ -859,7 +877,7 @@ ControlMachine=acme32
 #
 AuthType=auth/munge
 CacheGroups=0
-#CheckpointType=checkpoint/dmtcp
+CheckpointType=checkpoint/dmtcp
 CryptoType=crypto/munge
 #DisableRootJobs=NO
 #EnforcePartLimits=NO
@@ -899,16 +917,16 @@ MpiDefault=pmi2
 #RebootProgram=
 ReturnToService=1
 #SallocDefaultCommand=
-SlurmctldPidFile=/var/slurm_devel/slurmctld.%n.pid
-SlurmctldPort=7817
-SlurmdPidFile=/var/slurm_devel/slurmd.%n.pid
-SlurmdPort=7818
-SlurmdSpoolDir=/var/slurm_devel/
+SlurmctldPidFile=/var/slurm/slurmctld.%n.pid
+SlurmctldPort=6817
+SlurmdPidFile=/var/slurm/slurmd.%n.pid
+SlurmdPort=6818
+SlurmdSpoolDir=/var/slurm/
 SlurmUser=slurm
 #SlurmdUser=root
 #SrunEpilog=
 #SrunProlog=
-StateSaveLocation=/var/slurm_devel/
+StateSaveLocation=/var/slurm/
 SwitchType=switch/none
 #TaskEpilog=
 #TaskProlog=
@@ -946,22 +964,22 @@ FastSchedule=1
 #MaxMemPerCPU=0
 #SchedulerRootFilter=1
 #SchedulerTimeSlice=30
-#SchedulerType=sched/backfill
-SchedulerType=sched/builtin
-SchedulerPort=8321
+SchedulerType=sched/backfill
+#SchedulerType=sched/builtin
+SchedulerPort=7321
 #SelectType=select/linear  #DEDICATED NODES
 SelectType=select/cons_res #DEDICATED SOCKETS Y DEDICATED CORES
 #SelectTypeParameters=CR_Socket #DEDICATED SOCKETS
 SelectTypeParameters=CR_CPU  #DEDICATED CORES
-
-
+PreemptMode=REQUEUE
+PreemptType=preempt/partition_prio
 
 #SelectTypeParameters=
 #
 #
 # JOB PRIORITY
 #PriorityFlags=
-#PriorityType=priority/basic
+PriorityType=priority/multifactor
 #PriorityDecayHalfLife=
 #PriorityCalcPeriod=
 #PriorityFavorSmall=
@@ -984,7 +1002,7 @@ SelectTypeParameters=CR_CPU  #DEDICATED CORES
 AccountingStorageType=accounting_storage/none
 #AccountingStorageUser=
 AccountingStoreJobComment=YES
-ClusterName=acme_devel
+ClusterName=acme-devel
 #DebugFlags=
 #JobCompHost=
 #JobCompLoc=
@@ -1018,10 +1036,11 @@ SlurmdDebug=3
 # COMPUTE NODES
 
 #nodes
-#NodeName=acme[11-14,21-24] CPUs=16 State=UNKNOWN
-NodeName=acme[31,11-14,21-24]  CPUs=16 Sockets=2 CoresPerSocket=8 ThreadsPerCore=1 State=UNKNOWN
+NodeName=acme[12,32] CPUs=16 Sockets=2 CoresPerSocket=8 ThreadsPerCore=1 State=UNKNOWN
 
 #default partition
-PartitionName=normal Nodes=acme[31,11-14,21-24] Default=YES MaxTime=INFINITE State=UP
+PartitionName=short Nodes=acme[12,32] MaxTime=01:00:00 State=UP  PriorityTier=10 PreemptMode=REQUEUE
+PartitionName=normal Nodes=acme[32] default=YES MaxTime=23:59:00 State=UP  PriorityTier=10 PreemptMode=REQUEUE
+PartitionName=highPriority  Nodes=acme[12,32] default=no MaxTime=23:59:00 State=UP PriorityTier=100
 ```
 
