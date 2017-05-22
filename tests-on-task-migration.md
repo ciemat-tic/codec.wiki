@@ -16,16 +16,7 @@ ls -l /usr/lib64/libibverbs.so*
 
 ## Software stack
 
-This is the list of software known to support task migration. Note that it contains specific branches of each application.
-
-It will be updated, so the content here is (hopefully) always correct. 
-
-Slurm:  https://github.com/supermanue/slurm/tree/DMTCP
-
-MPI: mvapich2-2.2. Compiled manually with
-```
-MVAPICH2 configure:   	--prefix=/home/localsoft/mvapich2 --disable-mcast --with-slurm=/home/localsoft/slurm --with-pmi=slurm --with-pm=none -enable-fortran=all --enable-cxx --enable-timing=none --enable-debuginfo --enable-mpit-pvars=all --enable-check-compiler-flags --enable-threads=multiple --enable-weak-symbols --enable-fast-install --enable-g=dbg --enable-error-messages=all --enable-error-checking=all
-```
+This is the list of software known to support task migration. Note that it contains specific branches of each application. It will be updated, so the content here is (hopefully) always correct. 
 
 DMTCP: https://github.com/jiajuncao/dmtcp/tree/ib-id-full-virtualization . Compiled with 
 ```
@@ -33,6 +24,39 @@ DMTCP: https://github.com/jiajuncao/dmtcp/tree/ib-id-full-virtualization . Compi
 ```
 
 
+Slurm:  https://github.com/supermanue/slurm/tree/DMTCP . Compiled with 
+
+```
+sh autogen.sh
+```
+
+configure with "--with-dmtcp" flag, plus any other flag you want to use. If dmtcp executables are not in your path, then compile with "--with-dmtcp=path".
+```
+./configure --with-dmtcp (rest of your flags)
+```
+
+You should see something like: “checking for dmtcp installation... /dmtcp/bin” . If you see something like this, it is WRONG “configure: WARNING: unable to locate dmtcp installation”
+
+
+MPI: mvapich2-2.2. Compiled manually with
+```
+MVAPICH2 configure:   	--prefix=/home/localsoft/mvapich2 --disable-mcast --with-slurm=/home/localsoft/slurm --with-pmi=slurm --with-pm=none -enable-fortran=all --enable-cxx --enable-timing=none --enable-debuginfo --enable-mpit-pvars=all --enable-check-compiler-flags --enable-threads=multiple --enable-weak-symbols --enable-fast-install --enable-g=dbg --enable-error-messages=all --enable-error-checking=all
+```
+
+
+## Slurm Configuration
+
+in slurm.conf
+```
+CheckpointType=checkpoint/dmtcp   <— this is the only different thing with any other checkpoint plugin
+JobCheckpointDir=/home/localsoft/slurm/checkpoint  (or wherever you want)
+```
+
+This is required with any checkpoint lib. But just to remember it…
+```
+mkdir /home/localsoft/slurm/checkpoint/
+chmod 777  /home/localsoft/slurm/checkpoint/
+```
 
 # FILES
 
