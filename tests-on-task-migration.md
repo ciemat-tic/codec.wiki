@@ -1,3 +1,12 @@
+# What is this, and how does it work?
+
+This is the basic documentation about a Slurm+DMTCP plugin. 
+
+The basic idea behind this plugin is to provide checkpoint/restart support for every batch job running on a cluster. This means that once it is activated (by configuring it on Slurm, as will be detailed later) every job submitted with _sbatch_ is by default run with DMTCP support. 
+
+If you want a job NOT to have checkpoint/restart support, then you have to execute it with "--no-dmtcp" flag. 
+
+
 # Infrastructure
 
 ## Hardware
@@ -24,18 +33,13 @@ DMTCP: https://github.com/jiajuncao/dmtcp/tree/ib-id-full-virtualization . Compi
 ```
 
 
-Slurm:  https://github.com/supermanue/slurm/tree/DMTCP . Compiled with 
+Slurm:  https://github.com/supermanue/slurm/tree/DMTCP . 
 
-```
-sh autogen.sh
-```
+As a first step, you need to run "sh autogen.sh" on the root folder. This creates the necessary files for the compilation. 
 
-configure with "--with-dmtcp" flag, plus any other flag you want to use. If dmtcp executables are not in your path, then compile with "--with-dmtcp=path".
-```
-./configure --with-dmtcp (rest of your flags)
-```
+Then, configure with "--with-dmtcp" flag, plus any other flag you want to use. If dmtcp executables are not in your path, then compile with "--with-dmtcp=path".
 
-You should see something like: “checking for dmtcp installation... /dmtcp/bin” . If you see something like this, it is WRONG “configure: WARNING: unable to locate dmtcp installation”
+You should see something like: “checking for dmtcp installation... /dmtcp/bin” . If you see something like this, it is WRONG “configure: WARNING: unable to locate dmtcp installation”. 
 
 
 MPI: mvapich2-2.2. Compiled manually with
@@ -51,6 +55,12 @@ in slurm.conf
 CheckpointType=checkpoint/dmtcp   <— this is the only different thing with any other checkpoint plugin
 JobCheckpointDir=/home/localsoft/slurm/checkpoint  (or wherever you want)
 ```
+
+in plugstack.conf
+```
+optional          /home/localsoft/slurm/lib/slurm/checkpoint_dmtcp.so
+```
+
 
 This is required with any checkpoint lib. But just to remember it…
 ```
@@ -184,31 +194,31 @@ echo "ENDDATE=`date +%s`"
 1.- No DMTCP 
 
 ```
-sbatch helloWorld.sh
+sbatch --no-dmtcp helloWorld.sh
 ```
 
 2.- DMTCP. Just init
 ```
-sbatch --with-dmtcp helloWorld.sh
+sbatch helloWorld.sh
 ```
 
 
 3.- DMTCP. Checkpoint+Resume
 ```
-sbatch --with-dmtcp helloWorld.sh
+sbatch helloWorld.sh
 control checkpoint create 41
 ```
 
 4.- DMTCP. Checkpoint + Restart. Same node. 
 ```
-sbatch --with-dmtcp helloWorld.sh
+sbatch helloWorld.sh
 scontrol checkpoint vacate 42
 scontrol checkpoint restart  42
 ```
 
 5.- DMTCP. Checkpoint + Restart. Different  node. 
 ```
-sbatch --with-dmtcp helloWorld.sh
+sbatch helloWorld.sh
 scontrol checkpoint vacate 43
 sbatch --exclusive helloWorldLong.sh
 scontrol checkpoint restart  43
@@ -218,49 +228,49 @@ scontrol checkpoint restart  43
 1.- No DMTCP. Same node
 
 ```
-sbatch -n 2 --tasks-per-node=2 helloWorldMPI.sh
+sbatch -n 2 --tasks-per-node=2 --no-dmtcp helloWorldMPI.sh
 ```
 
 2.- No DMTCP. Multiple nodes
 
 ```
-sbatch -n 2 --tasks-per-node=1 helloWorldMPI.sh
+sbatch -n 2 --tasks-per-node=1 --no-dmtcp helloWorldMPI.sh
 ```
 
 3.- DMTCP. Just init. Same node
 ```
-sbatch --with-dmtcp -n 2 --tasks-per-node=2 helloWorldMPI.sh
+sbatch -n 2 --tasks-per-node=2 helloWorldMPI.sh
 ```
 
 4.- DMTCP. Just init. Multiple nodes
 ```
-sbatch --with-dmtcp -n 2 --tasks-per-node=1 helloWorldMPI.sh
+sbatch -n 2 --tasks-per-node=1 helloWorldMPI.sh
 ```
 
 5.- DMTCP. Checkpoint+Resume. Single node. 
 ```
-sbatch --with-dmtcp -n 2 --tasks-per-node=2 helloWorldMPI.sh
+sbatch -n 2 --tasks-per-node=2 helloWorldMPI.sh
 scontrol checkpoint create 49
 ```
 
 6.- DMTCP. Checkpoint+Resume. Multiple nodes. 
 
 ```
-sbatch --with-dmtcp -n 2 --tasks-per-node=1 helloWorldMPI.sh
+sbatch -n 2 --tasks-per-node=1 helloWorldMPI.sh
 scontrol checkpoint create 50
 ```
 
 
 7.- DMTCP. Checkpoint + Restart. Single node. Restart on the same node
 ```
-sbatch --with-dmtcp -n 2 --tasks-per-node=2 helloWorldMPI.sh
+sbatch -n 2 --tasks-per-node=2 helloWorldMPI.sh
 scontrol checkpoint vacate 51
 scontrol checkpoint restart  51
 ```
 
 8.- DMTCP. Checkpoint + Restart. Multiple nodes. Restart on the same nodes
 ```
-sbatch --with-dmtcp -n 2 --tasks-per-node=1 helloWorldMPI.sh
+sbatch -n 2 --tasks-per-node=1 helloWorldMPI.sh
 scontrol checkpoint vacate 51
 scontrol checkpoint restart  51
 ```
@@ -268,7 +278,7 @@ scontrol checkpoint restart  51
 9.- DMTCP. Checkpoint + Restart. Single node. Restart on a different node. 
 
 ```
-sbatch --with-dmtcp -n 2 --tasks-per-node=2 helloWorldMPI.sh
+sbatch -n 2 --tasks-per-node=2 helloWorldMPI.sh
 scontrol checkpoint vacate 53
 sbatch --exclusive helloWorldLong.sh
 scontrol checkpoint restart  53
@@ -298,7 +308,7 @@ PartitionName=highPriority  Nodes=acme[12,32] default=no MaxTime=23:59:00 State=
 
 Test:
 ```
-sbatch --with-dmtcp -n 2 --tasks-per-node=1 --exclusive helloWorldMPI.sh  #The important thing here is to include "--with-dmtcp" and make it big enough to fill the whole cluster, so there are no free nodes where the job with higher priority could run
+sbatch -n 2 --tasks-per-node=1 --exclusive helloWorldMPI.sh  #The important thing here is to include "--with-dmtcp" and make it big enough to fill the whole cluster, so there are no free nodes where the job with higher priority could run
 
 sbatch -p highPriority helloWorldLong.sh
 ```
@@ -321,17 +331,11 @@ Preemption on Slurm is an open discussion, and any feedback is welcome.
 
 Main problems:
 
-- when preemption is configured, it is applied whenever needed. This means that all the jobs will be checkpointed if Slurm requires so. The problem is that, if the job is executed WITHOUT "--with-dmtcp", it just gets cancelled and will not restart. 
+- when preemption is configured, it is applied whenever needed. This means that all the jobs will be checkpointed if Slurm decides that. The problem is that if the job is executed WITH "--no-dmtcp", it just gets cancelled and will not restart. 
 
 - DMTCP cannot checkpoint every job. In particular, 
   - those using GPUs cannot be saved/restored. 
   - the ones run with "srun" should not be preempted
   - same with "salloc"
 
-- Behavior of sbatch flag "--no-requeue" is not what I expected. What happens if that the job is just cancelled, instead of checkpoint/restarted. 
-
-- Altogether, there should be a way of specifying which jobs can and cannot be checkpointed. 
-
-Related to this, there is a more general question. Should all jobs be checkpointed by default? When DMTCP is configured on the system, Should we...
-- include the flag "--with-dmtcp" to enable checkpoint in the the jobs we want to checkpoint
-- or "--without-dmtcp" to disable checkpoint in the jobs we do NOT want to checkpoint? 
+- Behavior of sbatch flag "--no-requeue" is not what I expected. What happens if that the job is just cancelled, instead of checkpoint/restarted.  Is this the behavior we want?
