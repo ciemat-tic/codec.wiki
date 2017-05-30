@@ -39,13 +39,14 @@ As a first step, you need to run "sh autogen.sh" on the root folder. This create
 
 Then, configure with "--with-dmtcp" flag, plus any other flag you want to use. If dmtcp executables are not in your path, then compile with "--with-dmtcp=path".
 
-You should see something like: “checking for dmtcp installation... /dmtcp/bin” . If you see something like this, it is WRONG “configure: WARNING: unable to locate dmtcp installation”. 
+You should see something like: “checking for dmtcp installation... /dmtcp/” . If you see something like this, it is WRONG “configure: WARNING: unable to locate dmtcp installation”. 
 
 
 MPI: mvapich2-2.2. Compiled manually with
 ```
 MVAPICH2 configure:   	--prefix=/home/localsoft/mvapich2 --disable-mcast --with-slurm=/home/localsoft/slurm --with-pmi=slurm --with-pm=none -enable-fortran=all --enable-cxx --enable-timing=none --enable-debuginfo --enable-mpit-pvars=all --enable-check-compiler-flags --enable-threads=multiple --enable-weak-symbols --enable-fast-install --enable-g=dbg --enable-error-messages=all --enable-error-checking=all
 ```
+Note that in principle, any MPI library should work. If not, please contact Jiajun (mail is at the end of this document) or Dr. Cooperman. 
 
 
 ## Slurm Configuration
@@ -206,22 +207,25 @@ sbatch helloWorld.sh
 3.- DMTCP. Checkpoint+Resume
 ```
 sbatch helloWorld.sh
-control checkpoint create 41
+control checkpoint create <job_id>
 ```
 
 4.- DMTCP. Checkpoint + Restart. Same node. 
 ```
 sbatch helloWorld.sh
-scontrol checkpoint vacate 42
-scontrol checkpoint restart  42
+scontrol checkpoint vacate <job_id>
+scontrol checkpoint restart  <job_id>
 ```
 
 5.- DMTCP. Checkpoint + Restart. Different  node. 
+
+Here, a "helloWorldLong" job is submitted to make sure that the nodes just vacated were unavailable for the restart, thus enforcing our job to restart on a different one. 
+
 ```
 sbatch helloWorld.sh
-scontrol checkpoint vacate 43
+scontrol checkpoint vacate <job_id>
 sbatch --exclusive helloWorldLong.sh
-scontrol checkpoint restart  43
+scontrol checkpoint restart  <job_id>
 ```
 
 ## MPI 
@@ -250,38 +254,38 @@ sbatch -n 2 --tasks-per-node=1 helloWorldMPI.sh
 5.- DMTCP. Checkpoint+Resume. Single node. 
 ```
 sbatch -n 2 --tasks-per-node=2 helloWorldMPI.sh
-scontrol checkpoint create 49
+scontrol checkpoint create <job_id>
 ```
 
 6.- DMTCP. Checkpoint+Resume. Multiple nodes. 
 
 ```
 sbatch -n 2 --tasks-per-node=1 helloWorldMPI.sh
-scontrol checkpoint create 50
+scontrol checkpoint create <job_id>
 ```
 
 
 7.- DMTCP. Checkpoint + Restart. Single node. Restart on the same node
 ```
 sbatch -n 2 --tasks-per-node=2 helloWorldMPI.sh
-scontrol checkpoint vacate 51
-scontrol checkpoint restart  51
+scontrol checkpoint vacate <job_id>
+scontrol checkpoint restart  <job_id>
 ```
 
 8.- DMTCP. Checkpoint + Restart. Multiple nodes. Restart on the same nodes
 ```
 sbatch -n 2 --tasks-per-node=1 helloWorldMPI.sh
-scontrol checkpoint vacate 51
-scontrol checkpoint restart  51
+scontrol checkpoint vacate <job_id>
+scontrol checkpoint restart  <job_id>
 ```
 
 9.- DMTCP. Checkpoint + Restart. Single node. Restart on a different node. 
 
 ```
 sbatch -n 2 --tasks-per-node=2 helloWorldMPI.sh
-scontrol checkpoint vacate 53
+scontrol checkpoint vacate <job_id>
 sbatch --exclusive helloWorldLong.sh
-scontrol checkpoint restart  53
+scontrol checkpoint restart  <job_id>
 
 ```
 
@@ -338,4 +342,4 @@ Main problems:
   - the ones run with "srun" should not be preempted
   - same with "salloc"
 
-- Behavior of sbatch flag "--no-requeue" is not what I expected. What happens if that the job is just cancelled, instead of checkpoint/restarted.  Is this the behavior we want?
+- Behavior of sbatch flag "--no-requeue" is not what I expected. What happens is that the job is just cancelled, instead of checkpoint/restarted.  Is this the behavior we want?
