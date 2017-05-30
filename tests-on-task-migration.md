@@ -2,7 +2,7 @@
 
 This is the basic documentation about a Slurm+DMTCP plugin. 
 
-The basic idea behind this plugin is to provide checkpoint/restart support for every batch job running on a cluster. This means that once it is activated (by configuring it on Slurm, as will be detailed later) every job submitted with _sbatch_ is by default run with DMTCP support. 
+The basic idea behind this plugin is to provide checkpoint/restart support for every batch job running on a cluster. This means that once it is activated (by configuring it on Slurm, as will be detailed later) **every** job submitted with _sbatch_ is by default run with DMTCP support. 
 
 If you want a job NOT to have checkpoint/restart support, then you have to execute it with "--no-dmtcp" flag. 
 
@@ -46,7 +46,7 @@ MPI: mvapich2-2.2. Compiled manually with
 ```
 MVAPICH2 configure:   	--prefix=/home/localsoft/mvapich2 --disable-mcast --with-slurm=/home/localsoft/slurm --with-pmi=slurm --with-pm=none -enable-fortran=all --enable-cxx --enable-timing=none --enable-debuginfo --enable-mpit-pvars=all --enable-check-compiler-flags --enable-threads=multiple --enable-weak-symbols --enable-fast-install --enable-g=dbg --enable-error-messages=all --enable-error-checking=all
 ```
-Note that in principle, any MPI library should work. If not, please contact Jiajun (mail is at the end of this document) or Dr. Cooperman. 
+Note that in principle, any MPI library should work. If not, please contact Jiajun Cao (mail is at the end of this document) or Dr. Cooperman. 
 
 
 ## Slurm Configuration
@@ -191,26 +191,37 @@ echo "ENDDATE=`date +%s`"
 
 # Tests
 
+This is a full test of the plugin. It can be employed to test the different functionalities and make sure that everything works as expected. 
+
+
 ## Serial 
 1.- No DMTCP 
 
+This executes the job with no checkpoint support. 
 ```
 sbatch --no-dmtcp helloWorld.sh
 ```
 
 2.- DMTCP. Just init
+
+This executes the job with checkpoint support. As you can see, the support is enabled by default. 
 ```
 sbatch helloWorld.sh
 ```
 
 
 3.- DMTCP. Checkpoint+Resume
+
+This creates a checkpoint and the execution continues. 
 ```
 sbatch helloWorld.sh
 control checkpoint create <job_id>
 ```
 
 4.- DMTCP. Checkpoint + Restart. Same node. 
+
+This creates a checkpoint and cancels the execution (vacate) and then restarts the job (restart).  Please do not send any more job to the system, so you can ensure that the job is running on the same node before and after the restart. 
+
 ```
 sbatch helloWorld.sh
 scontrol checkpoint vacate <job_id>
@@ -219,7 +230,7 @@ scontrol checkpoint restart  <job_id>
 
 5.- DMTCP. Checkpoint + Restart. Different  node. 
 
-Here, a "helloWorldLong" job is submitted to make sure that the nodes just vacated were unavailable for the restart, thus enforcing our job to restart on a different one. 
+This experiment is just like the previous one, but the job is running on a different node before and after the checkpoint/restart operation. Here, a "helloWorldLong" job is submitted to make sure that the nodes just vacated were unavailable for the restart, thus enforcing our job to restart on a different one. 
 
 ```
 sbatch helloWorld.sh
