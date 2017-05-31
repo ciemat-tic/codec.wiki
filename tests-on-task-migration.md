@@ -338,7 +338,7 @@ important: read the section on "about preemption"
 
 - DMTCP is developed by the  High Performance Computing Lab of Northeastern University. The head of the group is Dr. Gene Cooperman (mail: gene "at" ccs dot neu dot edu ). The infiniband driver and most of the development required for this project has been carried out by Jiajun Cao (mail: jiajun "at" ccs dot neu dot edu ). Please contact both of them in the case of an issue with DMTCP. 
 
-- the integration of both tools and the developments for this project have been carried out by Manuel Rodríguez Pascual (mail: manuel dot rodriguez dot pascual "at" gmail dot com). Contact him for anything related to this. 
+- the integration of both tools via a Slurm plugin has been carried out by Manuel Rodríguez Pascual (mail: manuel dot rodriguez dot pascual "at" gmail dot com) with great support from DMTCP team. Contact him for anything related to this. 
 
 # About preemption
 
