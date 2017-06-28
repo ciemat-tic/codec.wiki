@@ -733,6 +733,10 @@ StorageUser=slurm
 PrivateData=jobs
 ```
 
+Prolog and epilog scripts: see previous section
+
+
+
 ## Devel cluster
 compiled with
 ```
@@ -806,7 +810,10 @@ SlurmUser=slurm
 StateSaveLocation=/var/slurm/
 SwitchType=switch/none
 #TaskEpilog=
-#TaskProlog=
+
+TaskProlog=/home/localsoft/slurm/scripts/prolog.sh
+Epilog=/home/localsoft/slurm/scripts/epilog.sh
+
 #TopologyPlugin=topology/tree
 #TmpFS=/tmp
 #TrackWCKey=no
