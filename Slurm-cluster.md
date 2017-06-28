@@ -11,6 +11,23 @@ This guide starts with a clean machine. In this case, image called "CentOS-minim
 
 MPI employs a shared key mechanism, so you can access passwordless from the master to the computing nodes. However, OpenNebula contextualization overwrites it. So, in the computing template (not necessarily in the master one) you have to disable "context-> add ssh contextualization"
 
+
+##### Graphical display
+So users can try to avoid vi...
+
+```
+/etc/ssh/sshd_config
+X11Forwarding yes
+X11UseLocalhost no
+```
+```
+yum install xauth
+service sshd restart
+```
+
+and then login with "ssh -X" or "ssh -Y"
+
+
 ##### Users
 
 Note that there are two users. In the master machine everything is executed as root. In the computing elements, slurm daemons and stuff is executed as "slurm". This is different that in the configuration manuals, and explains the manual creation of several folders.
