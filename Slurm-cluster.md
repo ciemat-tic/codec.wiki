@@ -21,12 +21,16 @@ X11Forwarding yes
 X11UseLocalhost no
 ```
 ```
-yum install xauth
+yum install xauth eog
 service sshd restart
 ```
 
 and then login with "ssh -X" or "ssh -Y"
 
+To open images, use comand 
+```
+eog image_name
+```
 
 ##### Users
 
