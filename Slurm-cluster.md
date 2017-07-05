@@ -12,6 +12,12 @@ This guide starts with a clean machine. In this case, image called "CentOS-minim
 MPI employs a shared key mechanism, so you can access passwordless from the master to the computing nodes. However, OpenNebula contextualization overwrites it. So, in the computing template (not necessarily in the master one) you have to disable "context-> add ssh contextualization"
 
 
+##### Repositories
+
+Complete information about repositories configuration is in a separate page. 
+
+[configuración repositorios](configuración-repositorios)
+
 ##### Graphical display
 So users can try to avoid vi...
 
