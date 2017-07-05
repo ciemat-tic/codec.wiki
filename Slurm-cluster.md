@@ -151,9 +151,6 @@ Required libraries
 yum install gcc wget perl
 
 yum install openssl-libs openssl-devel
-
-#Aditional repository. This can be "epel" or "epel-release" depending on something
-yum install epel-release
 ```
 
 Required software. The installation of every one is detailed on an independent page
@@ -173,17 +170,8 @@ I have installed MariabDB, according to this
 
 https://mariadb.com/blog/installing-mariadb-10-centos-7-rhel-7
 
-Install MariaDB repo
-```bash
-cat << EOT > /etc/yum.repos.d/MariaDB.repo
-[mariadb]
-name = MariaDB
-baseurl = http://yum.mariadb.org/10.0/centos7-amd64
-gpgkey=https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
-gpgcheck=1
-EOT
-```
-It is also required to install the dev package and the server, all together
+
+first, install the dev package and the server, all together
 (MariaDB-common and MariaDB-shared are included as part of the next installation)
 
 ```bash
