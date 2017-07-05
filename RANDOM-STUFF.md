@@ -1,4 +1,4 @@
-#Path config
+# Path config
 
 When installing things on non default locations, you have to make sure that they are detected by all users. That is made by
 
@@ -17,10 +17,10 @@ if [ -f /etc/profile ]; then
 fi
 ```
 
-#Slurm adjustments for minimal migration time
+# Slurm adjustments for minimal migration time
 
 
-##SOME ARE MISSING, THIS IS NOT COMPLETE
+## SOME ARE MISSING, THIS IS NOT COMPLETE
 Some parameters can be tweaked. It increases overhead so it is not useful for production environments, only for development purposes.
 
 ```
@@ -36,7 +36,7 @@ This next one can be adjusted in slurm.conf (MinJobAge)or in the source code.
 Doc says "The minimum age of a completed job before its record is purged from SLURM's active database. Set the values of MaxJobCount and MinJobAge to insure the slurmctld daemon does not exhaust its memory or other resources. The default value is 300 seconds. A value of zero prevents any job record purging. May not exceed 65533"
 
 
-#Mount a SAMBA folder in system
+# Mount a SAMBA folder in system
 
 This is useful to mount CIEMAT shared folder on init.
 ```
@@ -59,7 +59,7 @@ although I suspect most of them are useless
 
 
 
-#Make a Spanish Mac keyboard work in Linux
+# Make a Spanish Mac keyboard work in Linux
 
 The problem is that two keys are changed.
 
@@ -79,7 +79,7 @@ xkb_symbols "basic" {
 
 ```
 
-#Google Data
+# Google Data
 
 [Google data](http://googleresearch.blogspot.com.es/2011/11/more-google-cluster-data.html)
 * Recently, we released a larger dataset. It covers a longer period of time (29 days) for a larger cell (about 11k machines) and includes significantly more information, including:
@@ -92,7 +92,7 @@ xkb_symbols "basic" {
     * more types of usage information
     * CPI (cycles per instruction) and memory traffic for some of the machines
 
-#Service to start and stop slurm stuff
+# Service to start and stop slurm stuff
  
 Make sure that path indicated in ExecStart is correct.
 
@@ -155,7 +155,7 @@ Restart=on-abort
 WantedBy=multi-user.target
 ```
 
-#Remote Atom
+# Remote Atom
 Remote Atom can easily be installed using the Atom package manager by going to "Settings > Install" and searching for remote-atom.
 
 On the remote server, we need to install rmate (this one is the bash version). You don't have to install it if you have been using rmate with TextMate or Sublime Text. It is the same executable for TextMate and Sublime Text. If not, it (the bash version) can be installed by running this script (assume that you have the permission),
@@ -190,4 +190,29 @@ It could be tedious to type -R 52698:localhost:52698 everytime you ssh. To make 
 Host example.com
     RemoteForward 52698 localhost:52698
     User user
+```
+
+# FUSE: See remote folders as local to work on them
+
+A simple way to edit and develop code for the virtual cluster is to work in the userspace, mounting the slurm folder path with FUSE. 
+
+* First install [Fuse sshfs] (http://fuse.sourceforge.net/sshfs.html) locally
+```bash
+yum install sshfs
+```
+To edit files at the slum-master node, mount its slurm-[version] folder 
+
+* Create a local mount point
+```bash
+mkdir /mnt/tmpMount
+```
+
+* Assign the mount-point path to the slurm-master (192.168.1.15) folder
+```bash 
+sshfs root@192.168.1.15:/slurm-[version]  /mnt/tmpMount
+```
+
+After finish working, don't forget to unmount it
+```bash 
+umount /mnt/tmpMount
 ```
