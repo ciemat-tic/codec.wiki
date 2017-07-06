@@ -189,6 +189,43 @@ srun ./helloWorldMPI
 echo "ENDDATE=`date +%s`"
 ```
 
+## OpenMP
+
+File 
+```
+int main (int argc, char *argv[]) {
+int rank, size;
+
+//compiled with gcc -fopenmp  helloWorldOpenMP.c -o
+#pragma omp parallel private(rank, size)
+ {
+ rank = omp_get_thread_num();
+ printf("Hello World from thread = %d\n", rank);
+
+ if (rank == 0) 
+ {
+  size = omp_get_num_threads();
+ printf("Number of threads = %d\n", size);
+ }
+ 
+  int i = 0;
+  for (i = 0; i < 20; i++){
+	sleep(1);
+	printf("%d on thread %d of %d\n",i, rank, size);
+	}
+  printf( "Goodbye world from process %d of %d\n", rank, size );
+ } 
+}
+
+```
+
+Submission script
+```
+#!/bin/sh
+export OMP_NUM_THREADS=2
+
+srun ./helloWorldOpenMP
+```
 # Tests
 
 This is a full test of the plugin. It can be employed to test the different functionalities and make sure that everything works as expected. 
