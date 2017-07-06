@@ -226,6 +226,57 @@ export OMP_NUM_THREADS=2
 
 srun ./helloWorldOpenMP
 ```
+
+
+## Hybrid MPI+OpenMP
+
+File 
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sched.h>
+#include <mpi.h>
+#include <omp.h>
+
+int main (int argc, char** argv){
+    int rank, size;
+    MPI_Init (&argc, &argv);
+    MPI_Comm_rank (MPI_COMM_WORLD, &rank);
+    MPI_Comm_size (MPI_COMM_WORLD, &size);
+    int nthreads, tid;
+    #pragma omp parallel private(tid)
+    {
+        tid = omp_get_thread_num();
+        nthreads = omp_get_num_threads();
+        printf("Hello world from OpenMP thread %d/%d on MPI process %d/%d. I am running on core %d of node %s.\n", tid,nthreads,rank,size,sched_getcpu(),getenv("SLURM_NODEID"));
+
+        int i = 0;
+        for (i = 0; i < 20; i++){
+      	   sleep(1);
+      	    printf("%d thread %d/%d on MPI process %d/%d \n",i, tid,nthreads,rank,size);
+      	   }
+        printf("Goodbye world from OpenMP thread %d/%d on MPI process %d/%d. \n", tid,nthreads,rank,size);
+
+
+    }
+    MPI_Finalize();
+    return 0;
+}
+
+
+```
+
+Submission script
+```
+#!/bin/sh
+export OMP_NUM_THREADS=2
+
+srun ./helloWorldMPIOpenMP
+
+```
+
+
 # Tests
 
 This is a full test of the plugin. It can be employed to test the different functionalities and make sure that everything works as expected. 
@@ -388,6 +439,73 @@ scontrol checkpoint restart  <job_id>
 ```
 
 
+## Hybrid MPI + OpenMP 
+1.- No DMTCP. Same node
+
+```
+sbatch -n 2 --tasks-per-node=2 --no-dmtcp helloWorldMPIOpenMP.sh
+```
+
+2.- No DMTCP. Multiple nodes
+
+```
+sbatch -n 2 --tasks-per-node=1 --no-dmtcp helloWorldMPIOpenMP.sh
+```
+
+3.- DMTCP. Just init. Same node
+```
+sbatch -n 2 --tasks-per-node=2 helloWorldMPIOpenMP.sh
+```
+
+4.- DMTCP. Just init. Multiple nodes
+```
+sbatch -n 2 --tasks-per-node=1 helloWorldMPIOpenMP.sh
+```
+
+5.- DMTCP. Checkpoint+Resume. Single node. 
+```
+sbatch -n 2 --tasks-per-node=2 helloWorldMPIOpenMP.sh
+scontrol checkpoint create <job_id>
+```
+
+6.- DMTCP. Checkpoint+Resume. Multiple nodes. 
+
+```
+sbatch -n 2 --tasks-per-node=1 helloWorldMPIOpenMP.sh
+scontrol checkpoint create <job_id>
+```
+
+
+7.- DMTCP. Checkpoint + Restart. Single node. Restart on the same node
+```
+sbatch -n 2 --tasks-per-node=2 helloWorldMPIOpenMP.sh
+scontrol checkpoint vacate <job_id>
+scontrol checkpoint restart  <job_id>
+```
+
+8.- DMTCP. Checkpoint + Restart. Multiple nodes. Restart on the same nodes
+```
+sbatch -n 2 --tasks-per-node=1 helloWorldMPIOpenMP.sh
+scontrol checkpoint vacate <job_id>
+scontrol checkpoint restart  <job_id>
+```
+
+9.- DMTCP. Checkpoint + Restart. Single node. Restart on a different node. 
+
+```
+sbatch -n 2 --tasks-per-node=2 helloWorldMPIOpenMP.sh
+scontrol checkpoint vacate <job_id>
+sbatch --exclusive helloWorldLong.sh
+scontrol checkpoint restart  <job_id>
+
+```
+
+_**TODO**_ 10.- DMTCP. Checkpoint + Restart. Multiple nodes. Restart on a different node.
+
+This should work but right now I do not have a cluster with enough nodes to test it...
+
+
+
 ## Preemption 
 
 1.- Slurm Preemption mechanism.
@@ -421,6 +539,8 @@ important: read the section on "about preemption"
 - DMTCP is developed by the  High Performance Computing Lab of Northeastern University. The head of the group is Dr. Gene Cooperman (mail: gene "at" ccs dot neu dot edu ). The infiniband driver and most of the development required for this project has been carried out by Jiajun Cao (mail: jiajun "at" ccs dot neu dot edu ). Please contact both of them in the case of an issue with DMTCP. 
 
 - the integration of both tools via a Slurm plugin has been carried out by Manuel Rodríguez Pascual (mail: manuel dot rodriguez dot pascual "at" gmail dot com) with great support from DMTCP team. Contact him for anything related to this. 
+
+- Ulf Markwardt and Maik Schmidt from Technische Universität Dresden have collaborated in the debug process, made many useful suggestions and kindly provided access to their test cluster, which has been a key resource on this development. 
 
 # About preemption
 
