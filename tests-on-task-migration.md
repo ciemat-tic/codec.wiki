@@ -341,6 +341,51 @@ _**TODO**_ 10.- DMTCP. Checkpoint + Restart. Multiple nodes. Restart on a differ
 
 This should work but right now I do not have a cluster with enough nodes to test it...
 
+## OpenMP
+
+1.- No DMTCP 
+
+This executes the job with no checkpoint support. 
+```
+sbatch --no-dmtcp helloWorldOpenMP.sh
+```
+
+2.- DMTCP. Just init
+
+This executes the job with checkpoint support. As you can see, the support is enabled by default. 
+```
+sbatch helloWorldOpenMP.sh
+```
+
+
+3.- DMTCP. Checkpoint+Resume
+
+This creates a checkpoint and the execution continues. 
+```
+sbatch helloWorldOpenMP.sh
+control checkpoint create <job_id>
+```
+
+4.- DMTCP. Checkpoint + Restart. Same node. 
+
+This creates a checkpoint and cancels the execution (vacate) and then restarts the job (restart).  Please do not send any more job to the system, so you can ensure that the job is running on the same node before and after the restart. 
+
+```
+sbatch helloWorldOpenMP.sh
+scontrol checkpoint vacate <job_id>
+scontrol checkpoint restart  <job_id>
+```
+
+5.- DMTCP. Checkpoint + Restart. Different  node. 
+
+This experiment is just like the previous one, but the job is running on a different node before and after the checkpoint/restart operation. Here, a "helloWorldLong" job is submitted to make sure that the nodes just vacated were unavailable for the restart, thus enforcing our job to restart on a different one. 
+
+```
+sbatch helloWorldOpenMP.sh
+scontrol checkpoint vacate <job_id>
+sbatch --exclusive helloWorldLong.sh
+scontrol checkpoint restart  <job_id>
+```
 
 
 ## Preemption 
