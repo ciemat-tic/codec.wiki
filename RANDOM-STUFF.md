@@ -1,3 +1,15 @@
+# Useful slurm commands
+
+- reboot a node
+```
+   scontrol update nodename=x state=down reason=hung
+   scontrol update nodename=x state=resume
+```
+
+- see why a job is not running
+
+
+
 # Path config
 
 When installing things on non default locations, you have to make sure that they are detected by all users. That is made by
