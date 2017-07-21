@@ -17,4 +17,5 @@ Following there is a list of the modified files and the reason of this modificat
 - src/common/plugstack.c : implementation of the new functionalities in Spank
 - src/plugins/checkpoint/Makefile.am : automatic compilation of DMTCP plugin
 - src/plugins/checkpoint/dmtcp : plugin folder. 
+- src/slurmctld/node_scheduler.c : solution (well, more like a dirty hack) of a bug in Slurm affecting job preemption
 
