@@ -1,11 +1,11 @@
 NOTE: We are currently using MVAPICH2.2
 
-#MVPICH
+#M VPICH
 It's quite tricky!
 
 we want to have it integrated with slurm. This means that commands like "mpiexec" do NOT exist. Instead, mvapich uses slurm internal engine to execute mpi tasks. They have to be executed like "srun -n 2 myTask". But all this is documented here.
 
-##Compilation
+## Compilation
 
 You need to have $LID_LIBRARY_PATH with slurm libs.
 ```
@@ -49,7 +49,7 @@ make install
 ```
 
 
-##Errors
+## Errors
 if this error is displayed when running anything
 ```
 [root@slurmDev tests]# mpiexec ./helloWorldMPI
@@ -71,8 +71,8 @@ export MV2_ENABLE_AFFINITY=0
 ```
 
 
-##testing
-#MPICH
+## testing
+# MPICH
 
 This is the MPI library.
 
