@@ -29,6 +29,8 @@ export LD_LIBRARY_PATH=/dmtcp/lib:$LD_LIBRARY_PATH
 export PATH=/mvapich2/bin:$PATH
 export LD_LIBRARY_PATH=/mvapich2/lib:/mvapich2/libexec:/mvapich2/include:$LD_LIBRARY_PATH
 export MV2_ENABLE_AFFINITY=0
+export MV2_DEBUG_SHOW_BACKTRACE=1
+export MV2_ON_DEMAND_THRESHOLD=1
 
 #RUNTIME
 export LIBRARY_PATH=$LD_LIBRARY_PATH
@@ -71,3 +73,32 @@ Then this has to be set as enviornment variable. I put it directly in /etc/profi
 ```
 export MV2_ENABLE_AFFINITY=0
 ```
+
+# OpenMPI
+
+OpenMPI is configured AFTER mvapich. 
+
+Compilation
+```
+ ./configure --prefix=/home/localsoft/openmpi --with-pmi=/home/localsoft/slurm/
+
+make
+
+make install
+```
+
+Problem is that openMPI and mvapich commands are the same. In  order to avoid conflicts, we create a symbolic link to the compiler. Then, we create another link to a configuration file. 
+
+```
+#in openMPI root folder
+mkdir bin_renamed
+cd bin_renamed
+ln -s ../bin/mpicc openmpi-mpicc
+
+cd share/openmpi
+ln -s mpicc-wrapper-data.txt openmpi-mpicc-wrapper-data.txt
+
+```
+
+What will happen is that Slurm will use a standard API to call to MPI both on OpenMPI and MVAPICH. The application will see the library it is linked against and use it. 
+
