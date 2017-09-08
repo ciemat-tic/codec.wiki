@@ -27,6 +27,8 @@ ls -l /usr/lib64/libibverbs.so*
 
 This is the list of software known to support task migration. Note that it contains specific branches of each application. It will be updated, so the content here is (hopefully) always correct. 
 
+Please note that the following information is only relative to this project, NOT a full guide on DMTCP/Slurm/MVAPICH installation and configuration. In particular, configuring Slurm for the first time is not a straightforward process, so do not hesitate to contact us if you are having issues. 
+
 DMTCP: https://github.com/jiajuncao/dmtcp/tree/ib-id-full-virtualization . Compiled with 
 ```
 ./configure --prefix=/home/localsoft/dmtcp --enable-infiniband-support
@@ -34,6 +36,8 @@ DMTCP: https://github.com/jiajuncao/dmtcp/tree/ib-id-full-virtualization . Compi
 
 
 Slurm:  https://github.com/supermanue/slurm/tree/DMTCP . 
+
+Note: you will get the correct branch if you download the .zip file from previous link. If you clone the project, you will automatically be directed to the main branch (this is a git standard, not our decision). In that case you have to change to DMTCP branch with your favourite git command. 
 
 As a first step, you need to run "sh autogen.sh" on the root folder. This creates the necessary files for the compilation. 
 
