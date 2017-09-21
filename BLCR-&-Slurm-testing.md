@@ -1,13 +1,9 @@
-There are different checkpoint libraries that can be used. Here, the functionality of each one is described
-
-
-
-#BLCR 
+# BLCR 
 
 
 This is easy to use an has directly integration with Slurm, BUT it does not checkpoint parallel apps.
 
-##Installation and configuration of checkpoint library
+## Installation and configuration of checkpoint library
 ```
 
 #required lib
@@ -44,7 +40,7 @@ export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64
 ```
 
 
-##integration with slurm
+## integration with slurm
 
 Compile slurm with BLCR support
 ```
@@ -79,7 +75,7 @@ JobCheckpointDir=/soft/slurm/checkpoint
 
 
 
-##Testing
+## Testing
 
 ### Adding BLCR support to serial codes
 
@@ -149,7 +145,7 @@ where "2512.0" is the folde automatically created in the previous step, and "ran
 `scontrol_checkpoint error: No such file or directory`
 
 
-####sbatch
+#### sbatch
 
 This is the best way to do it. 
 
@@ -181,101 +177,3 @@ restart
 ```
 scontrol checkpoint restart <app id>
 ```
-
-
-
-
-
-#DMTCP
-
-##installation & configuration
-
-Required libraries
-```
-yum install svn patch
-
-```
-
-Obtain code from official repository 
-```
-https://github.com/dmtcp/dmtcp
-```
-
-
-Straightforward installation
-```
-./configure CFLAGS='-g -O0' CXXFLAGS='-g -O0' 
-make
-```
-
-
-##testing
-
-###without slurm
-Test on a single machine.
-
-- run coordinator in a shell with  "dmtcp_coordinator "
-- Execute an app to checkpoint in another shell with "dmtcp_launch  my_application" 
-- checkpoint from coordinator entering "c"
-    - this creates a .dmtcp file where "dmtcp_launch" was executed an a dmtcp_restart_script.sh where "dmtcp_coordinator" was executed. This is a pointer to dmtcp_restart_script_XXXX.sh, also in the same folder.
-    - execute this "dmtcp_restart_script.sh" to continue with the execution.
-- Note that the file permissions belong to the user runnning dmtcp_launch . It does not work when executed with root, security issues or something 
-
-##With slurm
-
-missing
-
-
-#CRIU
-
-##Installation and configuration of checkpoint library
-
-Available here:
-https://github.com/ciemat-tic/codec/wiki/CRIU---DOCKER---SLURM
-
-In particular, remember adding CRIU path to allowed sudo path: 
-```
-#/etc/sudoers
-Defaults    secure_path = /sbin:/bin:/usr/sbin:/usr/bin:/soft/criu/sbin:/soft/criu/bin
-```
-
-make sure that it is reachable:
-```
-#/etc/profile
-PATH=$PATH:/soft/criu/bin:/soft/criu/sbin #CRIU
-```
-
-and allow passwordless sudo for slurm user:
-```
-#/etc/sudoers
-%users  ALL=/soft/criu/bin/crit, /soft/criu/sbin/criu
-supermanue ALL = NOPASSWD: /soft/criu/bin/crit, /soft/criu/sbin/criu
-```
-##Integration with slurm
-
-Nothing special :)
-
-##Testing
-
-###Without slurm
-
-start application in a shell.
-```
-./helloWorld
-```
-in another one, get its PID and checkpoint it:
-```
-ps aux | grep helloWorld -> get PID
-sudo criu dump -vvvv -o checkpoint_create.log --shell-job -D .  --leave-running -t <PID>
-```
-
-Now restart it:
-(note that only a app image can exist on the dir, as its name is not specified)
-```
-$ sudo criu restore -vvvv -o checkpoint_restart.log  --shell-job -D .
-```
-
-
-###With Slurm
-
-TODO
