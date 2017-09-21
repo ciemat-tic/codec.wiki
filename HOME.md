@@ -1,6 +1,8 @@
 # Slurm
 
-[Slurm cluster](Slurm-cluster) How to install a Slurm-based cluster. Quite complete documentation. Includes links to some of the pages below.
+(Slurm user manual)[Slurm-User-Manual]. Basic info on using Slurm. Useful for users. 
+
+[Slurm installation on ACME](Slurm-cluster) How to install a Slurm-based cluster. Information is relative to ACME. Quite complete documentation. Includes links to some of the pages below.
 
 [Accounting and user priorities](SLURM-ACCOUNTING-AND-PRIORITIES) configuration of Slurm accounting and user priorities. Includes how to add a new user to Slurm accounting. 
 
