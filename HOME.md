@@ -29,7 +29,7 @@
 
 [User management](User-management): things to be done when creating a new user
 
-[dymola]: How dymola is installed. 
+[dymola](dymola): How dymola is installed. 
 
 # Other
 [Random Stuff](RANDOM-STUFF): Quick notes on different things (configuration and so)
