@@ -4,7 +4,7 @@
 
 [Accounting and user priorities](SLURM-ACCOUNTING-AND-PRIORITIES) configuration of Slurm accounting and user priorities. Includes how to add a new user to Slurm accounting. 
 
-[Slurm troubleshooting] (Slurm-troubleshooting) Some common errors that we found during installation and how to solve it
+[Slurm troubleshooting](Slurm-troubleshooting) Some common errors that we found during installation and how to solve it
 
 [Changes in Slurm for DMTCP plugin](Changes-in-Slurm-for-DMTCP-plugin). What is necessary to change in Slurm to include this plugin? 
 
