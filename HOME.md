@@ -27,6 +27,8 @@
 
 [NFS](NFS) NFS configuration
 
+[User management](User-management): things to be done when creating a new user
+
 
 # Other
 [Random Stuff](RANDOM-STUFF): Quick notes on different things (configuration and so)
