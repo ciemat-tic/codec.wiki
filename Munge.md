@@ -1,6 +1,7 @@
 
 #####Munge
-[MUNGE](https://code.google.com/p/munge/), employed for security. I followed guide here https://code.google.com/p/munge/wiki/InstallationGuide
+[MUNGE](https://code.google.com/p/munge/), employed for security. I followed this guide https://dun.github.io/munge/
+
 ```bash
 #install
 yum install munge munge-devel
