@@ -1,6 +1,6 @@
 # Slurm
 
-(Slurm user manual)[Slurm-User-Manual]. Basic info on using Slurm. Useful for users. 
+[Slurm user manual](Slurm-User-Manual). Basic info on using Slurm. Useful for users. 
 
 [Slurm installation on ACME](Slurm-cluster) How to install a Slurm-based cluster. Information is relative to ACME. Quite complete documentation. Includes links to some of the pages below.
 
