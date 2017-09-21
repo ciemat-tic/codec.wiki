@@ -1,6 +1,6 @@
-NOTE: We are currently using MVAPICH2.2 + OpenMPI. 
+We are currently using MVAPICH2.2 and OpenMPI. 
 
-Basic idea:
+Basic idea for this configuratiom:
 - user compiles with "mpicc" to use mvapich, or with "openmpi-mpicc" to use openMPI
 - we want to have MPI libraries integrated with slurm. This means that commands like "mpiexec" do NOT exist. Instead, jobs have to be executed like "srun -n 2 myTask".
 - as both libraries have the same interface, PMI2, Slurm just needs to use that API on the parallel applications, and the application itself will use the library it is linked against. 
