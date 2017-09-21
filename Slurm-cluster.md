@@ -477,185 +477,58 @@ slurm.conf
 # Put this file on all nodes of your cluster.
 # See the slurm.conf man page for more information.
 #
+
 ControlMachine=acme31
-#ControlAddr=
-#BackupController=
-#BackupAddr=
-#
 AuthType=auth/munge
 CacheGroups=0
-#CheckpointType=checkpoint/dmtcp
 CryptoType=crypto/munge
-#DisableRootJobs=NO
-#EnforcePartLimits=NO
-#Epilog=
-#EpilogSlurmctld=
-#FirstJobId=1
-#MaxJobId=999999
-#GresTypes=
-#GroupUpdateForce=0
-#GroupUpdateTime=600
 JobCheckpointDir=/CHECKPOINTING_NFS/
-#JobCredentialPrivateKey=
-#JobCredentialPublicCertificate=
-#JobFileAppend=0
-#JobRequeue=1
-#JobSubmitPlugins=1
 
-#KillOnBadExit=0
-#LaunchType=launch/slurm
-#Licenses=foo*4,bar
-#MailProg=/bin/mail
-#MaxJobCount=5000
-#MaxStepCount=40000
-#MaxTasksPerNode=128
 MpiDefault=pmi2
-#MpiDefault=none
-#MpiParams=ports=#-#
-#PluginDir=
-#PlugStackConfig=
-#PrivateData=jobs
-#Prolog=
-#PrologFlags=
-#PrologSlurmctld=
-#PropagatePrioProcess=0
-#PropagateResourceLimits=
-#PropagateResourceLimitsExcept=
-#RebootProgram=
 ReturnToService=1
-#SallocDefaultCommand=
 SlurmctldPidFile=/var/slurm/slurmctld.%n.pid
 SlurmctldPort=6817
 SlurmdPidFile=/var/slurm/slurmd.%n.pid
 SlurmdPort=6818
 SlurmdSpoolDir=/var/slurm/
 SlurmUser=slurm
-#SlurmdUser=root
-#SrunEpilog=
-#SrunProlog=
 
 TaskProlog=/home/localsoft/slurm/scripts/prolog.sh
 Epilog=/home/localsoft/slurm/scripts/epilog.sh
 
 StateSaveLocation=/var/slurm/
 SwitchType=switch/none
-#TaskEpilog=
-#TaskProlog=
-#TopologyPlugin=topology/tree
-#TmpFS=/tmp
-#TrackWCKey=no
-#TreeWidth=
-#UnkillableStepProgram=
-#UsePAM=0
-#
-#
-# TIMERS
-#BatchStartTimeout=10
-#CompleteWait=0
-#EpilogMsgTime=2000
-#GetEnvTimeout=2
-#HealthCheckInterval=0
-#HealthCheckProgram=
 InactiveLimit=0
 KillWait=30
-#MessageTimeout=10
-#ResvOverRun=0
 MinJobAge=10
 OverTimeLimit=UNLIMITED
 SlurmctldTimeout=120
 SlurmdTimeout=300
-#UnkillableStepTimeout=60
-#VSizeFactor=0
 Waittime=0
-#
-#
-# SCHEDULING
-#DefMemPerCPU=0
 FastSchedule=1
-#MaxMemPerCPU=0
-#SchedulerRootFilter=1
-#SchedulerTimeSlice=30
 SchedulerType=sched/backfill
-#SchedulerType=sched/builtin
 SchedulerPort=7321
 #SelectType=select/linear  #DEDICATED NODES
 SelectType=select/cons_res #DEDICATED SOCKETS Y DEDICATED CORES
 #SelectTypeParameters=CR_Socket #DEDICATED SOCKETS
 SelectTypeParameters=CR_CPU  #DEDICATED CORES
 
-
-
-#SelectTypeParameters=
-#
-#
-# JOB PRIORITY
-#PriorityFlags=
 PriorityType=priority/multifactor
-#PriorityDecayHalfLife=
-#PriorityCalcPeriod=
-#PriorityFavorSmall=
-#PriorityMaxAge=
-#PriorityUsageResetPeriod=
-#PriorityWeightAge=
-#PriorityWeightFairshare=
-#PriorityWeightJobSize=
-#PriorityWeightPartition=
-#PriorityWeightQOS=
-#
-#
-# LOGGING AND ACCOUNTING
-#AccountingStorageEnforce=0
-#AccountingStorageHost=
-#AccountingStorageLoc=
-#AccountingStoragePass=
-#AccountingStoragePort=
 AccountingStorageType=accounting_storage/slurmdbd
-#AccountingStorageType=accounting_storage/none
-#AccountingStorageUser=
 AccountingStoreJobComment=YES
 ClusterName=acme
-#DebugFlags=
-#JobCompHost=
-#JobCompLoc=
-#JobCompPass=
-#JobCompPort=
 JobCompType=jobcomp/none
-#JobCompUser=
-#JobContainerType=job_container/none
 JobAcctGatherFrequency=30
 JobAcctGatherType=jobacct_gather/none
 SlurmctldDebug=3
-#SlurmctldLogFile=
 SlurmdDebug=3
-#SlurmdLogFile=
-#SlurmSchedLogFile=
-#SlurmSchedLogLevel=
-#
-#
-# POWER SAVE SUPPORT FOR IDLE NODES (optional)
-#SuspendProgram=
-#ResumeProgram=
-#SuspendTimeout=
-#ResumeTimeout=
-#ResumeRate=
-#SuspendExcNodes=
-#SuspendExcParts=
-#SuspendRate=
-#SuspendTime=
-#
-#
-# COMPUTE NODES
 
-#nodes
-#NodeName=acme[11-14,21-24] CPUs=16 State=UNKNOWN
 NodeName=acme[11-14,21-24] CPUs=16 Sockets=2 CoresPerSocket=8 ThreadsPerCore=1 State=UNKNOWN
-
-
-#express partititon, only for short jobs
 PartitionName=express Nodes=acme[11-14,21-24] MaxTime=00:20:00 State=UP
-
-#default partition
 PartitionName=normal Nodes=acme[13-14,21-24] default=YES MaxTime=23:59:00 State=UP
+
+
+
 ```
 
 slurmdbd.conf
@@ -701,180 +574,60 @@ slurm.conf
 # See the slurm.conf man page for more information.
 #
 ControlMachine=acme32
-#ControlAddr=
-#BackupController=
-#BackupAddr=
-#
 AuthType=auth/munge
 CacheGroups=0
 CheckpointType=checkpoint/dmtcp
 CryptoType=crypto/munge
-#DisableRootJobs=NO
-#EnforcePartLimits=NO
-#Epilog=
-#EpilogSlurmctld=
-#FirstJobId=1
-#MaxJobId=999999
-#GresTypes=
-#GroupUpdateForce=0
-#GroupUpdateTime=600
 JobCheckpointDir=/CHECKPOINTING_NFS/
-#JobCredentialPrivateKey=
-#JobCredentialPublicCertificate=
-#JobFileAppend=0
-#JobRequeue=1
-#JobSubmitPlugins=1
 
-#KillOnBadExit=0
-#LaunchType=launch/slurm
-#Licenses=foo*4,bar
-#MailProg=/bin/mail
-#MaxJobCount=5000
-#MaxStepCount=40000
-#MaxTasksPerNode=128
 MpiDefault=pmi2
-#MpiDefault=none
-#MpiParams=ports=#-#
-#PluginDir=
-#PlugStackConfig=
-#PrivateData=jobs
-#Prolog=
-#PrologFlags=
-#PrologSlurmctld=
-#PropagatePrioProcess=0
-#PropagateResourceLimits=
-#PropagateResourceLimitsExcept=
-#RebootProgram=
 ReturnToService=1
-#SallocDefaultCommand=
 SlurmctldPidFile=/var/slurm/slurmctld.%n.pid
 SlurmctldPort=6817
 SlurmdPidFile=/var/slurm/slurmd.%n.pid
 SlurmdPort=6818
 SlurmdSpoolDir=/var/slurm/
 SlurmUser=slurm
-#SlurmdUser=root
-#SrunEpilog=
-#SrunProlog=
 StateSaveLocation=/var/slurm/
 SwitchType=switch/none
-#TaskEpilog=
 
 TaskProlog=/home/localsoft/slurm/scripts/prolog.sh
 Epilog=/home/localsoft/slurm/scripts/epilog.sh
 
-#TopologyPlugin=topology/tree
-#TmpFS=/tmp
-#TrackWCKey=no
-#TreeWidth=
-#UnkillableStepProgram=
-#UsePAM=0
-#
-#
-# TIMERS
-#BatchStartTimeout=10
-#CompleteWait=0
-#EpilogMsgTime=2000
-#GetEnvTimeout=2
-#HealthCheckInterval=0
-#HealthCheckProgram=
 InactiveLimit=0
 KillWait=30
-#MessageTimeout=10
-#ResvOverRun=0
 MinJobAge=10
 OverTimeLimit=UNLIMITED
 SlurmctldTimeout=120
 SlurmdTimeout=300
-#UnkillableStepTimeout=60
-#VSizeFactor=0
 Waittime=0
-#
-#
-# SCHEDULING
-#DefMemPerCPU=0
 FastSchedule=1
-#MaxMemPerCPU=0
-#SchedulerRootFilter=1
-#SchedulerTimeSlice=30
 SchedulerType=sched/backfill
-#SchedulerType=sched/builtin
 SchedulerPort=7321
 #SelectType=select/linear  #DEDICATED NODES
 SelectType=select/cons_res #DEDICATED SOCKETS Y DEDICATED CORES
 #SelectTypeParameters=CR_Socket #DEDICATED SOCKETS
 SelectTypeParameters=CR_CPU  #DEDICATED CORES
+
 PreemptMode=REQUEUE
 PreemptType=preempt/partition_prio
 
-#SelectTypeParameters=
-#
-#
-# JOB PRIORITY
-#PriorityFlags=
 PriorityType=priority/multifactor
-#PriorityDecayHalfLife=
-#PriorityCalcPeriod=
-#PriorityFavorSmall=
-#PriorityMaxAge=
-#PriorityUsageResetPeriod=
-#PriorityWeightAge=
-#PriorityWeightFairshare=
-#PriorityWeightJobSize=
-#PriorityWeightPartition=
-#PriorityWeightQOS=
-#
-#
-# LOGGING AND ACCOUNTING
-#AccountingStorageEnforce=0
-#AccountingStorageHost=
-#AccountingStorageLoc=
-#AccountingStoragePass=
-#AccountingStoragePort=
-#AccountingStorageType=accounting_storage/slurmdbd
 AccountingStorageType=accounting_storage/none
-#AccountingStorageUser=
 AccountingStoreJobComment=YES
 ClusterName=acme-devel
-#DebugFlags=
-#JobCompHost=
-#JobCompLoc=
-#JobCompPass=
-#JobCompPort=
 JobCompType=jobcomp/none
-#JobCompUser=
-#JobContainerType=job_container/none
 JobAcctGatherFrequency=30
 JobAcctGatherType=jobacct_gather/none
 SlurmctldDebug=3
-#SlurmctldLogFile=
 SlurmdDebug=3
-#SlurmdLogFile=
-#SlurmSchedLogFile=
-#SlurmSchedLogLevel=
-#
-#
-# POWER SAVE SUPPORT FOR IDLE NODES (optional)
-#SuspendProgram=
-#ResumeProgram=
-#SuspendTimeout=
-#ResumeTimeout=
-#ResumeRate=
-#SuspendExcNodes=
-#SuspendExcParts=
-#SuspendRate=
-#SuspendTime=
-#
-#
-# COMPUTE NODES
 
-#nodes
 NodeName=acme[12,32] CPUs=16 Sockets=2 CoresPerSocket=8 ThreadsPerCore=1 State=UNKNOWN
 
-#default partition
 PartitionName=short Nodes=acme[12,32] MaxTime=01:00:00 State=UP  PriorityTier=10 PreemptMode=REQUEUE
 PartitionName=normal Nodes=acme[32] default=YES MaxTime=23:59:00 State=UP  PriorityTier=10 PreemptMode=REQUEUE
 PartitionName=highPriority  Nodes=acme[12,32] default=no MaxTime=23:59:00 State=UP PriorityTier=100
+
 ```
 
 Prolog and epilog scripts: see previous section
