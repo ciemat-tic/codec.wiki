@@ -9,7 +9,7 @@
 [Changes in Slurm for DMTCP plugin](Changes-in-Slurm-for-DMTCP-plugin). What is necessary to change in Slurm to include this plugin? 
 
 ## Testing of different tools with Slurm
-[Tests on tasks migrations](tests-on-task-migration). Full battery of tests on DMTCP+Slurm
+[DMTCP + Slurm](tests-on-task-migration). Full battery of tests on DMTCP+Slurm. 
 
 [BLCR + Slurm Testing](BLCR---Slurm-testing) . How to install, configure and test BLCR for Slurm
 
