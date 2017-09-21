@@ -1,8 +1,8 @@
 # CRIU
 
-##Instalación
+##I nstalación
 
-###Configuración previa
+### Configuración previa
 CRIU y Docker los vamos a instalar en /usr/local/sbin/ . El problema es que cuando ejecutas algo con “sudo”, eso está fuera del path. Es por un motivo de seguridad, como explican en 
 http://unix.stackexchange.com/questions/91541/why-is-path-reset-in-a-sudo-command
 
@@ -11,11 +11,11 @@ la solución, que también aparece ahí, es meter ese directorio en los sitios a
 Defaults    secure_path = /sbin:/bin:/usr/sbin:/usr/bin  ←-- aquí añades :/usr/local/sbin
 
 
-###bajarlo 
+### bajarlo 
 wget http://download.openvz.org/criu/criu-2.4.tar.bz2
 tar -xjvf criu-2.4.tar.bz2
 
-###paquetes necesarios
+### paquetes necesarios
 yum group install Development Tools
 
 
@@ -25,12 +25,12 @@ yum install protobuf protobuf-c protobuf-c-devel protobuf-compiler protobuf-deve
 yum install asciidoc glibc-devel-2.17-105 xmlto
 
 
-###Compilar
+### Compilar
 make
 make install
 
 
-##Prueba
+## Prueba
 criu check
 
 
@@ -55,11 +55,11 @@ criu restore -vvvv -o restore.log --shell-job -D checkpointDir
 
 
 
-#Docker
+# Docker
 
 Sacado de aquí https://criu.org/Docker  y de algún sitio más
 
-##Instalación
+## Instalación
 Hace falta una versión de desarollo específica que contiene la integración con CRIU. Se supone que en el futuro esto no será necesario. 
 
 Total, que se baja de aquí:
@@ -70,7 +70,7 @@ para que esté en el path, lo metemos en una carpeta que ven todos y lo renombra
 mv docker-1.10.0-dev /usr/local/sbin/docker
 chmod +x /usr/local/sbin/docker
 
-##Prueba
+## Prueba
 
 Esto son unas pruebas básicas de que docker funciona
 
@@ -102,7 +102,7 @@ docker attach <ID contenedor>  <- en esta, cuando sales (con control+C), apagas 
 docker attach --sig-proxy=false <ID contenedor>   <- en esta, cuando sales (ctrl+C) NO apagas el contenedor
    
 
-##Integración Docker + CRIU
+## Integración Docker + CRIU
 
 Es trivial. 
 
@@ -132,7 +132,7 @@ Restaurar, especificando que queremos sobreescribir el contenedor “looper2” 
 docker restore --force=true --image-dir=/home/supermanue/Downloads/tests/checkpoint looper2
 
 
-#CRIU PLUGIN
+# CRIU PLUGIN
 Cosas modificadas:
 
 - carpteta CRIU: plugin entero
@@ -155,7 +155,3 @@ Cosas modificadas:
 - /etc/sudoers
     - #Defaults    requiretty  -> no se necesita un terminal para hacer sudo
     - supermanue ALL = NOPASSWD: /usr/local/sbin/criu -> mi usuario puede hacer “sudo criu” sin que le pidan password. Habría que hacer esto para todos los usuarios, ver cómo
-
-
-
-
