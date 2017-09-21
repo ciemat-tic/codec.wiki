@@ -1,5 +1,3 @@
-# What is this, and how does it work?
-
 This is the basic documentation on how to use Slurm. This is not an official documentation or anything serious, just some quick notes to get you started.
 
 Note that you submit scripts to Slurm, not executables.
