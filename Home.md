@@ -27,4 +27,4 @@
 
 
 # Other
-[Random Stuff] (RANDOM-STUFF): Quick notes on different things (configuration and so)
+[Random Stuff](RANDOM-STUFF): Quick notes on different things (configuration and so)
