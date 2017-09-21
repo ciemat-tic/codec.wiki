@@ -372,57 +372,8 @@ NodeName=slurm-master2 NodeHostname=slurm-master Port=17002 CPUs=1 RealMemory=1 
 PartitionName=debug Nodes=slurm-master[1-2], .....
 ```
 
-For example, with jenkins nodes, resulting file is
-```
-ControlMachine=jenkins-master
-AuthType=auth/munge
-CacheGroups=0
-CheckpointType=checkpoint/blcr
-CryptoType=crypto/munge
-JobCheckpointDir=/var/spool/slurm/checkpoint 
-MpiDefault=pmi2
-ProctrackType=proctrack/pgid
-ReturnToService=1
-SlurmctldPidFile=/var/spool/slurm/slurmctld.pid
-SlurmctldPort=6817
-SlurmdPidFile=/var/spool/slurm/slurmd.%n.pid
-SlurmdPort=6818
-SlurmdSpoolDir=/var/spool/slurm/slurmd
-SlurmUser=slurm
-SlurmdUser=root 
-StateSaveLocation=/var/spool/slurm/slurmState
-SwitchType=switch/none
-TaskPlugin=task/none
-InactiveLimit=0
-KillWait=30
-MinJobAge=300
-SlurmctldTimeout=120
-SlurmdTimeout=300
-Waittime=0
-FastSchedule=1
-SchedulerType=sched/backfill
-SchedulerPort=7321
-SelectType=select/linear
-AccountingStorageType=accounting_storage/mysql
-AccountingStoreJobComment=YES
-ClusterName=cluster
-JobCompType=jobcomp/none
-JobAcctGatherFrequency=30
-JobAcctGatherType=jobacct_gather/none
-SlurmctldDebug=3
-SlurmdDebug=3
-SlurmdLogFile=/var/spool/slurm/slurmd.%n.log
-NodeName=jenkins-master1 NodeHostname=jenkins-master Port=17001 CPUs=1 RealMemory=1 Sockets=1 CoresPerSocket=1 ThreadsPerCore=1 State=UNKNOW
-N 
-NodeName=jenkins-master2 NodeHostname=jenkins-master Port=17002 CPUs=1 RealMemory=1 Sockets=1 CoresPerSocket=1 ThreadsPerCore=1 State=UNKNOW
-N
+Then, start them indicating the node name, like
 
-NodeName=jenkins-compute[1-9] CPUs=1 RealMemory=1 Sockets=1 CoresPerSocket=1 ThreadsPerCore=1 State=UNKNOWN 
-PartitionName=debug Nodes=jenkins-master[1-2],jenkins-compute[1-9] Default=YES MaxTime=INFINITE State=UP
-```
-
-
-Now, start them indicating the node name, like
 ```bash
 slurmd -N slurm-master1
 slurmd -N slurm-master2
