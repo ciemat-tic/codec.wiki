@@ -1,5 +1,7 @@
 # Slurm
 
+Info on Slurm and on our Slurm plugins
+
 [Slurm user manual](Slurm-User-Manual). Basic info on using Slurm. Useful for users. 
 
 [Slurm installation on ACME](Slurm-cluster) How to install a Slurm-based cluster. Information is relative to ACME. Quite complete documentation. Includes links to some of the pages below.
@@ -9,6 +11,8 @@
 [Slurm troubleshooting](Slurm-troubleshooting) Some common errors that we found during installation and how to solve it
 
 [Changes in Slurm for DMTCP plugin](Changes-in-Slurm-for-DMTCP-plugin). What is necessary to change in Slurm to include this plugin? 
+
+[Keeping our plugins updated](keeping.our-plugins-updated). Process on keeping our plugins updated with the newest version of official Slurm. 
 
 ## Testing of different tools with Slurm
 [DMTCP + Slurm](tests-on-task-migration). Full battery of tests on DMTCP+Slurm. 
