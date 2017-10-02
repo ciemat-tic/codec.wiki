@@ -37,3 +37,9 @@ Info on Slurm and on our Slurm plugins
 
 # Other
 [Random Stuff](RANDOM-STUFF): Quick notes on different things (configuration and so)
+
+
+# TODO
+- acabar sección de user management
+
+- probar a fondo lo de [Keeping our plugins updated](keeping-our-plugins-updated). Ahí incluir el que es necesario pasar toda la batería de pruebas. AUTOMATIZAR LA BATERIA DE PRUEBAS
