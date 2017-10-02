@@ -3,10 +3,9 @@ Basic idea:
 - create some branches on this clone for different stuff.
 - from time to time, check whether there is any change on official Slurm repo. If so, update our local copy. Then, apply the changes we made on the branches to the official one. 
 
-How to do this. 
+How to do this
 
-- clone, create branches and so: not covered here. 
-- create a 'pointer' to official Slurm
+- (only first time) create a 'pointer' to official Slurm
 
 ```
 git remote add upstream https://github.com/SchedMD/slurm.git
@@ -43,4 +42,9 @@ things present on latest slurm
 ```
 think about what is needed, and manually edit the file so it contains the desired code. 
 
+- as we want to have "migration" branch with DMTCP support, repeat the same process with this branch.
+```
+git checkout migration
 
+git merge upstream/master
+```
