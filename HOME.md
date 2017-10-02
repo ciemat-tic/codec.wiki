@@ -12,7 +12,7 @@ Info on Slurm and on our Slurm plugins
 
 [Changes in Slurm for DMTCP plugin](Changes-in-Slurm-for-DMTCP-plugin). What is necessary to change in Slurm to include this plugin? 
 
-[Keeping our plugins updated](keeping.our-plugins-updated). Process on keeping our plugins updated with the newest version of official Slurm. 
+[Keeping our plugins updated](keeping-our-plugins-updated). Process on keeping our plugins updated with the newest version of official Slurm. 
 
 ## Testing of different tools with Slurm
 [DMTCP + Slurm](tests-on-task-migration). Full battery of tests on DMTCP+Slurm. 
