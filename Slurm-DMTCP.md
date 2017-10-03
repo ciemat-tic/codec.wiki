@@ -90,7 +90,41 @@ mkdir /home/localsoft/slurm/checkpoint/
 chmod 777  /home/localsoft/slurm/checkpoint/
 ```
 
-# FILES
+### Recommended TMPDIR configuration
+
+In order to ensure that the restart operation will succeed, this plugin saves all the information in TMPDIR owned by job owner. This can represent a significant overhead.
+
+In order to minimize this overhead, our suggestion is to have a devoted TMPDIR for each job. This can be done with the usage of prolog and epilog scripts. They are as follows:
+
+```
+::::::::::::::
+scripts/epilog.sh
+::::::::::::::
+#!/bin/sh
+print "hi hi hi "
+tmpFolder="/SCRATCH_LOCAL/$SLURM_JOB_USER/$SLURM_JOB_ID"
+rm -rf $tmpFolder
+::::::::::::::
+scripts/prolog.sh
+::::::::::::::
+#!/bin/sh
+
+tmpFolder="/SCRATCH_LOCAL/$SLURM_JOB_USER/$SLURM_JOB_ID"
+mkdir -p $tmpFolder
+echo "export TMPDIR=$tmpFolder"
+print "prolog"
+```
+and in slurm.conf,
+```
+TaskProlog=/home/localsoft/slurm/scripts/prolog.sh  #put path to your script here
+Epilog=/home/localsoft/slurm/scripts/epilog.sh
+```
+
+
+
+# TEST FILES
+
+These are the files required to test all the functionalities.
 
 ## serial
 
