@@ -2,6 +2,7 @@
 
 This document presents a complete description on the integration of Slurm and DMTCP. It includes installation, configuration and testing.
 
+Current Slurm version on this work is 17.11.0-0pre2
 
 # Functionality 
 
