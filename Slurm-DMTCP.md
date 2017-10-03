@@ -1,26 +1,31 @@
-# What is this, and how does it work?
+# Intro
 
-This is the basic documentation about a Slurm+DMTCP plugin. 
-
-The basic idea behind this plugin is to provide checkpoint/restart support for every batch job running on a cluster. This means that once it is activated (by configuring it on Slurm, as will be detailed later) **every** job submitted with _sbatch_ is by default run with DMTCP support. 
-
-If you want a job NOT to have checkpoint/restart support, then you have to execute it with "--no-dmtcp" flag. 
+This document presents a complete description on the integration of Slurm and DMTCP. It includes installation, configuration and testing.
 
 
-# Infrastructure
+# Functionality 
+
+The basic idea behind this plugin is to provide checkpoint/restart support for every batch job running on a cluster. This means that once it is activated (by configuring it on Slurm, as will be detailed later) every job submitted with _sbatch_ is by default run with DMTCP support. 
+
+This plugin will provide two flags to Slurm
+
+- configure.sh: --with-dmtcp=<path> . This flag allows to indicate where Slurm should search for DMTCP files.
+- sbatch: --no-dmtcp . this flag allows to indicate that job will NOT have DMTCP support. Note that in the case of preemption the job will be cancelled, without the possibility of being restarted. 
+
+# Required material
 
 ## Hardware
 
 Right now DMTCP does NOT support Omnipath. It will probably be supported by the end of the year though. All these experiments were performed on a Infiniband cluster. 
 
 ## OS
-I have successfully performed these experiments with CentOS 7. Probably many other work correctly, anyway
+The plugin has been successfully tested with CentOS 7. Probably many other work correctly.
 
 DMTCP does not support checkpoint/restart on heterogeneous systems. Make sure that the libraries are the same (including version) all around your cluster. In particular, double check the infiniband drivers
+
 ```
 ls -l /usr/lib64/libmlx*
 ls -l /usr/lib64/libibverbs.so*
-
 ```
 
 ## Software stack
@@ -29,27 +34,39 @@ This is the list of software known to support task migration. Note that it conta
 
 Please note that the following information is only relative to this project, NOT a full guide on DMTCP/Slurm/MVAPICH installation and configuration. In particular, configuring Slurm for the first time is not a straightforward process, so do not hesitate to contact us if you are having issues. 
 
-DMTCP: https://github.com/jiajuncao/dmtcp/tree/ib-id-full-virtualization . Compiled with 
+### DMTCP 
+Download link: https://github.com/jiajuncao/dmtcp/tree/ib-id-full-virtualization . 
+
+Compiled with 
 ```
 ./configure --prefix=/home/localsoft/dmtcp --enable-infiniband-support
 ```
 
-
-Slurm:  https://github.com/supermanue/slurm/tree/DMTCP . 
+### Slurm 
+Download link:  https://github.com/supermanue/slurm/tree/DMTCP . 
 
 Note: you will get the correct branch if you download the .zip file from previous link. If you clone the project, you will automatically be directed to the main branch (this is a git standard, not our decision). In that case you have to change to DMTCP branch with your favourite git command. 
 
-As a first step, you need to run "sh autogen.sh" on the root folder. This creates the necessary files for the compilation. 
+steps for Slurm installation: 
+- run "sh autogen.sh" on the root folder. This creates the necessary files for the compilation. 
 
-Then, configure with "--with-dmtcp" flag, plus any other flag you want to use. If dmtcp executables are not in your path, then compile with "--with-dmtcp=path".
+- run "./configure.sh" with "--with-dmtcp" flag, plus any other flag you want to use. If dmtcp executables are not in your path, then compile with "--with-dmtcp=path".
 
-You should see something like: “checking for dmtcp installation... /dmtcp/” . If you see something like this, it is WRONG “configure: WARNING: unable to locate dmtcp installation”. 
+You should see something like: “checking for dmtcp installation... /dmtcp/” . If you see something like “configure: WARNING: unable to locate dmtcp installation”, it means that DMTCP has not been found.  
 
+- "make && make install" as usual
 
-MPI: mvapich2-2.2. Compiled manually with
+### MPI 
+
+Mvapich tested version: mvapich2-2.2, downloaded from http://mvapich.cse.ohio-state.edu/downloads/. 
+
+Compiled manually with
 ```
 MVAPICH2 configure:   	--prefix=/home/localsoft/mvapich2 --disable-mcast --with-slurm=/home/localsoft/slurm --with-pmi=slurm --with-pm=none -enable-fortran=all --enable-cxx --enable-timing=none --enable-debuginfo --enable-mpit-pvars=all --enable-check-compiler-flags --enable-threads=multiple --enable-weak-symbols --enable-fast-install --enable-g=dbg --enable-error-messages=all --enable-error-checking=all
 ```
+
+OpenMPI tested version: openMPI 2.0.3, dowlonaded from https://www.open-mpi.org/software/ompi/v2.0/
+
 Note that in principle, any MPI library should work. If not, please contact Jiajun Cao (mail is at the end of this document) or Dr. Cooperman. 
 
 
