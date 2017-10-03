@@ -15,7 +15,7 @@ Info on Slurm and on our Slurm plugins
 [Keeping our plugins updated](keeping-our-plugins-updated). Process on keeping our plugins updated with the newest version of official Slurm. 
 
 ## Testing of different tools with Slurm
-[DMTCP + Slurm](tests-on-task-migration). Full battery of tests on DMTCP+Slurm. 
+[DMTCP + Slurm](Slurm-DMTCP). How to install, configure and test DMTCP+Slurm. This is the official documentation of the plugin presented here. 
 
 [BLCR + Slurm Testing](BLCR---Slurm-testing) . How to install, configure and test BLCR for Slurm
 
