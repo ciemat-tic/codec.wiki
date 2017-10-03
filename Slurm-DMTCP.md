@@ -97,23 +97,24 @@ In order to ensure that the restart operation will succeed, this plugin saves al
 In order to minimize this overhead, our suggestion is to have a devoted TMPDIR for each job. This can be done with the usage of prolog and epilog scripts. They are as follows:
 
 ```
-::::::::::::::
-scripts/epilog.sh
-::::::::::::::
-#!/bin/sh
-print "hi hi hi "
-tmpFolder="/SCRATCH_LOCAL/$SLURM_JOB_USER/$SLURM_JOB_ID"
-rm -rf $tmpFolder
-::::::::::::::
-scripts/prolog.sh
-::::::::::::::
-#!/bin/sh
+more prolog.sh
 
+#!/bin/sh
 tmpFolder="/SCRATCH_LOCAL/$SLURM_JOB_USER/$SLURM_JOB_ID"
 mkdir -p $tmpFolder
 echo "export TMPDIR=$tmpFolder"
-print "prolog"
+
+---
+---
+
+more epilog.sh
+
+#!/bin/sh
+tmpFolder="/SCRATCH_LOCAL/$SLURM_JOB_USER/$SLURM_JOB_ID"
+rm -rf $tmpFolder
+
 ```
+
 and in slurm.conf,
 ```
 TaskProlog=/home/localsoft/slurm/scripts/prolog.sh  #put path to your script here
