@@ -48,3 +48,12 @@ git checkout migration
 
 git merge upstream/master
 ```
+
+- Slurm has some flags for internal use. These flags have a unique ID. As new flags are added, chances are that this ID and the one created for migration collide. Check it!
+```
+#more slurm/slurm.h.in
+#define MIGRATION_TEST     0x00020000	/* Backfill test in progress */
+
+#define DEBUG_FLAG_MIGRATION         0x0004000000000000 /* Migration debug */
+#define DEBUG_FLAG_MIGRATION_MAP     0x0008000000000000 /* Migration debug */
+```
