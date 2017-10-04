@@ -38,6 +38,7 @@ Info on Slurm and on our Slurm plugins
 # Other
 [Random Stuff](RANDOM-STUFF): Quick notes on different things (configuration and so)
 
+[SLURM On Vitual Machines](Slurm-on-Virtual-Machines) How to create a slurm cluster on virtual box. This is basically collected from other docs on the wiki, but with some specific configurations. 
 
 # TODO
 - acabar sección de user management
