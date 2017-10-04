@@ -159,9 +159,9 @@ Required software. The installation of every one is detailed on an independent p
 
 - [NFS](NFS) for disk sharing
 
-- [Checkpointing library](Checkpointing-Libraries) to for task checkpoint/restart
+- [DMTCP](Slurm-DMTCP) Checkpointing library to for task checkpoint/restart  
 
-- [MPICH](MPICH) MPI library
+- [MPICH](MPI-Libraries) MPI library
 
 
 #####MySQL
