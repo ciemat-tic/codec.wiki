@@ -29,11 +29,68 @@ NETMASK=255.255.255.0
 NM_CONTROLLED=no
 ```
 
-4.- configure VM hostname
+4.- configure VM 
+4.1. hostname
 ```
 #more /etc/hostname
 slurm_master
 ```
+
+4.2 NFS
+
+Required library
+```
+yum install nfs-utils
+```
+
+note that we are exporting /shared
+
+
+4.2.1 master
+export stuff
+```
+more /etc/exports
+/shared 192.168.56.0/24(rw,sync,no_root_squash,no_subtree_check)
+```
+
+start service 
+```
+systemctl restart nfs-server
+```
+
+enable it on boot time
+```
+systemctl enable rpcbind
+systemctl enable nfs-server
+systemctl enable nfs-lock
+systemctl enable nfs-idmap
+systemctl start rpcbind
+systemctl start nfs-server
+systemctl start nfs-lock
+systemctl start nfs-idmap
+```
+
+
+4.2.2 Slave
+
+configuration
+```
+more /etc/fstab
+192.168.56.110:/shared    /shared   nfs defaults 0 0
+```
+
+enable it on boot time
+```
+systemctl enable rpcbind
+systemctl enable nfs-server
+systemctl enable nfs-lock
+systemctl enable nfs-idmap
+systemctl start rpcbind
+systemctl start nfs-server
+systemctl start nfs-lock
+systemctl start nfs-idmap
+```
+
 
 5.- Install DMTCP following this instructions : https://github.com/ciemat-tic/codec/wiki/Slurm-DMTCP
 
@@ -65,16 +122,22 @@ libmariadbclient.a
 [root@slurm_master lib64]# sudo ln -s /usr/lib64/libmariadbclient.a /usr/lib64/libmariadb.a
 ```
 
+I had some issues on making Slurmdbd work because it wouldn't create the required DB users. I did it manually with
+
+```
+>mysql
+MariaDB [(none)]> create user slurm identified by password "";
+MariaDB [(none)]> use mysql;
+MariaDB [(none)]> update user set password="" where User='slurm';
+MariaDB [(none)]> flush privileges;
+```
+
 DMTCP branch: git checkout DMTCP
 
 important flags on configure: --with-dmtcp=/shared/dmtcp --prefix=/shared/slurm
 
 FALTA:
-- SCRIPTS PROLOG/EPILOG
-- DIRECTORIOS DE CHECKPOINT. PROBAR PERMISOS
 - MVAPICH2
 - SCRIPTS ARRANQUE SLURMCTLD, SLURMDBD. ARRANQUE AUTOMATICO AL REINCIAR
 - EJECUTAR LODE MARIADB DE PERMISOS PARA BBDD DE SLURM
-- CLONAR PARA SLAVE1
 - ARRANQUE AUTOMATICO DE SLURMD EN SLAVE1
-- FICHEROS DE CONFIGURACION EN /ETC DE LSURM. COPIARLOS DE LKA OTRA WIKI, ADAPTAR, PONER AQUI EL TEXTO COMPLETO
