@@ -237,11 +237,27 @@ make
 make install
 ```
 
-Create folder for Slurm sequrity copies
+Create folder for Slurm security copies
 ```bash
 mkdir /var/spool/slurm/slurmState
 chown slurm /var/spool/slurm/slurmState/
 ```
+
+Configure cgroups
+```
+(in slurm /etc folder)
+more cgroups.conf
+### 
+# Slurm cgroup support configuration file 
+### 
+CgroupAutomount=yes 
+#CgroupReleaseAgentDir="/etc/slurm/cgroup" 
+ConstrainCores=yes 
+#
+
+```
+
+
 Slurm configuration can be done in two ways. There is an automatic configurator doc/html/configurator.html. Since there is no browser in the virtual machine installation, maybe it is a good idea to set the configuration files in the local machine and to copy them to the virtual machine. I prefer to do it manually.
 
 NOTE: if slurm folders are shared, with this configuration some files (SlurmctldPidFile=/var/spool/slurm/slurmctld.pid) are shared by all worker nodes. This is obviolsy wrong. IN this case it is possible to employ a wildcard, (SlurmctldPidFile=/var/spool/slurm/slurmctld.%n.pid), where %n is the host node name. This way every node creates a different one in the same folder. 
@@ -339,7 +355,7 @@ They are on sepparate pages
 - [Slurm-testing](Slurm-testing)
 - [Slurm-troubleshooting](Slurm-troubleshooting)
 
-#####Configure the ssh
+##### Configure the ssh
 To avoid the security question about connecting to a new remote machine, edit the /etc/ssh/ssh_config file and add:
 
 ```bash
@@ -348,7 +364,7 @@ Host 192.168.1.*
         StrictHostKeyChecking no 
 ```
 
-####Slurm - installation on a single machine
+#### Slurm - installation on a single machine
 
 This is an advanced guide. it described how to install a full Slurm cluster (master + computing elements) in a single node.
 
