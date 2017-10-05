@@ -10,6 +10,7 @@ VirtualBox congfiguration:
 ![](http://www.coding4streetcred.com/blog/image.axd?picture=virtualbox%20networking_thumb.png)
  
 2.2. Set the VM to use that network too
+
 ![](http://www.coding4streetcred.com/blog/image.axd?picture=vm%20host-only%20adapter_thumb.png)
 
 3.- Configure fixed IPs in virtual machine
@@ -41,7 +42,10 @@ important flag: --with-prefix=/shared/dmtcp
 6.- Install Slurm following this instructions https://github.com/ciemat-tic/codec/wiki/Slurm-cluster 
 
 Some things: 
+
 Downloaded with: git clone https://github.com/supermanue/slurm.git
+
+Libraries to avoid warnings on configure: numactl-devel  libcurl-devel readline-devel man2html lua-devel rrdtool-devel freeipmi-devel pmix-devel hwloc-devel lz4-devel json-c-devel pam-devel 
 
 DMTCP branch: git checkout DMTCP
 
