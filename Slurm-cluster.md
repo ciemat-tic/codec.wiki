@@ -243,10 +243,10 @@ mkdir /var/spool/slurm/slurmState
 chown slurm /var/spool/slurm/slurmState/
 ```
 
-Configure cgroups
+Configure cgroup
 ```
 (in slurm /etc folder)
-more cgroups.conf
+more cgroup.conf
 ### 
 # Slurm cgroup support configuration file 
 ### 
