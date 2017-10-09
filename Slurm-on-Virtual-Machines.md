@@ -161,8 +161,8 @@ DMTCP branch: git checkout DMTCP
 
 important flags on configure: --with-dmtcp=/shared/dmtcp --prefix=/shared/slurm
 
-FALTA:
-- MVAPICH2
-- SCRIPTS ARRANQUE SLURMCTLD, SLURMDBD. ARRANQUE AUTOMATICO AL REINCIAR
-- EJECUTAR LODE MARIADB DE PERMISOS PARA BBDD DE SLURM
-- ARRANQUE AUTOMATICO DE SLURMD EN SLAVE1
+7.- Clone slave:
+
+Things to change:
+- /etc/hostname
+- /etc/sysconfig/network-scripts/ifcfg-enp0s8
