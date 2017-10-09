@@ -75,20 +75,45 @@ systemctl start nfs-idmap
 
 configuration
 ```
-more /etc/fstab
-192.168.56.110:/shared    /shared   nfs defaults 0 0
+more /etc/systemd/system/shared.mount
+[Unit]
+Description=nfs mount script
+Requires=network-online.service
+After=network-online.service
+Before=slurmd.service
+
+[Mount]
+What=192.168.56.110:/shared
+# Where we want mount this share
+Where=/shared
+Options=
+Type=nfs
+
+[Install]
+WantedBy=multi-user.target
+
+# Important:
+# this file must be renamed to <mountpoint>.mount where <mountpoint>, is the FULL path
+# where the share will be mounted but slashes "/" MUST BE REPLACED with dashes "-" with .mount
+# as extension.
+# This means, if we want mount to "/storage/movies2" (see above "Where=/storage/movies2")
+# then this file must be renamed to 'storage-movies2.mount' and can be enabled via ssh with the
+# command 'servicectl enable storage-movies2.mount'
+```
+modify slurmd.service so this starts first
+```
+#more /etc/systemd/system/slurmd.service
+(...)
+After=home.mount,shared.mount
+
 ```
 
 enable it on boot time
 ```
+systemctl enable shared.mount
 systemctl enable rpcbind
-systemctl enable nfs-server
 systemctl enable nfs-lock
 systemctl enable nfs-idmap
-systemctl start rpcbind
-systemctl start nfs-server
-systemctl start nfs-lock
-systemctl start nfs-idmap
 ```
 
 
