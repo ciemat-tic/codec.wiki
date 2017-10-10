@@ -40,6 +40,8 @@ Info on Slurm and on our Slurm plugins
 
 [SLURM On Vitual Machines](Slurm-on-Virtual-Machines) How to create a slurm cluster on virtual box. This is basically collected from other docs on the wiki, but with some specific configurations. 
 
+[Graphs over ssh](graphics-over-ssh) Make graphics work over ssh. 
+
 # TODO
 - acabar sección de user management
 
