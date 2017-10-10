@@ -2,7 +2,7 @@ local installation. RPM and aux libs are in acme31.
 
 - install app
 ```
-rpm localinstall ...
+yum  localinstall  dymola-2017.2-1.x86_64.rpm
 ```
 
 
