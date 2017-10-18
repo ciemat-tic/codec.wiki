@@ -49,3 +49,25 @@ export OSTYPE=LINUX
 export QT_XKB_CONFIG_ROOT=/usr/lib/kbd/keymaps/xkb
 export LD_LIBRARY_PATH=/home/localsoft/dymola_aux_libs:$LD_LIBRARY_PATH
 ```
+
+
+- internet access has to be enabled and disabled at will. For this sake, there are two scripts in /shared
+```
+#more /shared/disable_internet
+GW="$(sudo /sbin/route -n | awk '{if ($1=="0.0.0.0") {print $2} ; q}')"
+sudo /sbin/route del default gw "$GW"
+echo "$GW" >/shared/$HOSTNAME.my_tmp_file
+
+#more /shared/enable_internet
+sudo /sbin/route add default gw "$(cat /shared/$HOSTNAME.my_tmp_file)"
+```
+
+- network adapter has to  be called "eth0" for the license to work. To do so, take the network with the desired MAC address and
+```
+cd /etc/sysconfig/network-scripts/
+mv <desired network> ifcfg-eth0
+vi ifcfg-eth0
+(set this)
+NAME=eth0
+DEVICE=eth0
+```
