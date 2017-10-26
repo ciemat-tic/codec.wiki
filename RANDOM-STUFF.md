@@ -228,3 +228,38 @@ After finish working, don't forget to unmount it
 ```bash 
 umount /mnt/tmpMount
 ```
+
+## NFS Server and client
+In order to have all machines on a cluster syncrhonized, one option is to put a NFS server on the master node and NFS clients on the server. This works even if they do not have internet access, which can be convenient sometimes. 
+
+Configuration has been copied from http://www.thegeekstuff.com/2014/06/linux-ntp-server-client/
+
+Master:
+```
+#1. Install NTP Server
+yum install ntp
+
+#2. Setup Restrict values in ntp.conf. Modify the /etc/ntp.conf file to make sure it has the following two restrict lines.
+
+restrict default kod nomodify notrap nopeer noquery
+restrict -6 default kod nomodify notrap nopeer noquery
+
+#4. Add Local Clock as Backup
+server  127.127.1.0 # local clock
+fudge   127.127.1.0 stratum 10
+
+#6. Start the NTP Serrver
+service ntpd start
+```
+
+Clients:
+```
+#7. Modify ntp.conf on NTP Client. Edit your NTP.conf to reflect appropriate entries for your own NTP server.
+server 19.168.1.1 prefer
+
+#8. Start the NTP Daemon
+/etc/init.d/ntp start
+#or
+service ntpd start
+
+```
