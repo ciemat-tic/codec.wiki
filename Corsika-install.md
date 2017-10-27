@@ -7,9 +7,44 @@ yum install perl-Switch
 ```
 
 
+
+Corsika install
+```
+tar -xzvf corsika-73500-lago-single.tar.gz
+cd corsika-73500-lago-single
+./coconut -b
+
+```
+
+Add corsika to user path
+```
+#simplify app name
+cd /home/localsoft/corsika/corsika-73500-lago-single/run
+ln -s corsika73500Linux_QGSII_gheisha corsika
+
+#add it to profile
+#more /etc/profile
+#CORSIKA
+export PATH=$PATH:/home/localsoft/corsika/corsika-73500-lago-single/run
+
+```
+
+Install aux libs
+```
+git clone https://github.com/supermanue/arti.git
+cd arti
+make
+#create simpler name && add it to profile
+ln -s do_grid.sh corsika_create_input.sh
+#more /etc/profile
+export PATH=$PATH:/home/localsoft/corsika/arti/sims
+
+```
+
+
 Ejecución
 ```
-./do_sims.sh -w ../../corsika-73500-lago-single/run/ -p prueba -t 3600 -v 75600 -u csar -y -k 55000
+./do_sims.sh -w ../../corsika-73500-lago-single/run/ -p prueba -t 3600 -v 75600 -u manuel -y -k 55000
 ```
 
 (te pregunta cosas. Darle a OK a todo excepto...
