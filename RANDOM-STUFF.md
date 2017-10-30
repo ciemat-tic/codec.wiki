@@ -263,3 +263,16 @@ server 19.168.1.1 prefer
 service ntpd start
 
 ```
+
+# Video working on CentOS 7
+Sacado de: 
+
+https://linuxconfig.org/how-to-install-mpeg-4-aac-decoder-for-centos-7-linux
+
+```
+yum -y install http://li.nux.ro/download/nux/dextop/el7/x86_64/nux-dextop-release-0-5.el7.nux.noarch.rpm
+
+yum install libdvdcss gstreamer{,1}-plugins-ugly gstreamer-plugins-bad-nonfree gstreamer1-plugins-bad-freeworld libde265 x265
+
+yum install vlc smplayer
+```
