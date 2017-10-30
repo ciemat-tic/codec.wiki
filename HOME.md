@@ -35,7 +35,7 @@ Info on Slurm and on our Slurm plugins
 
 [dymola](dymola): How dymola is installed. 
 
-[Memory managenent in Slurm |Memory-management-in-Slurm): How to make Slurm deal with memory just as it deals with CPU cores
+[Memory managenent in Slurm](Memory-management-in-Slurm): How to make Slurm deal with memory just as it deals with CPU cores
 
 # Other
 [Random Stuff](RANDOM-STUFF): Quick notes on different things (configuration and so)
