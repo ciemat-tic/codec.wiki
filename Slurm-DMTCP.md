@@ -587,21 +587,40 @@ sbatch -n 2 --tasks-per-node=1 --exclusive helloWorldMPI.sh  #The important thin
 sbatch -p highPriority helloWorldLong.sh
 ```
 
-important: read the section on "about preemption"
+
+# Troubleshooting and open problems
+
+## scontrol_checkpoint error: Duplicate job id
+
+Short answer:
+
+this is normal. You just have to wait a little bit before restarting.
+
+Long answer:
+
+You are now facing with a design decision on Slurm that I don't
+particularly like, although it probably makes sense.
+
+Every Slurm job has an ID, JOBID. When anything happens to that job
+(it starts, it ends...), that status change is saved into a cache. The
+idea is not to overload the database. Then, every PURGE_JOB_INTERVAL,
+Slurm checks the status of all jobs and updates the database.
+
+When you try to restart a job, Slurm checks the database but not the
+cache. If this purge has not happened, the information in database
+says "job is running", so Slurm complains. After the purge, database
+says "job is not running anymore" and job can be restarted.
+
+This parameter, PURGE_JOB_INTERVAL, cannot be set from the outside and
+must be modified within the code, in src/slurmctld/slurmctld.h (this is ugly, I know). Default value
+is 300 seconds, so jobs will have to wait for 150 seconds on average
+before being allowed to be restarted. Anyway in small clusters you can
+reduce the value: I am using 60 seconds and the overhead is
+negligible, probably could be set to 5 seconds or so without even
+noticing.
 
 
-
-# People
-
-- Slurm is developed by SchedMD. The best way of solving any issue with Slurm is probably the developers mailing list, which right now acts as the meeting point of the user community. 
-
-- DMTCP is developed by the  High Performance Computing Lab of Northeastern University. The head of the group is Dr. Gene Cooperman (mail: gene "at" ccs dot neu dot edu ). The infiniband driver and most of the development required for this project has been carried out by Jiajun Cao (mail: jiajun "at" ccs dot neu dot edu ). Please contact both of them in the case of an issue with DMTCP. 
-
-- the integration of both tools via a Slurm plugin has been carried out by Manuel Rodríguez Pascual (mail: manuel dot rodriguez dot pascual "at" gmail dot com) with great support from DMTCP team. Contact him for anything related to this. 
-
-- Ulf Markwardt and Maik Schmidt from Technische Universität Dresden have collaborated in the debug process, made many useful suggestions and kindly provided access to their test cluster, which has been a key resource on this development. 
-
-# About preemption
+## limits to preemption
 
 Preemption on Slurm is an open discussion, and any feedback is welcome. 
 
@@ -615,3 +634,13 @@ Main problems:
   - same with "salloc"
 
 - Behavior of sbatch flag "--no-requeue" is not what I expected. What happens is that the job is just cancelled, instead of checkpoint/restarted.  Is this the behavior we want?
+
+# People
+
+- Slurm is developed by SchedMD. The best way of solving any issue with Slurm is probably the developers mailing list, which right now acts as the meeting point of the user community. 
+
+- DMTCP is developed by the  High Performance Computing Lab of Northeastern University. The head of the group is Dr. Gene Cooperman (mail: gene "at" ccs dot neu dot edu ). The infiniband driver and most of the development required for this project has been carried out by Jiajun Cao (mail: jiajun "at" ccs dot neu dot edu ). Please contact both of them in the case of an issue with DMTCP. 
+
+- the integration of both tools via a Slurm plugin has been carried out by Manuel Rodríguez Pascual (mail: manuel dot rodriguez dot pascual "at" gmail dot com) with great support from DMTCP team. Contact him for anything related to this. 
+
+- Ulf Markwardt and Maik Schmidt from Technische Universität Dresden have collaborated in the debug process, made many useful suggestions and kindly provided access to their test cluster, which has been a key resource on this development. 
