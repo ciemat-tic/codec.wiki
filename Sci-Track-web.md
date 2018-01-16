@@ -31,3 +31,8 @@ gitlab-ctl reconfigure
 Info: 
 - usuario: root
 - pass: manuelroot (en mi maquina virtual
+
+Start/stop:
+- (starts automatically on init)
+- gitlab-ctl start
+- gitlab-ctl stop
