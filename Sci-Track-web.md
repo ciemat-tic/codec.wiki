@@ -33,6 +33,41 @@ Info:
 - pass: manuelroot (en mi maquina virtual
 
 Start/stop:
-- (starts automatically on init)
-- gitlab-ctl start
-- gitlab-ctl stop
+```
+#(starts automatically on init)
+gitlab-ctl start
+gitlab-ctl stop
+```
+
+## Django
+
+Liberías
+```
+yum install epel-release
+yum install python34-devel
+yum install python-pip python34-pip
+```
+
+Instalar Django con pip
+```
+pip3 install Django
+```
+
+Crear proyecto
+```
+django-admin startproject scitrack
+```
+
+Arrancar dejando acceder desde cualquier IP
+```
+#desde carpeta scitrack
+python3 manage.py runserver 0:8000
+
+```
+
+Configurar acceso desde fuera: poner "ALLOWED_HOSTS = ['*'] " en settings.py
+
+NFS. No es necesario, pero es mucho más cómodo para trabajar. 
+- https://www.howtoforge.com/nfs-server-and-client-on-centos-7
+
+y a trabajar!
