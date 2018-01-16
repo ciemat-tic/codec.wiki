@@ -7,6 +7,8 @@
 
 ## Gitlab
 
+Fuente: https://about.gitlab.com/installation/#centos-7 
+
 Esto en teoria es copiar y pegar
 
 ```
