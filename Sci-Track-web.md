@@ -70,4 +70,11 @@ Configurar acceso desde fuera: poner "ALLOWED_HOSTS = ['*'] " en settings.py
 NFS. No es necesario, pero es mucho más cómodo para trabajar. 
 - https://www.howtoforge.com/nfs-server-and-client-on-centos-7
 
+Abrir firewall para que se pueda acceder a la VM desde fuera por el puerto 8000, que es el de esto. Si quieres que el gitlab esté a la vez, hacer esto mismo con el puerto 9000 tb
+
+```
+firewall-cmd --zone=public --add-port=8000/tcp --permanent
+firewall-cmd --reload
+```
+
 y a trabajar!
