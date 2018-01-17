@@ -76,5 +76,6 @@ Abrir firewall para que se pueda acceder a la VM desde fuera por el puerto 8000,
 firewall-cmd --zone=public --add-port=8000/tcp --permanent
 firewall-cmd --reload
 ```
+Base de datos: nmariadb: https://downloads.mariadb.org/mariadb/repositories/#mirror=tedeco&distro=CentOS&distro_release=centos7-amd64--centos7&version=10.2
 
 y a trabajar!
