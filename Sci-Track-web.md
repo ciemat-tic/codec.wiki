@@ -76,7 +76,7 @@ Abrir firewall para que se pueda acceder a la VM desde fuera por el puerto 8000,
 firewall-cmd --zone=public --add-port=8000/tcp --permanent
 firewall-cmd --reload
 ```
-Base de datos: nmariadb: https://downloads.mariadb.org/mariadb/repositories/#mirror=tedeco&distro=CentOS&distro_release=centos7-amd64--centos7&version=10.2
+Base de datos: mariadb https://downloads.mariadb.org/mariadb/repositories/#mirror=tedeco&distro=CentOS&distro_release=centos7-amd64--centos7&version=10.2
 
 ```
 create database django;
@@ -84,4 +84,11 @@ create user django@localhost identified by 'django';
 MariaDB [(none)]> grant all on django.* TO 'django'@'localhost';
 ```
 
+Conectar base de datos con django: 
+```
+yum install MariaDB-connect-engine MariaDB-shared mariadb-libs mariadb-devel
+yum install zlib-devel
+yum install openssl-devel 
+pip3 install mysqlclient
+```
 y a trabajar!
