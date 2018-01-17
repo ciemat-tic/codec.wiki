@@ -78,4 +78,10 @@ firewall-cmd --reload
 ```
 Base de datos: nmariadb: https://downloads.mariadb.org/mariadb/repositories/#mirror=tedeco&distro=CentOS&distro_release=centos7-amd64--centos7&version=10.2
 
+```
+create database django;
+create user django@localhost identified by 'django';
+MariaDB [(none)]> grant all on django.* TO 'django'@'localhost';
+```
+
 y a trabajar!
