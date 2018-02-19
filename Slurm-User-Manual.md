@@ -2,6 +2,7 @@ This is the basic documentation on how to use Slurm. This is not an official doc
 
 Note that you submit scripts to Slurm, not executables.
 
+
 # FILES
 
 Files employed for this test. This includes the script to execute it on Slurm and instructions on compilation. 
@@ -211,6 +212,16 @@ srun ./helloWorldMPIOpenMP
 
 ```
 
+# BATCH Vs. INTERACTIVE SESSIONS
+You can submit "interactive" jobs under SLURM, which allows you to actually log in to a compute node. You can then test commands interactively, watch your code compile or run programs that require user input while the command is running, for example.
+
+```
+srun --pty -t <max time> /bin/bash
+```
+You can then run your commands, and logout when you're done. The interactive queue has a limit of 12 hours. 
+You can request extra memory or multiple cores (up to 20) in an interactive session srun.
+
+Note: It is not recommended to submit srun commands from within an interactive job. These commands will be executed on the same resource allocation as the interactive job. If you want to submit other jobs from within an interactive job, use sbatch commands instead. 
 
 # Tests
 
@@ -237,3 +248,4 @@ sbatch helloWorldOpenMP.sh
 ```
 sbatch -n 2 helloWorldMPIOpenMP.sh
 ```
+- Interactive
