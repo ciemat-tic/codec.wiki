@@ -1,5 +1,3 @@
-# CONFIGURACION DE SLURM
-
 - Guia detallada de prioridades: https://slurm.schedmd.com/priority_multifactor.html
 - Guia detallada de creacion de cuentas (y un monton de cosas mas): https://slurm.schedmd.com/sacctmgr.html  
 
