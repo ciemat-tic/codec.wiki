@@ -23,6 +23,8 @@ Info on Slurm and on our Slurm plugins
 
 
 # System administration
+[Slurm para administradores](Slurm-for-sysadmins) comandos básicos de administración de Slurm en ACME. 
+
 [Configuración Repositorios](configuración-repositorios): How Linux repositories in ACME are organised, so a local copy is created in local storage ensuring homogeneity and a tested environment. 
 
 [MPI Configuration](MPI-Libraries): How the different MPI libraries are installed and configured in ACME
