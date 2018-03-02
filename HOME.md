@@ -31,8 +31,6 @@ Info on Slurm and on our Slurm plugins
 
 [NFS](NFS) NFS configuration
 
-[User management](User-management): things to be done when creating a new user
-
 [dymola](dymola): How dymola is installed. 
 
 [Memory managenent in Slurm](Memory-management-in-Slurm): How to make Slurm deal with memory just as it deals with CPU cores
