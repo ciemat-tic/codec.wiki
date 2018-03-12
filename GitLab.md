@@ -6,7 +6,7 @@ Lo tengo en una VM con 2 cores y 2 GB de RAM y va bien.
 
 usuarios en mi máquina virtual
 - root /rootroot
-- supermanue / med
+- supermanue / supermanue
 
 Cambiar password de root: https://docs.gitlab.com/ee/security/reset_root_password.html
 
@@ -26,3 +26,15 @@ Usuarios externos vs internos.
 
 Cosas que NO deja (creo)
 - poner un tamaño máximo de proyecto en la versión gratuita de GitLab.
+
+Pruebas
+- grupo testGroup
+  - visibilidad privada
+  - ... comentar
+- proyecto  projectInGroup dentro de testgroup
+  - ver quien puede ver
+  - ver quien puede editar
+  - se puede hacer que alguien lo vea pero no edite?
+
+- proyecto testProjectInSupermanue sin grupo (dentro de /supermanue)
+  - mismas preguntas que en el caso anterior
