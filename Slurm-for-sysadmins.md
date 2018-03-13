@@ -26,11 +26,14 @@ Cómo se hace?
 
 ```
 sacctmgr create user name=slurm cluster=acme account=desarrollo fairshare=100   <- poner una prioridad
-sacctmgr create user name=slurm cluster=acme account=desarrollo    <- prioridad por defecto```
+sacctmgr create user name=slurm cluster=acme account=desarrollo    <- prioridad por defecto
+```
 
 Cómo se cambia la prioridad?
 
-```sacctmgr  modify user where name=arce set fairshare=1```
+```
+sacctmgr  modify user where name=arce set fairshare=1
+```
 
 Cómo se cambia el grupo?
 
@@ -42,7 +45,9 @@ sacctmgr remove user arce account=electronica
 
 Cómo se lista?
 
-```sacctmgr show assoc format=cluster,account,user,qos,fairshare```
+```
+sacctmgr show assoc format=cluster,account,user,qos,fairshare
+```
 
 
 ##  COMANDOS DE ADMINISTRACION 
@@ -62,7 +67,6 @@ Cómo se lista?
 
 ##  COMANDOS DE MONITORIZACION
 Unos cuantos comandos para ver cómo va el cluster
-
 ```
 sacctmgr show assoc format=cluster,account,user,qos,fairshare
 sreport cluster utilization
