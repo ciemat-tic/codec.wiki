@@ -7,6 +7,7 @@ Lo tengo en una VM con 2 cores y 2 GB de RAM y va bien.
 usuarios en mi máquina virtual
 - root /rootroot
 - supermanue / supermanue
+- external /no pass
 
 Cambiar password de root: https://docs.gitlab.com/ee/security/reset_root_password.html
 
@@ -27,14 +28,13 @@ Usuarios externos vs internos.
 Cosas que NO deja (creo)
 - poner un tamaño máximo de proyecto en la versión gratuita de GitLab.
 
-Pruebas
-- grupo testGroup
-  - visibilidad privada
-  - ... comentar
-- proyecto  projectInGroup dentro de testgroup
-  - ver quien puede ver
-  - ver quien puede editar
-  - se puede hacer que alguien lo vea pero no edite?
+## Pruebas 
+- proyecto con visibilidad pública
+  - lo puede ver cualquiera
+  - sin estar registrado sólo puedes verlo, no modificar nada
 
-- proyecto testProjectInSupermanue sin grupo (dentro de /supermanue)
-  - mismas preguntas que en el caso anterior
+- proyecto con visibilidad privada
+  - para verlo hay que estar logeado y ser parte del proyecto
+  - para que alguien pueda ser parte del proyecto, lo tiene que invitar el adminstrador del proyecto. Es trivial, darle a un botón
+  - puedes decir que los miembros sean "invitados" (sólo ver el código), "reporter" (que digan problemas), "developer" (que puedan cambiar código) y "master" (jefazo). Eso lo decide el administrador. 
+
